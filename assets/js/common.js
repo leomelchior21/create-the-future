@@ -22,3 +22,8 @@ const words=(t,d0=0,step=.07)=>t.split(' ').map((w,i)=>`<span style="animation-d
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 window.U={C,esc,ic,D,fmt,today,nowLesson,phaseOf,L,CO,reveal,words,calm,asset};
 })();
+/* boot: the logo goes from outline to full, then the curtain lifts */
+(function(){const h=document.documentElement,b=document.getElementById('boot');
+ if(!b||U.calm()){if(b)b.classList.add('gone');h.classList.add('ready');return}
+ let done=0;const end=()=>{if(done)return;done=1;b.classList.add('out');h.classList.add('ready');setTimeout(()=>b.classList.add('gone'),750);removeEventListener('keydown',end)};
+ setTimeout(end,2000);b.addEventListener('click',end);addEventListener('keydown',end);})();

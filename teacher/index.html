@@ -24,7 +24,7 @@ h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}butt
 .top{position:sticky;top:0;z-index:10;background:#000;color:#fff;border-bottom:1px solid #ffffff14}
 .top .in{max-width:110rem;margin:auto;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1rem}
 .top img{height:1.9rem;width:auto}.top .who{color:#B9B9C2;font-size:.9rem}
-.tabs{display:flex;gap:.25rem;background:#ffffff12;padding:.25rem;border-radius:99px}.tabs button,.tabs a{padding:.35rem .9rem;border-radius:99px;font-weight:600;color:#C9C9D1;text-decoration:none;font-size:.92rem}.tabs [aria-pressed=true]{background:#fff;color:var(--ink)}
+.tabs{display:flex;gap:.25rem;background:#ffffff12;padding:.25rem;border-radius:99px}.ic{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.tabs button,.tabs a{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .9rem;border-radius:99px;font-weight:600;color:#C9C9D1;text-decoration:none;font-size:.92rem}.tabs [aria-pressed=true]{background:#fff;color:var(--ink)}
 .cls button[aria-pressed=true]{background:var(--y)}
 .sp{flex:1}.sync{font-size:.85rem;color:#B9B9C2;display:flex;align-items:center;gap:.4rem}.sync i{width:.6rem;height:.6rem;border-radius:50%;background:#3BB273}.sync.busy i{background:var(--y)}.sync.off i{background:var(--red)}
 main{max-width:110rem;margin:auto;padding:1rem}
@@ -78,6 +78,8 @@ const C=window.CTF,SB=C.SB,root=document.getElementById('root');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const CL=['8A','8B','8C'];
+const sv=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const IC={rub:sv('<path d="M4 12l5 5L20 6"/>'),st:sv('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 8v6M14 11h6"/>'),gr:sv('<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"/>'),ov:sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),plan:sv('<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>'),book:sv('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/>'),out:sv('<path d="M15 4h5v5M20 4l-9 9M19 14v6H4V5h6"/>')};
 const LES=[...C.LESSONS.map(l=>({k:String(l.n),n:l.n,name:l.name})),{k:'W',n:'W',name:'Wildcard: Pit Stop'}].sort((a,b)=>(a.n==='W'?13.5:a.n)-(b.n==='W'?13.5:b.n));
 const RUBK=['sketchbook','english','teamwork','research'];
 const crit=k=>k==='2'?[0,1,2,3]:[0,1,2];
@@ -128,8 +130,8 @@ function logout(){['ctf-pass','ctf-who'].forEach(k=>{sessionStorage.removeItem(k
 function render(){const y=scrollY;
  root.innerHTML=`<header class="top"><div class="in"><a href="../index.html" title="Student site"><img src="../assets/brand/ctf-white.webp" alt="Create the Future" width="1200" height="465"></a>
  <div class="tabs cls" role="group" aria-label="Class">${CL.map(c=>`<button data-cl="${c}" aria-pressed="${V.cl===c}">${c}</button>`).join('')}</div>
- <div class="tabs" role="group" aria-label="View">${[['lesson','Lesson'],['students','Students'],['groups','Groups'],['overview','Overview']].map(([k,t])=>`<button data-view="${k}" aria-pressed="${V.view===k}">${t}</button>`).join('')}<a href="plan.html">Full plan</a></div>
- <span class="sp"></span><span class="sync" id="sync"></span><span class="who">${esc(WHO||'')}</span><button class="btn sm lt" data-act="logout">Leave</button></div></header><main>${({lesson:vLesson,students:vStudents,groups:vGroups,overview:vOverview})[V.view]()}</main>${V.dlg||''}`;
+ <div class="tabs" role="group" aria-label="View">${[['lesson','Rubrics',IC.rub],['students','Students',IC.st],['groups','Groups',IC.gr],['overview','Overview',IC.ov]].map(([k,t,i])=>`<button data-view="${k}" aria-pressed="${V.view===k}">${i}${t}</button>`).join('')}<a href="plan.html">${IC.plan}Full plan</a><a href="plan.html#method">${IC.book}Methodology</a></div>
+ <span class="sp"></span><span class="sync" id="sync"></span><span class="who">${esc(WHO||'')}</span><button class="btn sm lt" data-act="logout">${IC.out}Leave</button></div></header><main>${({lesson:vLesson,students:vStudents,groups:vGroups,overview:vOverview})[V.view]()}</main>${V.dlg||''}`;
  sync();scrollTo(0,y)}
 const lname=k=>{const l=LES.find(x=>x.k===k);return l.n==='W'?l.name:`Lesson ${l.n}: ${l.name}`};
 function vLesson(){const k=V.les,list=sts(V.cl).filter(s=>s.active),cr=crit(k);
