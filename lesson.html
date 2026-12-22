@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/fonts/patrick-hand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/brand/ctf-outline.webp" as="image">
 <link rel="preload" href="assets/brand/ctf-white.webp" as="image">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=5">
 </head>
 <body>
 <div class="boot" id="boot" aria-hidden="true"><div class="bl"><img class="o" src="assets/brand/ctf-outline.webp" alt="" width="1200" height="465"><img class="f" src="assets/brand/ctf-white.webp" alt="" width="1200" height="465"><i class="ln"></i></div></div>
@@ -25,59 +25,92 @@
  <a href="index.html">All lessons</a>
 </div></footer>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/common.js"></script>
-<script src="assets/js/sketch.js"></script>
+<script src="assets/js/data.js?v=5"></script>
+<script src="assets/js/common.js?v=5"></script>
+<script src="assets/js/sketch.js?v=5"></script>
 <script>
 (function(){
 const {C,esc,ic,fmt,nowLesson,phaseOf,L,CO,reveal,words}=U;
 const app=document.getElementById('app'),$=(s,r=document)=>r.querySelector(s);
 const n=Math.min(17,Math.max(1,parseInt(new URLSearchParams(location.search).get('n'),10)||1)),l=L(n);
-const KEY='create-the-future-v4';let S={co:null,num:null,ck:{},open:false};
+/* saved on this iPad (BYOD): company, role and checks stay from one lesson to the next */
+const KEY='create-the-future-v4';let S={co:null,num:null,ck:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S={...S,...s}}catch(e){}
+if(S.co&&!CO(S.co))S.co=null;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const DIM={1:[840,970],2:[1240,570],3:[1210,590],4:[1100,920],5:[1240,590]};
 const pic=k=>`<img src="assets/img/lesson-${k}.webp" alt="" width="${DIM[k][0]}" height="${DIM[k][1]}">`;
 const k0=nowLesson();
 document.title=`Lesson ${n}: ${l.name} | Create the Future`;
 const phase=C.PH[phaseOf(n)][0];
-/* header: logo + lesson name once the hero is passed */
 const lt=document.getElementById('ltitle');lt.innerHTML=`<span>Lesson ${n}</span>${esc(l.name)}`;
 const watchHero=()=>{const h=$('.lhero');if(!h){lt.classList.add('on');return}new IntersectionObserver(e=>lt.classList.toggle('on',!e[0].isIntersecting),{rootMargin:'-64px 0px 0px 0px'}).observe(h)};
 
-if(!l.open){
+if(!l.open||!l.mo){
  app.innerHTML=`<section class="soonp"><div><p class="eyebrow">${esc(phase)} · Lesson ${n} · ${fmt(l.date)}</p><h1>${esc(l.name)}</h1><p>${esc(l.q)}</p><span class="tag y">${ic.lock} Coming soon</span><p style="margin-top:2rem"><a class="btn" href="index.html">${ic.back} All lessons</a></p></div></section>`;
  watchHero();return;
 }
 
-/* ---- blocks ---- */
+/* ---- pieces ---- */
+const MT=C.MOMENTS,R=()=>S.num?S.num-1:null;
 const logoBox=(c,cls='lw')=>`<span class="${cls}"><img src="${c.logo}" alt="${esc(c.name)} logo"></span>`;
-const companies=()=>`<h2>Which company is yours?</h2><p class="sub">Look at the TV. Tap the company of your group.</p><ul class="cos">${C.CASES.map(c=>`<li><button type="button" data-co="${esc(c.id)}">${logoBox(c)}<span>${esc(c.name)}</span></button></li>`).join('')}</ul>`;
+const companies=()=>`<h3 class="sh3">Which company is yours?</h3><p class="sub">Look at the TV. Tap the company of your group.</p><ul class="cos">${C.CASES.map(c=>`<li><button type="button" data-co="${esc(c.id)}">${logoBox(c)}<span>${esc(c.name)}</span></button></li>`).join('')}</ul>`;
 const coHead=c=>`<div class="co"><div class="who">${logoBox(c,'bl')}<h2>${esc(c.name)}<small>${esc(c.what)}</small></h2></div><button type="button" class="btn lt" data-co="">Change company</button></div>`;
-const brief=()=>{const c=CO(S.co),b=C.BRIEFS[S.co],k=S.num;return `${coHead(c)}<p class="desc">${esc(b[0])}</p>
-<div class="nums" role="group" aria-label="Your number"><h3>Your number</h3>${[1,2,3,4,5,6].map(i=>`<button type="button" data-num="${i}" aria-pressed="${k===i}" title="${esc(C.JOBS[i-1][0])}">${i}</button>`).join('')}</div>
-${k?`<article class="task"><p class="r">${C.ROLE6[k-1]}</p><h3>${esc(b[1][k-1][0])}</h3><a class="btn" href="https://www.google.com/search?q=${encodeURIComponent(b[1][k-1][1])}">Search on Google${ic.out}</a><dl><div><dt>One fact</dt><dd>Write it in simple English.</dd></div><div><dt>One year</dt><dd>Check it in a second website.</dd></div><div><dt>One website</dt><dd>Write the name of the site.</dd></div></dl></article>`:'<p class="wait">Tap your number to see your question.</p>'}`};
-const caseFile=()=>{const c=S.co&&CO(S.co);if(!c)return `<p class="eyebrow" style="color:var(--mut)">Case file</p>${companies()}`;
- return `${coHead(c)}${S.open?`<div class="file"><div class="story">${c.story.map(p=>`<p>${esc(p)}</p>`).join('')}</div><aside><div class="wrong"><h3>What went wrong</h3><p>${esc(c.wrong)}</p></div><div class="ws"><h3>New words</h3><p>${c.words.map(w=>`<b>${esc(w[0])}</b>: ${esc(w[1])}`).join('<br>')}</p></div></aside><div class="evs">${c.ev.map(e=>`<div><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`).join('')}</div><p class="src">Sources: ${c.src.map(s=>`<a href="${esc(s[1])}">${esc(s[0])}</a>`).join('')}</p></div>`
- :`<p class="desc" style="margin-bottom:0">This file opens with the class word. Your teacher will tell you.</p><form class="lock"><input aria-label="Class word" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CLASS WORD"><button class="btn dk">Open the file</button><p role="status"></p></form>`}`};
-const row=r=>`<li><a href="${esc(r[2])}"><span class="rt"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></span><i class="go">${r[2][0]==='#'?sv('<path d="M12 5v14M5 12l7 7 7-7"/>'):ic.out}</i></a></li>`;
-const sv=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-const pageName=()=>n===2&&S.co?CO(S.co).name:'';
-const book=()=>`<section class="t page reveal" id="pages"><div class="ph"><div><h2>Your two pages</h2><p>Start with the header: your name, the class, the date and the topic of the lesson.</p></div><button type="button" class="btn" data-full>${ic.full}Full screen</button></div><div data-page>${sketchPage(n,pageName())}</div></section>`;
+const roles=()=>`<div class="roleh"><h3 class="sh3">Your role</h3><p class="sub">Tap your number. The task of your role opens.</p></div><div class="roles" role="group" aria-label="Your role">${C.JOBS.map((j,i)=>`<button type="button" data-num="${i+1}" aria-pressed="${S.num===i+1}"><i>${i+1}</i><span>${esc(j[0])}<small>${esc(j[1])}</small></span></button>`).join('')}</div>`;
+const steps=a=>`<ol class="steps">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+const caseFile=c=>`<div class="file"><div class="story">${c.story.map(p=>`<p>${esc(p)}</p>`).join('')}</div><aside><div class="wrong"><h3>What went wrong</h3><p>${esc(c.wrong)}</p></div><div class="ws"><h3>New words</h3><p>${c.words.map(w=>`<b>${esc(w[0])}</b>: ${esc(w[1])}`).join('<br>')}</p></div></aside><div class="evs">${c.ev.map(e=>`<div><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`).join('')}</div><p class="src">Sources: ${c.src.map(s=>`<a href="${esc(s[1])}">${esc(s[0])}</a>`).join('')}</p></div>`;
+const ROLE=r=>`<p class="r">Role ${r+1} · ${esc(C.JOBS[r][0])}</p>`;
+
+/* the task of each role, lesson by lesson */
+const TASK={
+1:r=>`<article class="task">${ROLE(r)}<h3>Your job in the build</h3><p class="big">${esc(C.TOWER6[r])}</p><h4>The rules for everybody</h4><ul class="dots"><li>6 sheets of paper and 1 m of tape. Nothing else.</li><li>3 minutes to plan. Do not touch the paper.</li><li>It stands alone for 10 seconds.</li></ul></article>`,
+2:(r,c)=>{const b=C.BRIEFS[c.id],q=b[1][r][0];return `<article class="task">${ROLE(r)}<p class="tp">${esc(C.ROLE6[r])}</p><h3>${esc(q)}</h3>
+ <a class="btn y" href="https://www.google.com/">Open Google${ic.out}</a><p class="hint">Write your own search. Use the name of the company and 1 or 2 words.</p>
+ <h4>Write in your sketchbook</h4><ol class="nl"><li><b>Your answer.</b> In ____, the company ____.</li><li><b>Check the year</b> in a second website. Same year? Draw ✓.</li><li><b>Write the names</b> of the two websites.</li></ol>
+ <h4>Done? 3 more questions</h4><ol class="nl fq">${C.FOLLOW[r].map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+ <p class="hint">Someone in your group is absent? Role 1 answers their question too.</p></article>`},
+3:(r,c)=>{const d=C.DOM6[r];return `<article class="task">${ROLE(r)}<p class="tp">Domino ${r+1} · ${esc(d[0])}</p><h3>${esc(d[1])}</h3>
+ ${r===0?`<p class="hint">Ideas for the first push:</p><p class="chips">${C.CAUSES.map(x=>`<span>${esc(x)}</span>`).join('')}</p>`:''}
+ <p class="ex">Example from Blockbuster: “${esc(d[2])}”</p>
+ <h4>Write in your sketchbook</h4><ol class="nl"><li><b>Find the answer</b> in the case file of ${esc(c.name)}, below.</li><li><b>Copy the proof:</b> 3 to 6 words from the text. No proof? It is an opinion. Look again.</li><li><b>Write your domino</b> with “so”: so ____.</li></ol>
+ <h4>Make your domino</h4><ol class="nl"><li>Fold 3 cm at the bottom of your card. That is the foot.</li><li>Write your sentence big, with the number ${r+1}.</li><li>Draw one picture on the back.</li></ol>
+ <details class="chain"><summary>See the whole Blockbuster chain</summary><ol>${C.DOM6.map((x,i)=>`<li${i===r?' class="me"':''}><b>${i+1} · ${esc(x[0])}</b> ${esc(x[2])}</li>`).join('')}</ol></details></article>`},
+4:(r,c)=>{const p=C.PART6[r],q=C.BRIEFS[c.id][1][r][0];return `<article class="task">${ROLE(r)}<p class="tp">Your part of Panel 01</p><h3>${esc(p[0])}: ${esc(p[1])}</h3>
+ <p class="ex">Sentence: ${esc(p[2])}</p><p class="ex">${esc(p[3])}</p>
+ <h4>Steps</h4><ol class="nl"><li><b>Look at your notes from lesson 2.</b> Your question was: “${esc(q)}”</li><li><b>Pencil first,</b> in your sketchbook.</li><li><b>Show the Checker (role 5).</b> The Checker shows Leo.</li><li><b>Copy it on your card</b> with a marker. Write the title: ${esc(p[0])}. Big letters!</li></ol>
+ ${r===2?'<p class="hint">Role 3, you are also the Writer: after the vote, you write the headline at the top.</p>':''}</article>`},
+5:(r,c)=>{const k=C.KA6[r];return `<article class="task">${ROLE(r)}<p class="tp">${r<3?'KEEP team: roles 1, 2 and 3':'AVOID team: roles 4, 5 and 6'}</p><h3>${esc(k[1])}</h3>
+ <h4>Write in your sketchbook</h4><ol class="nl"><li><b>One memory</b> from the interviews: People loved ____.</li><li><b>Your idea:</b> ${k[0]==='KEEP'?'We will keep ____.':'We will avoid ____.'}</li><li><b>Short!</b> 6 words or less.</li></ol>
+ <p class="hint">${k[0]==='KEEP'?'KEEP is what people loved. A feeling is better than a product.':'AVOID is why it fell. Look at your dominoes from lesson 3.'}</p></article>`}
+};
+const own=()=>{const c=S.co&&CO(S.co),r=R();let h='';
+ if(l.co)h+=c?coHead(c)+(n===2?`<p class="desc">${esc(C.BRIEFS[c.id][0])}</p>`:''):companies();
+ if(l.co&&!c)return h;
+ h+=roles();h+=r===null?'<p class="wait">Tap your number to see your task.</p>':TASK[n](r,c);
+ if(l.file&&c)h+=n===5?`<details class="cfd"><summary>Open the case file of ${esc(c.name)}</summary>${caseFile(c)}</details>`:`<h3 class="sh3" style="margin-top:2rem">The case file of ${esc(c.name)}</h3>${caseFile(c)}`;
+ return h};
+const row=r=>`<li><a href="${esc(r[2])}"><span class="rt"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></span><i class="go">${ic.out}</i></a></li>`;
+const pageName=()=>n===2&&S.co&&CO(S.co)?CO(S.co).name.toUpperCase():'';
+const checks=()=>{const done=l.check.filter((_,i)=>S.ck[n+'-'+i]).length;return `<ul class="checks">${l.check.map((c,i)=>`<li><label><input type="checkbox" data-ck="${n}-${i}" ${S.ck[n+'-'+i]?'checked':''}><span>${esc(c)}</span></label></li>`).join('')}</ul><div class="prog" aria-hidden="true"><i style="width:${done/l.check.length*100}%"></i></div>`};
+
+const mo=(m,i)=>{const id='m-'+m.k,head=`<div class="mh"><i>${i+1}</i><h2>${esc(MT[m.k])}</h2><span>${m.min} min</span></div>`;
+ let body=steps(m.steps);
+ if(m.k==='teach'&&l.refs&&l.refs.length)body+=`<ul class="refs">${l.refs.map(row).join('')}</ul>`;
+ if(m.k==='own')body=`<div data-own>${own()}</div><h3 class="sh3" style="margin-top:2rem">Everybody</h3>`+body;
+ if(m.k==='close'&&n===4)body+=`<h3 class="sh3" style="margin-top:1.6rem">The interview</h3><ol class="nl">${C.INTERVIEW.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`;
+ if(m.k==='close')body+=`<h3 class="sh3" style="margin-top:1.6rem">Check the list</h3>`+checks();
+ const done=m.done&&m.k!=='close'?`<p class="donel"><b>Done when:</b> ${esc(m.done)}${m.early?`<br><b>Finished early?</b> ${esc(m.early)}`:''}</p>`:'';
+ return `<section class="t white mo reveal${m.k==='own'?' own':''}" id="${id}">${head}${body}${done}</section>`};
+const book=()=>`<section class="t page reveal" id="pages"><div class="ph"><div><h2>Your two pages</h2><p>Start with the header: Name, Class, Date and Lesson topic. Then follow the zones: START, ON MY OWN, WITH MY GROUP.</p></div><button type="button" class="btn" data-full>${ic.full}Full screen</button></div><div data-page>${sketchPage(n,pageName())}</div></section>`;
 const nx=L(n+1);
-const checks=()=>{const done=l.check.filter((_,i)=>S.ck[n+'-'+i]).length;return `<h2>Before you leave</h2><ul class="checks">${l.check.map((c,i)=>`<li><label><input type="checkbox" data-ck="${n}-${i}" ${S.ck[n+'-'+i]?'checked':''}><span>${esc(c)}</span></label></li>`).join('')}</ul><div class="prog" aria-hidden="true"><i style="width:${done/l.check.length*100}%"></i></div>`};
 
 app.innerHTML=`
 <section class="lhero"><div class="tx"><span class="eyebrow">${esc(phase)} · Lesson ${n}${k0===n?' · This week':''}</span><p style="font-size:1.25rem;font-weight:600;margin-bottom:.7rem">${esc(l.name)}</p><h1>${words(l.q,.15,.06)}</h1>
 <div class="meta"><span class="tag">${ic.cal} ${fmt(l.date)}</span><span class="tag">Today you make: ${esc(l.out)}</span></div>
 <div class="words"><span>Words of the day:</span>${l.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div></div>${pic(n)}</section>
+<nav class="agenda" aria-label="The lesson, step by step">${l.mo.map((m,i)=>`<a href="#m-${m.k}"><i>${i+1}</i><b>${esc(MT[m.k])}</b><span>${m.min} min</span></a>`).join('')}</nav>
 <div class="lgrid">
-<section class="t yellow ref reveal"><h2>${l.company?'Watch with the class':'Open this first'}</h2><ul class="refs">${(l.watch||l.refs).map(row).join('')}</ul></section>
-<section class="t green job reveal"><h2 style="font-size:clamp(1.3rem,2vw,1.7rem)">Your role in the group</h2><ol>${C.JOBS.map((x,i)=>`<li><i>${i+1}</i><span><b>${x[0]}</b>${x[1]}</span></li>`).join('')}</ol></section>
-${l.company?`<section class="t white cpick reveal" id="ref" data-ref>${S.co?brief():companies()}</section>`:''}
-${l.file?`<section class="t white cpick reveal" id="file" data-file>${caseFile()}</section>`:''}
-${book()}
-<section class="t white check reveal">${checks()}</section>
+${l.mo.map((m,i)=>mo(m,i)+(i===0?book():'')).join('')}
 ${nx&&nx.open?`<a class="nxt reveal" href="lesson.html?n=${nx.n}">${pic(nx.n)}<span><small>Next: lesson ${nx.n}</small><b>${esc(nx.name)} ${ic.next}</b></span></a>`:`<a class="nxt y reveal" href="index.html"><span><small>${n===5?'You finished the research':'All lessons'}</small><b>${n===5?'Next, your own business':'Back to the project'} ${ic.next}</b></span></a>`}
 </div>`;
 reveal();watchHero();
@@ -85,14 +118,13 @@ reveal();watchHero();
 /* ---- interaction ---- */
 const shut=()=>{const f=$('.full');if(f){f.remove();document.body.style.overflow='';$('[data-full]')?.focus({preventScroll:true})}};
 addEventListener('keydown',e=>e.key==='Escape'&&shut());
-const refresh=()=>{const r=$('[data-ref]');if(r)r.innerHTML=S.co?brief():companies();const f=$('[data-file]');if(f)f.innerHTML=caseFile();$('[data-page]').innerHTML=sketchPage(n,pageName())};
+const refresh=()=>{const o=$('[data-own]');if(o)o.innerHTML=own();$('[data-page]').innerHTML=sketchPage(n,pageName())};
 app.addEventListener('click',e=>{
  if(e.target.closest('[data-full]')){const d=document.createElement('div');d.className='full';d.setAttribute('role','dialog');d.setAttribute('aria-label','Your two pages, full screen');d.innerHTML=sketchPage(n,pageName())+`<button type="button" class="btn">Close</button>`;d.onclick=shut;document.body.append(d);document.body.style.overflow='hidden';$('button',d).focus();return}
  const c=e.target.closest('[data-co]'),k=e.target.closest('[data-num]');
- if(c){S.co=c.dataset.co||null;if(!S.co)S.num=null;save();refresh();(c.closest('section')||$('#ref'))?.scrollIntoView({block:'start'})}
- if(k){S.num=+k.dataset.num;save();$('[data-ref]').innerHTML=brief();$(`[data-num="${S.num}"]`).focus({preventScroll:true})}});
+ if(c){S.co=c.dataset.co||null;save();refresh();$('#m-own')?.scrollIntoView({block:'start'})}
+ if(k){S.num=+k.dataset.num;save();refresh();$(`[data-num="${S.num}"]`)?.focus({preventScroll:true})}});
 app.addEventListener('change',e=>{const k=e.target.dataset.ck;if(k){S.ck[k]=e.target.checked;save();const done=l.check.filter((_,i)=>S.ck[n+'-'+i]).length;$('.prog i').style.width=done/l.check.length*100+'%'}});
-app.addEventListener('submit',e=>{e.preventDefault();const v=$('.lock input').value.trim().toUpperCase();if(v===C.WORD){S.open=true;save();$('[data-file]').innerHTML=caseFile()}else $('.lock p').textContent='This is not the class word. Look at the TV and try again.'});
 })();
 </script>
 </body>

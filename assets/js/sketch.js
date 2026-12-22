@@ -10,20 +10,75 @@ const W5={w:5.2},W3={w:3.6},G={w:2.8,c:GR},R5={w:5.2,c:RD};
 const rule=(x,y,w,n=1,g=54)=>Array.from({length:n},(_,i)=>ln(x,y+i*g,x+w,y+i*g,G));
 const head=(t,w)=>[tx(t,64,96,64),ln(62,118,62+w,115,W5)];
 const pips=(x,y,w,h,n)=>({1:[[.5,.5]],2:[[.25,.25],[.75,.75]],3:[[.25,.25],[.5,.5],[.75,.75]],4:[[.25,.25],[.75,.25],[.25,.75],[.75,.75]],5:[[.25,.25],[.75,.25],[.5,.5],[.25,.75],[.75,.75]]}[n]).map(p=>({s:`M${x+w*p[0]} ${y+h*p[1]}h.1`,w:8.5,c:INK}));
+/* Lessons 1-5: every spread has zones in the order of the lesson. START (left, top) · ON MY OWN · WITH MY GROUP (right) */
+const zl=(t,x,y)=>tx(t,x,y,24,{c:MU});
 const PAGES={
-1(){seed=7;const D=(x,y,a,b)=>[...bx(x,y,52,104,{w:4.2}),ln(x+8,y+52,x+44,y+52,W3),...pips(x,y,52,52,a),...pips(x,y+52,52,52,b)],H=(x,y,a,b)=>[...bx(x,y,104,40,{w:4.2}),ln(x+52,y+6,x+52,y+34,W3),...pips(x,y,52,40,a),...pips(x+52,y,52,40,b)];
- return[...head('OUR TOWER',330),...bx(64,160,482,624,W5),ln(96,744,514,744,W3),...D(150,638,5,2),...D(256,638,1,4),...D(362,638,3,5),...H(178,596,2,3),...H(284,596,4,1),...D(204,490,3,3),...D(310,490,2,5),...H(230,448,5,4),...D(256,342,1,2),...H(232,300,3,1),
- ln(424,250,424,286,G),...arr(450,560,374,560,R5),tx('weak',458,572,36,{c:RD}),...arr(116,300,116,740,G),...arr(116,740,116,300,G),tx('height',84,272,32,{c:MU}),
- tx('Height: ________ cm',650,196,52),tx('It was strong here:',650,300,42),...rule(652,362,480,2),tx('Next time, we will',650,494,42),...rule(652,556,480,2),tx('Our tower stood / fell because',650,680,40,{c:RD}),...rule(652,740,480,2,46)].filter(i=>!(i.s&&i.s.startsWith('M424 250')))},
-2(name){seed=11;const nm=(name||'______').toUpperCase(),X=[136,322,508,694,880,1066],b=4;
- return[...head('THE STORY OF '+nm,Math.min(900,(13+nm.length)*28.5)),...arr(64,430,1146,430,{w:6}),...X.flatMap((x,i)=>{const d=i%2;return[circ(x,430,11,{w:7.5}),ln(x,d?444:416,x,d?474:386,G),tx('year',x-31,d?512:374,40,{c:MU}),ln(x-66,d?552:310,x+66,d?552:310,G),ln(x-66,d?592:270,x+40,d?592:270,G),tx('website',x-44,d?632:236,27,{c:MU})]}),
- circ(X[b],362,56,R5),tx('bad moment',X[b]-74,190,36,{c:RD}),...bx(992,40,146,128,W3),tx('draw the',1014,98,28,{c:MU}),tx('real logo',1016,130,28,{c:MU}),tx('In ________, the company',64,716,40),...rule(66,776,480),tx('The bad moment was in ______',650,716,40),tx('because',650,776,40),...rule(770,778,362)]},
-3(){seed=5;const D=(x,l,c)=>[...bx(x,200,206,330,W5),ln(x+24,365,x+182,365,W3),tx(l,x+103-l.length*8.2,290,38,{c}),...rule(x+30,418,146,2,46)];
- return[...head('THE DOMINO EFFECT',520),...D(70,'first push',RD),...D(336,'then',MU),...D(660,'then',MU),...D(926,'the end',MU),...arr(288,366,326,366,W3),tx('so',290,340,38),...arr(556,366,648,366,W3),tx('so',612,340,38),...arr(878,366,916,366,W3),tx('so',880,340,38),{s:'M44 250C14 300 16 350 60 366',w:5.2,c:RD},ln(60,366,40,350,R5),ln(60,366,40,378,R5),
- tx('____________, so',64,640,40),tx('____________, so',64,706,40),tx('____________.',64,772,40),tx('They could stop domino ____',650,640,40),tx('because',650,706,40),...rule(770,708,362),...rule(652,768,480)]},
-4(){seed=9;return[...head('MY HEADLINE',372),tx('6 words or less',66,168,32,{c:MU}),...[1,2,3].flatMap((n,i)=>[tx(n+'.',66,252+i*132,46),...rule(120,254+i*132,426,2,50)]),tx('People loved __________,',64,682,42),tx('but __________________.',64,748,42),
- ...bx(650,64,486,720,W5),tx('THE DAILY MAKER',742,118,44),ln(650,138,1136,138,W3),tx('BIG',690,236,96),tx('HEADLINE',690,330,96),ln(690,356,1096,356,W5),...bx(690,390,230,210,W3),ln(712,424,776,494,R5),ln(776,494,820,468,R5),ln(820,468,894,568,R5),...rule(950,404,146,5,46),...rule(690,650,406,3,44)]},
-5(){seed=3;return[...head('WHAT I LEARNED',438),...bx(64,160,482,624,{w:3.4,c:GR}),tx('Glue your interview here',140,480,38,{c:MU}),...bx(650,64,486,290,W5),circ(762,160,36,W5),{s:'M700 326C704 232 822 232 828 326',w:5.2},{s:'M872 116C950 92 1098 98 1106 160C1108 224 960 234 914 208L866 236L886 192C858 168 852 132 872 116',w:3.6},tx('one memory',908,176,38,{c:MU}),tx('KEEP',650,452,62),ln(650,470,768,468,W5),...rule(652,536,480),tx('AVOID',650,634,62,{c:RD}),ln(650,652,794,650,R5),...rule(652,718,480),...rule(652,770,480)]}
+1(){seed=7;return[
+ zl('START',64,72),tx('The tallest thing I know',64,124,40),...bx(64,146,482,196,W3),tx('draw it',250,256,34,{c:MU}),
+ zl('ON MY OWN',64,404),tx('My tower plan',64,456,40),...bx(64,478,482,310,W5),
+ ...bx(240,690,100,70,W3),...bx(255,620,70,70,W3),...bx(268,550,44,70,W3),
+ ...arr(440,560,326,570,R5),tx('top',450,574,34,{c:RD}),...arr(150,724,234,724,R5),tx('base',84,736,34,{c:RD}),
+ zl('WITH MY GROUP',650,72),tx('Our tower',650,124,40),...bx(650,146,250,450,W5),
+ ...bx(715,500,120,80,W3),...bx(730,420,90,80,W3),...bx(745,340,60,80,W3),...bx(756,260,38,80,W3),
+ ...arr(676,560,676,276,G),...arr(676,276,676,560,G),
+ tx('Height:',930,250,42),ln(932,330,1060,330,G),tx('cm',1072,324,36,{c:MU}),
+ tx('6 sheets',930,430,32,{c:MU}),tx('1 m of tape',930,474,32,{c:MU}),
+ tx('Our tower stood / fell',650,664,40,{c:RD}),tx('because',650,722,40,{c:RD}),...rule(796,724,340),...rule(652,782,484)]},
+2(name){seed=11;const nm=name||'_________';return[
+ zl('START',64,72),tx('A brand my family remembers:',64,122,36),...rule(66,176,480),
+ zl('ON MY OWN',64,236),tx('Company: '+nm,64,286,38),
+ tx('Role ___ :',64,350,40),...rule(236,352,310),
+ tx('In ______, the company',64,422,40),...rule(66,480,480),...rule(66,532,480),
+ tx('Website 1:',64,606,36),...rule(236,608,310),
+ tx('Website 2:',64,670,36),...rule(236,672,310),
+ ...bx(66,714,40,40,W3),tx('Same year in 2 websites',124,746,34),
+ zl('ON MY OWN',650,72),tx('3 more questions',650,122,40),
+ ...[0,1,2].flatMap(i=>[tx((i+1)+'.',650,184+i*100,40),...rule(694,186+i*100,442),...rule(694,232+i*100,442)]),
+ zl('WITH MY GROUP',650,490),tx('Our timeline',650,536,40),tx('bad moment in red',900,536,28,{c:RD}),
+ tx('year',694,572,24,{c:MU}),tx('what happened',800,572,24,{c:MU}),ln(668,588,668,802,W3),
+ ...[0,1,2,3,4,5].flatMap(i=>{const y=602+i*40;return[circ(668,y-8,7,{w:5}),ln(690,y,772,y,G),ln(796,y,1136,y,G)]}),...bx(650,730,490,44,R5)]},
+3(){seed=5;const D=(x,y,i)=>[...bx(x,y,130,170,i?W3:R5),tx(String(i+1),x+12,y+40,34,{c:i?INK:RD}),...rule(x+14,y+96,102,2,40)];
+ return[
+ zl('START',64,72),tx('The bad moment:',64,122,38),...rule(326,124,220),tx('My guess:',64,190,38),...rule(220,192,326),...rule(66,246,480),
+ zl('ON MY OWN',64,306),tx('My domino: number ___',64,356,40),
+ tx('Question:',64,416,34,{c:MU}),...rule(210,418,336),
+ tx('My sentence:',64,480,36),...rule(66,534,480),tx('so',64,594,40),...rule(110,596,436),
+ tx('Proof from the case file:',64,662,36,{c:RD}),tx('“',64,724,48),...rule(96,726,416),tx('”',520,724,48),
+ zl('WITH MY GROUP',650,72),tx('Our chain',650,122,40),
+ ...[0,1,2].flatMap(i=>D(660+i*173,150,i)),...[0,1,2].flatMap(i=>D(660+i*173,400,i+3)),
+ ...[0,1].flatMap(i=>[...arr(794+i*173,235,830+i*173,235,W3),tx('so',794+i*173,222,26)]),
+ ...[0,1].flatMap(i=>[...arr(794+i*173,485,830+i*173,485,W3),tx('so',794+i*173,472,26)]),
+ {s:'M1070 326C1070 372 726 352 725 392',w:3.6},ln(725,392,712,372,W3),ln(725,392,740,374,W3),
+ tx('They could stop domino ___',650,664,40),tx('because',650,722,40),...rule(796,724,340),...rule(652,782,484)]},
+4(){seed=9;return[
+ zl('START',64,72),tx('A or B? I choose ___',64,122,38),tx('because',64,180,38),...rule(196,182,350),
+ tx('My headline (6 words or less):',64,250,34,{c:MU}),...rule(66,304,480),
+ zl('ON MY OWN',64,372),tx('My part: ___________',64,422,40),...bx(64,446,482,290,W5),tx('pencil first',230,600,36,{c:MU}),
+ ...bx(66,760,30,30,W3),tx('readable from 2 meters',110,786,30),
+ zl('WITH MY GROUP',650,72),tx('Our Panel 01',650,122,40),...bx(650,140,486,330,W5),...bx(668,156,450,56,W3),tx('HEADLINE',822,196,32,{c:MU}),
+ ...[0,1,2,3,4,5].flatMap(i=>{const x=668+(i%3)*154,y=226+Math.floor(i/3)*120;return[...bx(x,y,142,108,W3),tx(String(i+1),x+10,y+34,30)]}),
+ zl('AT HOME',650,512),tx('Interview',650,556,38),tx('Name:',860,556,30,{c:MU}),ln(940,560,1136,560,G),
+ tx('1. Do you remember this brand? Where?',650,600,28),...rule(652,636,484),
+ tx('2. What did you love about it?',650,680,28),...rule(652,716,484),
+ tx('3. What do you miss today?',650,760,28),...rule(652,796,484)]},
+5(){seed=3;return[
+ zl('START',64,72),tx('The best memory of my interview:',64,122,34),...rule(66,176,480),...rule(66,224,480),
+ tx('Our guest: 3 words',64,290,36,{c:MU}),...[64,235,406].flatMap(x=>bx(x,308,140,110,W3)),
+ zl('ON MY OWN',64,472),tx('Role ___ :  KEEP  /  AVOID',64,522,38),
+ tx('People loved',64,604,38),...rule(270,606,276),
+ tx('We will keep / avoid',64,676,38),...rule(66,734,480),...rule(66,786,480),
+ zl('WITH MY GROUP',650,72),tx('KEEP',650,150,62),ln(650,168,768,166,W5),...rule(652,240,484),...rule(652,300,484),
+ tx('AVOID',650,392,62,{c:RD}),ln(650,410,794,408,R5),...rule(652,482,484),...rule(652,542,484),
+ tx('Our rules until August',650,590,28,{c:MU}),
+ zl('BEFORE YOU LEAVE',650,652),tx('My stamps, lessons 1 to 5:',650,700,34),...[0,1,2,3,4].map(i=>circ(690+i*96,760,30,G))]}
+};
+/* the zones of lessons 1-5, to light them up on the TV: [x, y, w, h] in the coordinates of the page */
+const SKZ={
+ 1:{start:[[50,40,510,320]],own:[[50,372,510,430]],group:[[636,40,514,610]],close:[[636,40,514,760]]},
+ 2:{start:[[50,40,510,160]],own:[[50,206,510,566],[636,40,514,410]],group:[[636,458,514,348]],show:[[636,458,514,348]]},
+ 3:{start:[[50,40,510,226]],own:[[50,276,510,470]],group:[[636,40,514,760]]},
+ 4:{start:[[50,40,510,284]],own:[[50,334,510,470]],group:[[636,40,514,440]],show:[[636,40,514,440]],close:[[636,480,514,330]]},
+ 5:{start:[[50,40,510,390]],teach:[[50,262,510,170]],own:[[50,440,510,370]],group:[[636,40,514,570]],close:[[636,618,514,190]]}
 };
 /* Aulas 6 a 19 e coringa (W): mesma lógica, sempre duas folhas */
 const fld=(t,x,y,w=482,n=2)=>[tx(t,x,y,42),...rule(x+2,y+62,w,n)];
