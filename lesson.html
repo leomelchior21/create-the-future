@@ -16,7 +16,7 @@
 <div class="boot" id="boot" aria-hidden="true"><div class="bl"><img class="o" src="assets/brand/ctf-outline.webp" alt="" width="1200" height="465"><img class="f" src="assets/brand/ctf-white.webp" alt="" width="1200" height="465"><i class="ln"></i></div></div>
 <header class="nav"><div class="wrap">
  <a class="lg" href="index.html" aria-label="Create the Future, all lessons"><img src="assets/brand/ctf-white.webp" alt="Create the Future" width="1200" height="465"></a>
- <nav class="lbar" id="lbar" aria-label="All lessons"></nav>
+ <p class="ltitle" id="ltitle" aria-hidden="true"></p>
 </div></header>
 <main class="wrap" id="app" style="padding-bottom:3rem"></main>
 <footer class="foot"><div class="wrap">
@@ -40,14 +40,14 @@ const DIM={1:[840,970],2:[1240,570],3:[1210,590],4:[1100,920],5:[1240,590]};
 const pic=k=>`<img src="assets/img/lesson-${k}.webp" alt="" width="${DIM[k][0]}" height="${DIM[k][1]}">`;
 const k0=nowLesson();
 document.title=`Lesson ${n}: ${l.name} | Create the Future`;
-/* lesson bar */
-document.getElementById('lbar').innerHTML=C.LESSONS.map(x=>(x.n===6||x.n===14?'<i class="gp"></i>':'')+(x.open?`<a href="lesson.html?n=${x.n}" ${x.n===n?'aria-current="page"':''} title="Lesson ${x.n}: ${esc(x.name)}">${x.n}</a>`:`<span title="Lesson ${x.n}: coming soon">${x.n}</span>`)).join('');
-setTimeout(()=>$('#lbar [aria-current]')?.scrollIntoView({inline:'center',block:'nearest'}),50);
 const phase=C.PH[phaseOf(n)][0];
+/* header: logo + lesson name once the hero is passed */
+const lt=document.getElementById('ltitle');lt.innerHTML=`<span>Lesson ${n}</span>${esc(l.name)}`;
+const watchHero=()=>{const h=$('.lhero');if(!h){lt.classList.add('on');return}new IntersectionObserver(e=>lt.classList.toggle('on',!e[0].isIntersecting),{rootMargin:'-64px 0px 0px 0px'}).observe(h)};
 
 if(!l.open){
  app.innerHTML=`<section class="soonp"><div><p class="eyebrow">${esc(phase)} · Lesson ${n} · ${fmt(l.date)}</p><h1>${esc(l.name)}</h1><p>${esc(l.q)}</p><span class="tag y">${ic.lock} Coming soon</span><p style="margin-top:2rem"><a class="btn" href="index.html">${ic.back} All lessons</a></p></div></section>`;
- return;
+ watchHero();return;
 }
 
 /* ---- blocks ---- */
@@ -73,14 +73,14 @@ app.innerHTML=`
 <div class="words"><span>Words of the day:</span>${l.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div></div>${pic(n)}</section>
 <div class="lgrid">
 <section class="t yellow ref reveal"><h2>${l.company?'Watch with the class':'Open this first'}</h2><ul class="refs">${(l.watch||l.refs).map(row).join('')}</ul></section>
-<section class="t green job reveal"><h2 style="font-size:clamp(1.3rem,2vw,1.7rem)">Do the job of your number</h2><ol>${C.JOBS.map((x,i)=>`<li><i>${i+1}</i><span><b>${x[0]}</b>${x[1]}</span></li>`).join('')}</ol></section>
+<section class="t green job reveal"><h2 style="font-size:clamp(1.3rem,2vw,1.7rem)">Your role in the group</h2><ol>${C.JOBS.map((x,i)=>`<li><i>${i+1}</i><span><b>${x[0]}</b>${x[1]}</span></li>`).join('')}</ol></section>
 ${l.company?`<section class="t white cpick reveal" id="ref" data-ref>${S.co?brief():companies()}</section>`:''}
 ${l.file?`<section class="t white cpick reveal" id="file" data-file>${caseFile()}</section>`:''}
 ${book()}
 <section class="t white check reveal">${checks()}</section>
 ${nx&&nx.open?`<a class="nxt reveal" href="lesson.html?n=${nx.n}">${pic(nx.n)}<span><small>Next: lesson ${nx.n}</small><b>${esc(nx.name)} ${ic.next}</b></span></a>`:`<a class="nxt y reveal" href="index.html"><span><small>${n===5?'You finished the research':'All lessons'}</small><b>${n===5?'Next, your own business':'Back to the project'} ${ic.next}</b></span></a>`}
 </div>`;
-reveal();
+reveal();watchHero();
 
 /* ---- interaction ---- */
 const shut=()=>{const f=$('.full');if(f){f.remove();document.body.style.overflow='';$('[data-full]')?.focus({preventScroll:true})}};
