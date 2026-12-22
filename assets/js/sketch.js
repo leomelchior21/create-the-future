@@ -10,11 +10,11 @@ const W5={w:5.2},W3={w:3.6},G={w:2.8,c:GR},R5={w:5.2,c:RD};
 const rule=(x,y,w,n=1,g=54)=>Array.from({length:n},(_,i)=>ln(x,y+i*g,x+w,y+i*g,G));
 const head=(t,w)=>[tx(t,64,96,64),ln(62,118,62+w,115,W5)];
 const pips=(x,y,w,h,n)=>({1:[[.5,.5]],2:[[.25,.25],[.75,.75]],3:[[.25,.25],[.5,.5],[.75,.75]],4:[[.25,.25],[.75,.25],[.25,.75],[.75,.75]],5:[[.25,.25],[.75,.25],[.5,.5],[.25,.75],[.75,.75]]}[n]).map(p=>({s:`M${x+w*p[0]} ${y+h*p[1]}h.1`,w:8.5,c:INK}));
-/* Lessons 1-5: every spread has zones in the order of the lesson. START (left, top) · ON MY OWN · WITH MY GROUP (right) */
+/* Lessons 1-5: every spread has zones in the order of the lesson. DAY TASK (left, top, 10 min) · ON MY OWN · WITH MY GROUP (right) */
 const zl=(t,x,y)=>tx(t,x,y,24,{c:MU});
 const PAGES={
 1(){seed=7;return[
- zl('START',64,72),tx('The tallest thing I know',64,124,40),...bx(64,146,482,196,W3),tx('draw it',250,256,34,{c:MU}),
+ zl('DAY TASK',64,72),tx('The tallest thing I know',64,124,40),...bx(64,146,482,196,W3),tx('draw it',250,256,34,{c:MU}),
  zl('ON MY OWN',64,404),tx('My tower plan',64,456,40),...bx(64,478,482,310,W5),
  ...bx(240,690,100,70,W3),...bx(255,620,70,70,W3),...bx(268,550,44,70,W3),
  ...arr(440,560,326,570,R5),tx('top',450,574,34,{c:RD}),...arr(150,724,234,724,R5),tx('base',84,736,34,{c:RD}),
@@ -25,9 +25,9 @@ const PAGES={
  tx('6 sheets',930,430,32,{c:MU}),tx('1 m of tape',930,474,32,{c:MU}),
  tx('Our tower stood / fell',650,664,40,{c:RD}),tx('because',650,722,40,{c:RD}),...rule(796,724,340),...rule(652,782,484)]},
 2(name){seed=11;const nm=name||'_________';return[
- zl('START',64,72),tx('A brand my family remembers:',64,122,36),...rule(66,176,480),
+ zl('DAY TASK',64,72),tx('A brand my family remembers:',64,122,36),...rule(66,176,480),
  zl('ON MY OWN',64,236),tx('Company: '+nm,64,286,38),
- tx('Role ___ :',64,350,40),...rule(236,352,310),
+ tx('My question:',64,350,40),...rule(290,352,256),
  tx('In ______, the company',64,422,40),...rule(66,480,480),...rule(66,532,480),
  tx('Website 1:',64,606,36),...rule(236,608,310),
  tx('Website 2:',64,670,36),...rule(236,672,310),
@@ -39,7 +39,7 @@ const PAGES={
  ...[0,1,2,3,4,5].flatMap(i=>{const y=602+i*40;return[circ(668,y-8,7,{w:5}),ln(690,y,772,y,G),ln(796,y,1136,y,G)]}),...bx(650,730,490,44,R5)]},
 3(){seed=5;const D=(x,y,i)=>[...bx(x,y,130,170,i?W3:R5),tx(String(i+1),x+12,y+40,34,{c:i?INK:RD}),...rule(x+14,y+96,102,2,40)];
  return[
- zl('START',64,72),tx('The bad moment:',64,122,38),...rule(326,124,220),tx('My guess:',64,190,38),...rule(220,192,326),...rule(66,246,480),
+ zl('DAY TASK',64,72),tx('The bad moment:',64,122,38),...rule(326,124,220),tx('My guess:',64,190,38),...rule(220,192,326),...rule(66,246,480),
  zl('ON MY OWN',64,306),tx('My domino: number ___',64,356,40),
  tx('Question:',64,416,34,{c:MU}),...rule(210,418,336),
  tx('My sentence:',64,480,36),...rule(66,534,480),tx('so',64,594,40),...rule(110,596,436),
@@ -51,7 +51,7 @@ const PAGES={
  {s:'M1070 326C1070 372 726 352 725 392',w:3.6},ln(725,392,712,372,W3),ln(725,392,740,374,W3),
  tx('They could stop domino ___',650,664,40),tx('because',650,722,40),...rule(796,724,340),...rule(652,782,484)]},
 4(){seed=9;return[
- zl('START',64,72),tx('A or B? I choose ___',64,122,38),tx('because',64,180,38),...rule(196,182,350),
+ zl('DAY TASK',64,72),tx('A or B? I choose ___',64,122,38),tx('because',64,180,38),...rule(196,182,350),
  tx('My headline (6 words or less):',64,250,34,{c:MU}),...rule(66,304,480),
  zl('ON MY OWN',64,372),tx('My part: ___________',64,422,40),...bx(64,446,482,290,W5),tx('pencil first',230,600,36,{c:MU}),
  ...bx(66,760,30,30,W3),tx('readable from 2 meters',110,786,30),
@@ -62,7 +62,7 @@ const PAGES={
  tx('2. What did you love about it?',650,680,28),...rule(652,716,484),
  tx('3. What do you miss today?',650,760,28),...rule(652,796,484)]},
 5(){seed=3;return[
- zl('START',64,72),tx('The best memory of my interview:',64,122,34),...rule(66,176,480),...rule(66,224,480),
+ zl('DAY TASK',64,72),tx('The best memory of my interview:',64,122,34),...rule(66,176,480),...rule(66,224,480),
  tx('Our guest: 3 words',64,290,36,{c:MU}),...[64,235,406].flatMap(x=>bx(x,308,140,110,W3)),
  zl('ON MY OWN',64,472),tx('Role ___ :  KEEP  /  AVOID',64,522,38),
  tx('People loved',64,604,38),...rule(270,606,276),
@@ -106,8 +106,8 @@ W(){seed=31;return[...head('HOW AM I DOING?',470),...fld('I am good at',64,230),
 /* Renumbered for the 17-lesson plan */
 (function(){const c={...PAGES};for(const k in PAGES)delete PAGES[k];const M={"1":1,"2":2,"3":3,"4":4,"5":5,"6":6,"7":7,"8":8,"9":9,"10":10,"11":11,"13":12,"14":13,"16":14,"17":15,"18":16,"19":17,"W":"W"};for(const [o,n] of Object.entries(M))if(c[o])PAGES[n]=c[o]})();
 
-/* Header that every student completes: Name, Class, Date, Lesson topic */
+/* Header that every student completes: Name, Class, Date, Lesson topic, and My role from lesson 2 on */
 const skEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const skHead=()=>{const s=seed;seed=97;const H={w:2.4,c:GR},o=[tx('Name',52,46,30,{c:MU}),ln(122,50,404,50,H),tx('Class',424,46,30,{c:MU}),ln(492,50,570,50,H),tx('Date',634,46,30,{c:MU}),ln(698,50,824,50,H),tx('Lesson topic',846,46,30,{c:MU}),ln(1000,50,1162,50,H)];seed=s;return o};
+const skHead=(n,role)=>{const s=seed;seed=97;const H={w:2.4,c:GR},R=n!=1,o=[tx('Name',52,46,30,{c:MU}),ln(122,50,R?300:404,50,H),tx('Class',R?316:424,46,30,{c:MU}),ln(R?384:492,50,R?430:570,50,H),...(R?[tx('My role',446,46,30,{c:MU}),ln(546,50,584,50,H),...(role?[tx(String(role),556,44,34,{c:'#C8281F'})]:[])]:[]),tx('Date',634,46,30,{c:MU}),ln(698,50,824,50,H),tx('Lesson topic',846,46,30,{c:MU}),ln(1000,50,1162,50,H)];seed=s;return o};
 const skDraw=a=>a.map(i=>i.s?`<path d="${i.s}" fill="none" stroke="${i.c||INK}" stroke-width="${i.w||4}" stroke-linecap="round" stroke-linejoin="round"/>`:`<text x="${i.x}" y="${i.y}" font-size="${i.z}" fill="${i.c||INK}">${skEsc(i.t)}</text>`).join('');
-const sketchPage=(n,a,mark='')=>`<figure class="book"><svg viewBox="0 0 1200 848" role="img" aria-label="Model of the open sketchbook, two pages, lesson ${n}"><defs><linearGradient id="fold" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".44" stop-color="#000" stop-opacity=".05"/><stop offset=".5" stop-color="#000" stop-opacity=".26"/><stop offset=".56" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="1200" height="848" fill="#FCFBF8"/><rect x="480" width="240" height="848" fill="url(#fold)"/>${skDraw(skHead())}<g transform="translate(48 66) scale(.92)">${skDraw(PAGES[n](a))}${mark}</g><path d="M600 0v848" stroke="#0000003a" stroke-width="1.5"/></svg></figure>`;
+const sketchPage=(n,a,mark='',role='')=>`<figure class="book"><svg viewBox="0 0 1200 848" role="img" aria-label="Model of the open sketchbook, two pages, lesson ${n}"><defs><linearGradient id="fold" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".44" stop-color="#000" stop-opacity=".05"/><stop offset=".5" stop-color="#000" stop-opacity=".26"/><stop offset=".56" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="1200" height="848" fill="#FCFBF8"/><rect x="480" width="240" height="848" fill="url(#fold)"/>${skDraw(skHead(n,role))}<g transform="translate(48 66) scale(.92)">${skDraw(PAGES[n](a))}${mark}</g><path d="M600 0v848" stroke="#0000003a" stroke-width="1.5"/></svg></figure>`;
