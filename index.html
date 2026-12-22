@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Create the Future</title>
+<meta name="description" content="Create the Future: the 8th grade Maker project. Learn from failure. Create what comes next.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/img/badge.webp">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+.tl-phb{position:absolute;top:0;height:2.2rem;border-top:3px solid var(--dk3);padding-top:.45rem;font-weight:600;font-size:.9rem;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-phb.on{border-color:var(--y);color:#fff}.tl-phb span{font-weight:400;color:#8A8A95;margin-left:.4rem}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+ <a class="lg" href="#top" aria-label="Create the Future, top of the page"><img src="assets/brand/ctf-white.webp" alt="Create the Future" width="1200" height="465"></a>
+ <ul>
+  <li><a href="#lessons">Lessons</a></li>
+  <li><a href="#timeline">Timeline</a></li>
+  <li><a href="#project">Exhibition</a></li>
+  <li><a href="#crew">Your number</a></li>
+ </ul>
+ <a class="btn y" id="navNow" href="lesson.html?n=1">Lesson 1</a>
+</div></header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+ <div class="chev" aria-hidden="true"><i></i><i></i><i></i></div>
+ <div class="wrap">
+  <div class="copy">
+   <img class="brand" src="assets/brand/ctf-white.webp" alt="Create the Future: a creative economy project" width="1200" height="465">
+   <h1 id="h1"></h1>
+   <p class="lead">Research why a famous company failed. Use what you learn to create, prototype and present your own creative business.</p>
+   <div class="cta"><a class="btn y" id="heroNow" href="lesson.html?n=1"></a><a class="btn ghost" href="#lessons">See all lessons</a></div>
+   <div class="count" id="count"></div>
+  </div>
+  <div class="tv" aria-hidden="true">
+   <img src="assets/img/hero.webp" alt="" width="1080" height="820">
+   <div class="scr"></div>
+   <div class="osd"><b class="on">◀◀ REWIND</b><b>▶ PLAY</b></div>
+  </div>
+ </div>
+</section>
+
+<section class="marq" aria-label="The companies we study">
+ <p><b>14 famous companies.</b> All of them were giants. All of them fell. Your group studies one.</p>
+ <div class="tr" id="marq"></div>
+</section>
+
+<section class="sec" id="lessons" aria-labelledby="lh">
+ <div class="wrap">
+  <div class="sec-h reveal"><div><p class="eyebrow">Lessons</p><h2 id="lh">One lesson a week.<br>Two pages every time.</h2></div><p>Open the lesson of today. Everything you need is on the page: the question, the links, your task and the model of your sketchbook.</p></div>
+  <div id="phases"></div>
+ </div>
+</section>
+
+<section class="sec" id="timeline" aria-labelledby="th" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-h reveal"><div><p class="eyebrow">Timeline</p><h2 id="th">From February to the show.</h2></div><p>Three seasons, 17 lessons and one exhibition for your families.</p></div>
+  <div class="tline reveal"><div class="tl-sc"><div class="tl-in" id="tl"></div></div></div>
+ </div>
+</section>
+
+<section class="sec" id="project" aria-labelledby="ph" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-h reveal"><div><p class="eyebrow">The exhibition</p><h2 id="ph">From a real failure<br>to your own business.</h2></div><p>In groups of up to 6, you research a company that failed. Then you design a new creative business, build two prototypes, test them and present everything.</p></div>
+  <div class="bento">
+   <div class="t ex-img reveal"><img src="assets/img/exhibition.webp" alt="Example of a stand: three black panels, two prototypes of a lamp and a tablet on a desk" width="1672" height="941" loading="lazy"></div>
+   <div class="t yellow ex-date reveal"><h3 style="font-size:1.5rem">The exhibition</h3><p class="big">28–29</p><p>August 2027.<br>Your families are invited.</p></div>
+   <div class="t white panels reveal"><h3 style="font-size:1.6rem">Your stand has five panels</h3><p>Vira is an example. It is a study lamp with no button: you flip it, and it lights for 25 minutes. Then you rest.</p><ol id="panels"></ol></div>
+   <div class="t white v12 reveal"><h3 style="font-size:1.6rem">V1 in cardboard, then a better V2</h3><img src="assets/img/prototypes.webp" alt="Two prototypes of the lamp: V1 in cardboard and V2 in 3D print" width="1000" height="460" loading="lazy"></div>
+   <div class="t grey make reveal" style="grid-column:span 7"><h3 style="font-size:1.6rem">What you will make</h3><ul id="make"></ul></div>
+   <div class="t skb reveal"><h2 style="font-size:1.6rem">Sketchbook: always open, always two pages</h2><img src="assets/img/sketchbook.webp" alt="An open sketchbook with drawings on two pages and a pencil" width="1330" height="930" loading="lazy"></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="crew" aria-labelledby="ch" style="padding-top:0">
+ <div class="wrap">
+  <div class="bento">
+   <div class="t green crew reveal" style="grid-column:1/-1"><h2 id="ch" style="font-size:clamp(1.6rem,2.6vw,2.2rem)">Know your number</h2><ol id="jobs"></ol></div>
+   <div class="t white exp reveal"><h2 style="font-size:clamp(1.6rem,2.6vw,2.2rem)">What is expected of you</h2><dl id="exp"></dl></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+ <img src="assets/brand/ctf-white.webp" alt="Create the Future" width="1200" height="465" loading="lazy">
+ <p>8th grade Maker project · 2027 · Company logos: Wikimedia Commons, used for study.</p>
+ <a href="teacher/">Teacher area</a>
+</div></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+(function(){
+const {C,esc,ic,fmt,D,today,nowLesson,L,reveal,words,calm}=U;
+const k=nowLesson(),cur=k>=1&&k<=17?L(k):null,open=C.LESSONS.filter(l=>l.open);
+const target=cur&&cur.open?cur:k>5?open[open.length-1]:open[0];
+/* hero */
+document.getElementById('h1').innerHTML=words('Learn from failure.',.35)+' <em>'+words('Create what comes next.',.7)+'</em>';
+const hn=document.getElementById('heroNow');hn.href='lesson.html?n='+target.n;
+hn.innerHTML=`${k===0?'First lesson':cur&&cur.n===target.n?'This week':'Open'}: Lesson ${target.n} <small>${esc(target.name)}</small>${ic.next}`;
+const nn=document.getElementById('navNow');nn.href='lesson.html?n='+target.n;nn.textContent='Lesson '+target.n;
+const days=Math.max(0,Math.ceil((D(C.EXPO[0])-today())/864e5)),first=Math.ceil((D(C.CAL[0])-today())/864e5);
+document.getElementById('count').innerHTML=(first>0?`<div><b>${first}</b><span>days to lesson 1</span></div>`:`<div><b>${Math.min(17,Math.max(0,k))}/17</b><span>lessons</span></div>`)+`<div><b>${days}</b><span>days to the show</span></div><div><b>14</b><span>companies</span></div>`;
+/* TV: rewind, then play */
+const osd=[...document.querySelectorAll('.tv .osd b')];if(!calm())setTimeout(()=>{osd[0].classList.remove('on');osd[1].classList.add('on');setTimeout(()=>osd[1].classList.remove('on'),2600)},2600);else osd[0].classList.remove('on');
+/* logos */
+const lg=C.CASES.map(c=>`<span class="lgc" title="${esc(c.name)}"><img src="${c.logo}" alt="${esc(c.name)}" loading="lazy"></span>`).join('');
+document.getElementById('marq').innerHTML=lg+lg.replace(/alt="[^"]*"/g,'alt=""');
+/* lesson modules */
+const DIM={1:[840,970],2:[1240,570],3:[1210,590],4:[1100,920],5:[1240,590]};
+const ph=document.getElementById('phases');
+ph.innerHTML=C.PH.map(([name,a,b],i)=>{const ls=C.LESSONS.filter(l=>l.n>=a&&l.n<=b),soon=!ls[0].open;
+ return `<section class="phase reveal" aria-label="${esc(name)}"><div class="ph-h">${i===0?`<img src="assets/brand/failed-success.webp" alt="Failed Success" width="1200" height="459">`:`<h3>${esc(name)}</h3>`}<span class="n">Lessons ${a} to ${b}${i===2?' · August':''}</span>${soon?'<span class="tag">Coming soon</span>':'<span class="tag y">Open now</span>'}</div>
+ <div class="mods${soon?' soon':' five'}">${ls.map(l=>l.open?`<a class="mod${cur&&cur.n===l.n?' now':''}" href="lesson.html?n=${l.n}"><div class="pic"><img src="assets/img/lesson-${l.n}.webp" alt="" width="${DIM[l.n][0]}" height="${DIM[l.n][1]}" loading="lazy"></div><div class="tx"><div class="top"><span class="num">${l.n}</span><span class="dt">${fmt(l.date)}</span></div><h4>${esc(l.name)}</h4><p class="q">${esc(l.q)}</p><span class="go">Open the lesson ${ic.next}</span></div></a>`
+ :`<div class="mod lock"><div class="tx"><div class="top"><span class="num">${l.n}</span><span class="dt">${fmt(l.date)}</span></div><h4>${esc(l.name)}</h4><span class="tag soonb">${ic.lock} Coming soon</span></div></div>`).join('')}</div></section>`}).join('');
+/* timeline: lessons in order, July compressed */
+const st=[];C.LESSONS.forEach(l=>{st.push({n:l.n,lab:l.name,d:l.date,open:l.open});if(l.n===13)st.push({w:1,lab:'Wildcard: Pit Stop',d:C.WILD})});
+const gapAt=st.length;st.push({gap:1});st.push({ex:1,lab:'Exhibition',d:C.EXPO[0]});
+const slots=[];let s=0;st.forEach(x=>{slots.push(s);s+=x.gap?1.6:1});const W=s-1,X=i=>(4+slots[i]/W*92).toFixed(2)+'%';
+const t=today(),done=x=>x.d&&D(x.d)<t;
+const idx=st.findIndex(x=>x.n===k);
+const fillTo=k===0?0:k>=18?100:parseFloat(X(Math.max(0,idx)));
+const phB=C.PH.map(([n,a,b],i)=>{const i0=st.findIndex(x=>x.n===a),i1=st.findIndex(x=>x.n===b)+(i===1?1:0);const l=parseFloat(X(i0))-2,r=parseFloat(X(i1))+2;return `<div class="tl-phb${k>=a&&k<=b?' on':''}" style="left:${l}%;width:${r-l-.6}%">${esc(n)}<span>${a}–${b}</span></div>`}).join('');
+document.getElementById('tl').innerHTML=`<div style="position:relative;height:2.6rem">${phB}</div><div class="track"><div class="fill" id="fill"></div></div><div class="stops">${st.map((x,i)=>{
+ if(x.gap)return `<span class="tl-gap" style="left:${X(i)};top:-.55rem">June and July: vacation</span>`;
+ const cls=['stop',x.ex?'ex':'',x.w?'w':'',x.n===k?'cur':done(x)?'done':''].join(' ');
+ const inner=`<i>${x.ex?'★':x.w?'W':x.n}</i><b>${esc(x.lab)}</b><span>${fmt(x.d)}</span>`;
+ return x.open?`<a class="${cls}" style="left:${X(i)}" href="lesson.html?n=${x.n}">${inner}</a>`:`<div class="${cls}" style="left:${X(i)}">${inner}</div>`}).join('')}</div>`;
+const fill=document.getElementById('fill');const sc=document.querySelector('.tl-sc'),cs=document.querySelector('.stop.cur');if(cs)setTimeout(()=>{sc.scrollLeft=cs.offsetLeft-sc.clientWidth/2},300);const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){fill.style.width=fillTo+'%';io.disconnect()}});io.observe(fill);
+/* project */
+document.getElementById('panels').innerHTML=['The fall','The opportunity','Our business','The reality check','The value'].map((x,i)=>`<li><b>${i+1}</b>${x}</li>`).join('');
+document.getElementById('make').innerHTML=['A complete sketchbook','Five panels in English','V1, in cardboard','V2, better than V1','A name, a logo and a slogan','A website in Canva','A 30-second video','A short presentation'].map(x=>`<li>${x}</li>`).join('');
+document.getElementById('jobs').innerHTML=C.JOBS.map((x,i)=>`<li><i>${i+1}</i><span><b>${x[0]}</b>${x[1]}</span></li>`).join('');
+document.getElementById('exp').innerHTML=[['In your sketchbook','Two complete pages in every lesson, with your name, the class, the date and the topic.'],['In English','One sentence of your own in every lesson.'],['In your group','You do the job of your number, and you help.'],['In your research','Every fact has a year and a website.']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
+reveal();
+})();
+</script>
+</body>
+</html>

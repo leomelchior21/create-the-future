@@ -1,0 +1,7 @@
+# original 4K logos (web versions are in assets/brand)
+/logos/
+.DS_Store
+Thumbs.db
+.env*
+node_modules/
+.vercel

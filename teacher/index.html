@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Teacher area | Create the Future</title>
+<link rel="icon" href="../assets/img/badge.webp">
+<style>
+@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(../assets/fonts/geist.woff2) format('woff2')}
+:root{--ink:#17171C;--mut:#62626E;--line:#E2E2E7;--bg:#F3F3F5;--y:#FFC52E;--red:#C8281F;--g:#2F6B55;--dk:#1A1A1D;--f:Geist,-apple-system,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}html{font-size:15px}body{margin:0;font:400 1rem/1.45 var(--f);color:var(--ink);background:var(--dk);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}a{color:inherit}
+:focus-visible{outline:3px solid #5B8CFF;outline-offset:2px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;gap:.4rem;min-height:2.4rem;padding:.35rem 1rem;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn.lt{background:var(--bg);color:var(--ink)}.btn.y{background:var(--y);color:var(--ink)}.btn.w{background:#fff;color:var(--ink)}.btn.sm{min-height:2rem;padding:.2rem .8rem;font-size:.9rem}.btn.red{background:#FBE9E7;color:var(--red)}
+/* login */
+.gate{min-height:100vh;display:grid;place-items:center;padding:1rem;background:radial-gradient(circle at 70% 20%,#2a2a31,#000 70%)}
+.gate form{width:min(26rem,100%);background:#fff;border-radius:1.2rem;padding:2rem;display:flex;flex-direction:column;gap:1rem;box-shadow:0 2rem 4rem -2rem #000}
+.gate img{width:13rem;height:auto}.gate h1{font-size:1.6rem;letter-spacing:-.03em}.gate p{color:var(--mut)}
+.gate input[type=password]{min-height:3rem;border:2px solid var(--line);border-radius:.8rem;padding:0 1rem;font-size:1.1rem}.gate label.rm{display:flex;gap:.5rem;align-items:center;color:var(--mut)}
+.gate .err{color:var(--red);min-height:1.3em}
+/* app */
+.top{position:sticky;top:0;z-index:10;background:#000;color:#fff;border-bottom:1px solid #ffffff14}
+.top .in{max-width:110rem;margin:auto;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1rem}
+.top img{height:1.9rem;width:auto}.top .who{color:#B9B9C2;font-size:.9rem}
+.tabs{display:flex;gap:.25rem;background:#ffffff12;padding:.25rem;border-radius:99px}.tabs button,.tabs a{padding:.35rem .9rem;border-radius:99px;font-weight:600;color:#C9C9D1;text-decoration:none;font-size:.92rem}.tabs [aria-pressed=true]{background:#fff;color:var(--ink)}
+.cls button[aria-pressed=true]{background:var(--y)}
+.sp{flex:1}.sync{font-size:.85rem;color:#B9B9C2;display:flex;align-items:center;gap:.4rem}.sync i{width:.6rem;height:.6rem;border-radius:50%;background:#3BB273}.sync.busy i{background:var(--y)}.sync.off i{background:var(--red)}
+main{max-width:110rem;margin:auto;padding:1rem}
+.card{background:#fff;border-radius:1rem;padding:1.2rem;margin-bottom:.8rem}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.hd h2{font-size:1.6rem;letter-spacing:-.03em}.hd p{color:var(--mut)}
+.lsel{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:.8rem}.lsel button{min-width:2.3rem;height:2.3rem;border-radius:.5rem;background:var(--bg);font-weight:600;font-size:.9rem;padding:0 .5rem}.lsel button[aria-pressed=true]{background:var(--ink);color:#fff}.lsel .gp{width:.6rem}
+.lsel button.has{box-shadow:inset 0 -3px 0 var(--g)}
+.stats{display:flex;gap:.5rem;flex-wrap:wrap}.stats div{background:var(--bg);border-radius:.7rem;padding:.5rem .8rem;min-width:7rem}.stats b{display:block;font-size:1.4rem;letter-spacing:-.03em;line-height:1.1}.stats span{font-size:.82rem;color:var(--mut)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:.78rem;font-weight:600;color:var(--mut);padding:.5rem .4rem;border-bottom:1px solid var(--line);white-space:nowrap;background:#fff}
+td{padding:.4rem .4rem;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.abs td:not(.keep){opacity:.35}tr.grp td{background:var(--bg);font-weight:700;font-size:.85rem;padding:.35rem .6rem}
+.nm{font-weight:600;min-width:10rem}.nm small{display:block;color:var(--mut);font-weight:400}
+.seg{display:inline-flex;gap:2px;background:var(--bg);border-radius:.55rem;padding:2px}.seg button{width:2rem;height:2rem;border-radius:.45rem;font-weight:700;color:#9A9AA4}
+.seg button[aria-pressed=true][data-v="1"]{background:#F6C9C4;color:#8A1C14}.seg button[aria-pressed=true][data-v="2"]{background:#FFE29A;color:#6B4D00}.seg button[aria-pressed=true][data-v="3"]{background:#BFE3CF;color:#1E5A3B}
+.tg{min-height:2rem;padding:.2rem .7rem;border-radius:.5rem;background:var(--bg);font-weight:600;font-size:.85rem;color:var(--mut);white-space:nowrap}
+.tg.ok{background:#BFE3CF;color:#1E5A3B}.tg.no{background:#F6C9C4;color:#8A1C14}.tg.on{background:var(--red);color:#fff}.tg.ab{background:var(--ink);color:#fff}
+td input.note{width:100%;min-width:10rem;border:1px solid var(--line);border-radius:.5rem;padding:.35rem .5rem;background:#fff}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.6rem;margin-top:1rem}.legend div{background:var(--bg);border-radius:.8rem;padding:.8rem 1rem;font-size:.88rem}.legend b{display:block;margin-bottom:.3rem}.legend p{margin:.15rem 0;color:#44444E}.legend i{font-style:normal;font-weight:700;display:inline-block;width:1.1rem}
+.tw{overflow-x:auto}
+/* students */
+.st td input,.st td select{border:1px solid var(--line);border-radius:.5rem;padding:.35rem .5rem;background:#fff;min-height:2.1rem}.st td input.n{width:4rem}.st td input.name{width:100%;min-width:12rem}
+.tools{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:10rem;border:2px solid var(--line);border-radius:.8rem;padding:.8rem}
+.dlg{position:fixed;inset:0;background:#000a;z-index:50;display:grid;place-items:center;padding:1rem}.dlg>div{background:#fff;border-radius:1.2rem;padding:1.5rem;width:min(36rem,100%);display:flex;flex-direction:column;gap:.9rem}
+/* groups */
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.6rem}
+.gc{background:var(--bg);border-radius:1rem;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+.gc h3{display:flex;align-items:center;justify-content:space-between;font-size:1.2rem}
+.gc .lg{height:3.2rem;background:#fff;border-radius:.6rem;position:relative}.gc .lg img{position:absolute;inset:.4rem;width:calc(100% - .8rem);height:calc(100% - .8rem);object-fit:contain}
+.gc select,.gc input{border:1px solid var(--line);border-radius:.5rem;padding:.35rem .5rem;background:#fff;width:100%;min-height:2.1rem}
+.gc ul{list-style:none;margin:0;padding:0}.gc li{display:flex;gap:.4rem;align-items:center;padding:.25rem 0;border-top:1px solid #0000000d}.gc li span{flex:1}.gc li select{width:auto;min-height:1.8rem;padding:.1rem .3rem}
+.gc li i{font-style:normal;font-weight:700;width:1.4rem;height:1.4rem;border-radius:.35rem;background:var(--y);display:grid;place-items:center;font-size:.8rem}
+.gc.un{background:#fff;border:2px dashed var(--line)}
+/* overview */
+.ov td,.ov th{text-align:center;padding:.3rem .25rem}.ov td.nm,.ov th.nm{text-align:left}
+.ov .c{display:inline-grid;place-items:center;width:2.1rem;height:1.9rem;border-radius:.4rem;font-size:.8rem;font-weight:700;background:var(--bg);color:#9A9AA4}
+.ov .c.r1{background:#F6C9C4;color:#8A1C14}.ov .c.r2{background:#FFE29A;color:#6B4D00}.ov .c.r3{background:#BFE3CF;color:#1E5A3B}.ov .c.a{background:var(--ink);color:#fff}
+.ov sup{color:var(--red);font-weight:700}
+.empty{color:var(--mut);padding:1rem 0}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:99px;z-index:60;font-weight:600}
+
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../assets/js/data.js"></script>
+<script>
+(function(){
+const C=window.CTF,SB=C.SB,root=document.getElementById('root');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const CL=['8A','8B','8C'];
+const LES=[...C.LESSONS.map(l=>({k:String(l.n),n:l.n,name:l.name})),{k:'W',n:'W',name:'Wildcard: Pit Stop'}].sort((a,b)=>(a.n==='W'?13.5:a.n)-(b.n==='W'?13.5:b.n));
+const RUBK=['sketchbook','english','teamwork','research'];
+const crit=k=>k==='2'?[0,1,2,3]:[0,1,2];
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const nowK=()=>{const t=new Date();let k=1;C.CAL.forEach((s,i)=>{if(D(s)<=t)k=i+1});return String(k)};
+const uid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)};
+
+/* ---------- server ---------- */
+let PASS=sessionStorage.getItem('ctf-pass')||localStorage.getItem('ctf-pass'),WHO=sessionStorage.getItem('ctf-who')||localStorage.getItem('ctf-who');
+const rpc=async(fn,args)=>{const r=await fetch(`${SB.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({p_pass:PASS,...args})});const t=await r.text();if(!r.ok){const e=new Error(t);e.status=r.status;try{e.code=JSON.parse(t).code}catch(_){}throw e}return t?JSON.parse(t):null};
+/* local cache + queue of writes that waits for the internet */
+const CK='ctf-cache',QK='ctf-queue';
+let DB={students:[],records:[],groups:[]};try{DB=JSON.parse(localStorage.getItem(CK))||DB}catch(e){}
+let Q=[];try{Q=JSON.parse(localStorage.getItem(QK))||[]}catch(e){}
+const keep=()=>{try{localStorage.setItem(CK,JSON.stringify(DB));localStorage.setItem(QK,JSON.stringify(Q))}catch(e){}};
+let flushing=false,offline=false;
+const sync=()=>{const s=$('#sync');if(!s)return;s.className='sync'+(offline?' off':Q.length?' busy':'');s.innerHTML=`<i></i>${offline?`Offline · ${Q.length} to save`:Q.length?'Saving…':'Saved'}`};
+async function flush(){if(flushing)return;flushing=true;sync();
+ while(Q.length){const op=Q[0];try{await rpc(op.fn,op.args);Q.shift();offline=false;keep();sync()}catch(e){if(e.code==='28P01'){logout();break}if(e.status&&e.status<500&&e.status!==408&&e.status!==429){console.error(e);Q.shift();keep();toast('Not saved: '+(e.message||'').slice(0,80));continue}offline=true;sync();setTimeout(flush,8000);break}}
+ flushing=false;sync()}
+addEventListener('online',flush);
+const send=(fn,args,merge)=>{if(merge){const i=Q.findIndex(o=>o.fn===fn&&o.mk===merge);if(i>0)Q.splice(i,1)}Q.push({fn,args,mk:merge});keep();flush()};
+async function load(){try{const s=await rpc('ctf_state',{});DB=s;keep();offline=false}catch(e){if(e.code==='28P01')return logout();offline=true}sync()}
+
+/* ---------- state ---------- */
+let V={view:'lesson',cl:localStorage.getItem('ctf-cl')||'8A',les:nowK(),dlg:null};
+const sts=cl=>DB.students.filter(s=>s.class===cl).sort((a,b)=>(a.group_no??99)-(b.group_no??99)||(a.number??999)-(b.number??999)||a.name.localeCompare(b.name));
+const rec=(id,k)=>DB.records.find(r=>r.student_id===id&&r.lesson===k);
+const recOr=(id,k)=>rec(id,k)||{student_id:id,lesson:k,rubric:{},material:null,removed:false,absent:false,note:''};
+const putRec=(r,deb)=>{const i=DB.records.findIndex(x=>x.student_id===r.student_id&&x.lesson===r.lesson);if(i<0)DB.records.push(r);else DB.records[i]=r;
+ const args={p_student:r.student_id,p_lesson:r.lesson,p:{rubric:r.rubric,material:r.material,removed:r.removed,absent:r.absent,note:r.note}};
+ send('ctf_save_record',args,'r'+r.student_id+r.lesson)};
+const putSt=s=>{s.updated_at=new Date().toISOString();const i=DB.students.findIndex(x=>x.id===s.id);if(i<0)DB.students.push(s);else DB.students[i]=s;send('ctf_upsert_student',{p:s},'s'+s.id)};
+const grp=(cl,g)=>DB.groups.find(x=>x.class===cl&&x.group_no===g)||{class:cl,group_no:g,company:null,business:''};
+const putGrp=x=>{const i=DB.groups.findIndex(y=>y.class===x.class&&y.group_no===x.group_no);if(i<0)DB.groups.push(x);else DB.groups[i]=x;send('ctf_save_group',{p_class:x.class,p_group:x.group_no,p_company:x.company,p_business:x.business},'g'+x.class+x.group_no)};
+
+/* ---------- login ---------- */
+function gate(msg=''){root.innerHTML=`<div class="gate"><form><img src="../assets/brand/ctf-black.webp" alt="Create the Future" width="1200" height="465"><h1>Teacher area</h1><p>Rubrics, materials, groups and the full plan of the 17 lessons.</p><input type="password" autocomplete="current-password" aria-label="Password" placeholder="Password" required><label class="rm"><input type="checkbox" checked> Remember on this device</label><button class="btn y" style="justify-content:center;min-height:3rem">Enter</button><p class="err" role="status">${esc(msg)}</p></form></div>`;
+ const f=$('form');$('input',f).focus();f.onsubmit=async e=>{e.preventDefault();const p=$('input[type=password]',f).value,rm=$('input[type=checkbox]',f).checked;$('.err',f).textContent='Checking…';
+  try{PASS=p;const w=await rpc('ctf_login',{});if(!w){PASS=null;$('.err',f).textContent='Wrong password.';return}
+   WHO=w;sessionStorage.setItem('ctf-pass',p);sessionStorage.setItem('ctf-who',w);if(rm){localStorage.setItem('ctf-pass',p);localStorage.setItem('ctf-who',w)}
+   const nx=new URLSearchParams(location.search).get('next');if(nx==='plan'){location.replace('plan.html');return}
+   await load();render()}catch(err){PASS=null;$('.err',f).textContent='No connection to the server. Try again.'}}}
+function logout(){['ctf-pass','ctf-who'].forEach(k=>{sessionStorage.removeItem(k);localStorage.removeItem(k)});PASS=null;gate()}
+
+/* ---------- views ---------- */
+function render(){const y=scrollY;
+ root.innerHTML=`<header class="top"><div class="in"><a href="../index.html" title="Student site"><img src="../assets/brand/ctf-white.webp" alt="Create the Future" width="1200" height="465"></a>
+ <div class="tabs cls" role="group" aria-label="Class">${CL.map(c=>`<button data-cl="${c}" aria-pressed="${V.cl===c}">${c}</button>`).join('')}</div>
+ <div class="tabs" role="group" aria-label="View">${[['lesson','Lesson'],['students','Students'],['groups','Groups'],['overview','Overview']].map(([k,t])=>`<button data-view="${k}" aria-pressed="${V.view===k}">${t}</button>`).join('')}<a href="plan.html">Full plan</a></div>
+ <span class="sp"></span><span class="sync" id="sync"></span><span class="who">${esc(WHO||'')}</span><button class="btn sm lt" data-act="logout">Leave</button></div></header><main>${({lesson:vLesson,students:vStudents,groups:vGroups,overview:vOverview})[V.view]()}</main>${V.dlg||''}`;
+ sync();scrollTo(0,y)}
+const lname=k=>{const l=LES.find(x=>x.k===k);return l.n==='W'?l.name:`Lesson ${l.n}: ${l.name}`};
+function vLesson(){const k=V.les,list=sts(V.cl).filter(s=>s.active),cr=crit(k);
+ const rs=list.map(s=>recOr(s.id,k)),n=list.length,abs=rs.filter(r=>r.absent).length,nomat=rs.filter(r=>r.material===false).length,mat=rs.filter(r=>r.material===true).length,rem=rs.filter(r=>r.removed).length;
+ const sc=rs.flatMap(r=>cr.map(i=>r.rubric[RUBK[i]]).filter(Boolean)),avg=sc.length?(sc.reduce((a,b)=>a+b,0)/sc.length).toFixed(1):'–';
+ const has=new Set(DB.records.filter(r=>DB.students.some(s=>s.id===r.student_id&&s.class===V.cl)).map(r=>r.lesson));
+ let g0=null;
+ return `<section class="card"><div class="lsel" role="group" aria-label="Lesson">${LES.map(l=>(l.k==='6'||l.k==='14'?'<span class="gp"></span>':'')+`<button data-les="${l.k}" aria-pressed="${V.les===l.k}" class="${has.has(l.k)?'has':''}" title="${esc(lname(l.k))}">${l.n}</button>`).join('')}</div>
+ <div class="hd"><div><h2>${V.cl} · ${esc(lname(k))}</h2><p>Tap 1, 2 or 3 for each criterion. Tap again to clear. Everything saves by itself.</p></div>
+ <div class="tools"><button class="btn sm lt" data-act="allmat">Everybody brought material</button><button class="btn sm lt" data-act="clearles">Clear this lesson</button></div></div>
+ <div class="stats"><div><b>${n-abs}/${n}</b><span>present</span></div><div><b>${mat}</b><span>brought material</span></div><div><b>${nomat}</b><span>no material</span></div><div><b>${rem}</b><span>removed from class</span></div><div><b>${avg}</b><span>rubric average</span></div></div></section>
+ <section class="card tw"><table><thead><tr><th>#</th><th>Student</th><th>Present</th><th>Material</th><th>Removed</th>${cr.map(i=>`<th title="${esc(C.RUB[i].slice(1).map((d,j)=>`${j+1}: ${d}`).join('\n'))}">${C.RUB[i][0]}</th>`).join('')}<th style="width:28%">Note</th></tr></thead><tbody>
+ ${list.length?list.map(s=>{const r=recOr(s.id,k);const gh=s.group_no!==g0?(g0=s.group_no,`<tr class="grp"><td colspan="${6+cr.length}">${s.group_no?`Group ${s.group_no}${grp(V.cl,s.group_no).company?' · '+esc(C.CASES.find(c=>c.id===grp(V.cl,s.group_no).company)?.name||''):''}`:'No group'}</td></tr>`):'';
+  return gh+`<tr class="${r.absent?'abs':''}" data-id="${s.id}"><td>${s.number??''}</td><td class="nm">${esc(s.name)}${s.role_no?`<small>${s.role_no} · ${C.JOBS[s.role_no-1][0]}</small>`:''}</td>
+  <td class="keep"><button class="tg ${r.absent?'ab':'ok'}" data-f="absent">${r.absent?'Absent':'Present'}</button></td>
+  <td><button class="tg ${r.material===true?'ok':r.material===false?'no':''}" data-f="material">${r.material===true?'✓ Brought':r.material===false?'✗ Forgot':'–'}</button></td>
+  <td><button class="tg ${r.removed?'on':''}" data-f="removed">${r.removed?'Removed':'No'}</button></td>
+  ${cr.map(i=>`<td><div class="seg" role="group" aria-label="${C.RUB[i][0]}">${[1,2,3].map(v=>`<button data-r="${RUBK[i]}" data-v="${v}" aria-pressed="${r.rubric[RUBK[i]]===v}" title="${esc(C.RUB[i][v])}">${v}</button>`).join('')}</div></td>`).join('')}
+  <td><input class="note" data-note value="${esc(r.note)}" placeholder="Note" aria-label="Note for ${esc(s.name)}"></td></tr>`}).join(''):`<tr><td colspan="9" class="empty">No students in ${V.cl}. Add them in Students.</td></tr>`}</tbody></table>
+ <div class="legend">${cr.map(i=>`<div><b>${C.RUB[i][0]}</b>${[1,2,3].map(v=>`<p><i>${v}</i>${esc(C.RUB[i][v])}</p>`).join('')}</div>`).join('')}</div></section>`}
+function vStudents(){const list=sts(V.cl);
+ return `<section class="card"><div class="hd"><div><h2>${V.cl} · Students (${list.filter(s=>s.active).length} active)</h2><p>Change a name, a number, the class or the group. Changes save by themselves.</p></div>
+ <div class="tools"><button class="btn sm" data-act="add">+ Add student</button><button class="btn sm lt" data-act="paste">Paste a list</button><button class="btn sm lt" data-act="csv">Export CSV</button></div></div>
+ <div class="tw"><table class="st"><thead><tr><th>#</th><th>Name</th><th>Class</th><th>Group</th><th>Number in the group</th><th>Active</th><th></th></tr></thead><tbody>
+ ${list.map(s=>`<tr data-id="${s.id}"><td><input class="n" type="number" min="1" max="60" data-s="number" value="${s.number??''}" aria-label="Number"></td><td><input class="name" data-s="name" value="${esc(s.name)}" aria-label="Name"></td>
+ <td><select data-s="class" aria-label="Class">${CL.map(c=>`<option ${c===s.class?'selected':''}>${c}</option>`).join('')}</select></td>
+ <td><select data-s="group_no" aria-label="Group"><option value="">–</option>${[1,2,3,4,5,6,7,8].map(g=>`<option value="${g}" ${s.group_no===g?'selected':''}>Group ${g}</option>`).join('')}</select></td>
+ <td><select data-s="role_no" aria-label="Number in the group"><option value="">–</option>${C.JOBS.map((j,i)=>`<option value="${i+1}" ${s.role_no===i+1?'selected':''}>${i+1} · ${j[0]}</option>`).join('')}</select></td>
+ <td><button class="tg ${s.active?'ok':''}" data-act="active">${s.active?'Active':'Left'}</button></td><td><button class="btn sm red" data-act="del">Delete</button></td></tr>`).join('')}</tbody></table></div></section>`}
+function vGroups(){const list=sts(V.cl).filter(s=>s.active),used=new Set(DB.groups.filter(g=>g.class===V.cl&&g.company).map(g=>g.company));
+ const G=[1,2,3,4,5,6,7,8].filter(g=>g<=Math.max(5,...list.map(s=>s.group_no||0))||grp(V.cl,g).company);
+ const card=g=>{const x=grp(V.cl,g),m=list.filter(s=>s.group_no===g).sort((a,b)=>(a.role_no||9)-(b.role_no||9)),co=C.CASES.find(c=>c.id===x.company);
+  return `<div class="gc" data-g="${g}"><h3>Group ${g}<small style="font-size:.85rem;color:var(--mut);font-weight:500">${m.length}/6</small></h3>${co?`<div class="lg"><img src="../${co.logo}" alt="${esc(co.name)}"></div>`:''}
+  <select data-gf="company" aria-label="Company of group ${g}"><option value="">Company…</option>${C.CASES.map(c=>`<option value="${c.id}" ${x.company===c.id?'selected':''}>${esc(c.name)}${used.has(c.id)&&x.company!==c.id?' (taken)':''}</option>`).join('')}</select>
+  <input data-gf="business" value="${esc(x.business||'')}" placeholder="Name of their business" aria-label="Business of group ${g}">
+  <ul>${m.map(s=>`<li data-id="${s.id}"><i>${s.role_no||'?'}</i><span>${esc(s.name)}</span><select data-s="group_no" aria-label="Move ${esc(s.name)}"><option value="">Out</option>${[1,2,3,4,5,6,7,8].map(k=>`<option value="${k}" ${k===g?'selected':''}>G${k}</option>`).join('')}</select></li>`).join('')||'<li><span style="color:var(--mut)">Nobody yet</span></li>'}</ul></div>`};
+ const un=list.filter(s=>!s.group_no);
+ return `<section class="card"><div class="hd"><div><h2>${V.cl} · Groups</h2><p>Up to 6 per group. Each group gets one company. Number in the group = job (1 Leader … 6 Reporter).</p></div>
+ <div class="tools"><button class="btn sm" data-act="auto">Make groups of 6</button><button class="btn sm lt" data-act="roles">Give numbers 1–6</button><button class="btn sm lt" data-act="draw">Draw companies</button><button class="btn sm red" data-act="ungroup">Clear groups</button></div></div>
+ <div class="groups">${G.map(card).join('')}<div class="gc un"><h3>Without a group <small style="font-size:.85rem;color:var(--mut);font-weight:500">${un.length}</small></h3><ul>${un.map(s=>`<li data-id="${s.id}"><span>${esc(s.name)}</span><select data-s="group_no" aria-label="Group for ${esc(s.name)}"><option value="">–</option>${[1,2,3,4,5,6,7,8].map(k=>`<option value="${k}">G${k}</option>`).join('')}</select></li>`).join('')||'<li><span style="color:var(--mut)">Everybody has a group.</span></li>'}</ul></div></div></section>`}
+function vOverview(){const list=sts(V.cl).filter(s=>s.active);
+ const cell=(s,l)=>{const r=rec(s.id,l.k);if(!r)return '<span class="c">·</span>';if(r.absent)return '<span class="c a" title="Absent">A</span>';const v=crit(l.k).map(i=>r.rubric[RUBK[i]]).filter(Boolean),a=v.length?v.reduce((x,y)=>x+y,0)/v.length:0;
+  return `<span class="c ${a?'r'+Math.round(a):''}" title="${esc(lname(l.k))}${r.material===false?' · no material':''}${r.removed?' · removed':''}${r.note?' · '+esc(r.note):''}">${a?a.toFixed(1):'·'}</span>${r.material===false?'<sup title="No material">M</sup>':''}${r.removed?'<sup title="Removed">R</sup>':''}`};
+ const tot=s=>{const rs=DB.records.filter(r=>r.student_id===s.id);return {nm:rs.filter(r=>r.material===false).length,rm:rs.filter(r=>r.removed).length,ab:rs.filter(r=>r.absent).length}};
+ return `<section class="card"><div class="hd"><div><h2>${V.cl} · Overview</h2><p>Average of the rubric in each lesson. <b style="color:var(--red)">M</b> no material · <b style="color:var(--red)">R</b> removed · A absent. Tap a lesson number to open it.</p></div><button class="btn sm lt" data-act="csv">Export CSV</button></div>
+ <div class="tw"><table class="ov"><thead><tr><th class="nm">Student</th>${LES.map(l=>`<th><button data-les="${l.k}" data-go="lesson" title="${esc(lname(l.k))}">${l.n}</button></th>`).join('')}<th>No mat.</th><th>Removed</th><th>Absent</th></tr></thead><tbody>
+ ${list.map(s=>{const t=tot(s);return `<tr><td class="nm">${esc(s.name)}<small>${s.group_no?'Group '+s.group_no:''}</small></td>${LES.map(l=>`<td>${cell(s,l)}</td>`).join('')}<td>${t.nm||''}</td><td>${t.rm||''}</td><td>${t.ab||''}</td></tr>`}).join('')}</tbody></table></div></section>`}
+
+/* ---------- actions ---------- */
+const stOf=el=>DB.students.find(s=>s.id===el.closest('[data-id]')?.dataset.id);
+const dlg=h=>{V.dlg=h?`<div class="dlg" role="dialog" aria-modal="true"><div>${h}</div></div>`:null;render()};
+root.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
+ if(b.dataset.cl){V.cl=b.dataset.cl;localStorage.setItem('ctf-cl',V.cl);return render()}
+ if(b.dataset.view){V.view=b.dataset.view;return render()}
+ if(b.dataset.les){V.les=b.dataset.les;if(b.dataset.go)V.view='lesson';return render()}
+ const s=stOf(b),k=V.les;
+ if(b.dataset.f&&s){const r=structuredClone(recOr(s.id,k)),f=b.dataset.f;if(f==='material')r.material=r.material===null?true:r.material===true?false:null;else r[f]=!r[f];putRec(r);return render()}
+ if(b.dataset.r&&s){const r=structuredClone(recOr(s.id,k)),v=+b.dataset.v;r.rubric={...r.rubric};if(r.rubric[b.dataset.r]===v)delete r.rubric[b.dataset.r];else r.rubric[b.dataset.r]=v;putRec(r);
+  $$(`button[data-r="${b.dataset.r}"]`,b.parentNode).forEach(x=>x.setAttribute('aria-pressed',r.rubric[b.dataset.r]===+x.dataset.v));return}
+ const a=b.dataset.act;if(!a)return;
+ if(a==='logout')return logout();
+ if(a==='allmat'){sts(V.cl).filter(x=>x.active).forEach(x=>{const r=structuredClone(recOr(x.id,k));if(!r.absent&&r.material===null){r.material=true;putRec(r)}});return render()}
+ if(a==='clearles'){if(!confirm(`Clear everything of ${lname(k)} in ${V.cl}?`))return;sts(V.cl).forEach(x=>{if(rec(x.id,k))putRec({student_id:x.id,lesson:k,rubric:{},material:null,removed:false,absent:false,note:''})});return render()}
+ if(a==='add'){const l=sts(V.cl),n=Math.max(0,...l.map(x=>x.number||0))+1;putSt({id:uid(),class:V.cl,name:'New student',number:n,group_no:null,role_no:null,active:true,notes:''});render();const ins=$$('input.name');ins[ins.length-1]?.select();return}
+ if(a==='del'&&s){if(!confirm(`Delete ${s.name} and all their marks?`))return;DB.students=DB.students.filter(x=>x.id!==s.id);DB.records=DB.records.filter(r=>r.student_id!==s.id);send('ctf_delete_student',{p_id:s.id});return render()}
+ if(a==='active'&&s){putSt({...s,active:!s.active});return render()}
+ if(a==='paste')return dlg(`<h2>Paste a list for ${V.cl}</h2><p style="color:var(--mut)">One student per line. You can add the group after a comma: <i>Ana Souza, 3</i></p><textarea id="pl" placeholder="Ana Souza&#10;Bruno Lima, 2"></textarea><label style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" id="rp" checked> Replace the placeholders “Student 01…” first</label><div class="tools"><button class="btn" data-act="import">Add to ${V.cl}</button><button class="btn lt" data-act="close">Cancel</button></div>`);
+ if(a==='close')return dlg(null);
+ if(a==='import'){const lines=$('#pl').value.split('\n').map(x=>x.trim()).filter(Boolean),rp=$('#rp').checked;if(!lines.length)return dlg(null);
+  let ph=sts(V.cl).filter(x=>/^Student \d+$/.test(x.name)).sort((a,b)=>a.number-b.number),n=Math.max(0,...sts(V.cl).map(x=>x.number||0));const out=[];
+  lines.forEach(t=>{const [nm,g]=t.split(/[,;\t]/).map(x=>x.trim());const gn=parseInt(g,10)||null;const p=rp&&ph.shift();
+   const st=p?{...p,name:nm,group_no:gn??p.group_no}:{id:uid(),class:V.cl,name:nm,number:++n,group_no:gn,role_no:null,active:true,notes:''};out.push(st)});
+  if(rp)ph.forEach(p=>out.push({...p,active:false}));
+  out.forEach(x=>{const i=DB.students.findIndex(y=>y.id===x.id);if(i<0)DB.students.push(x);else DB.students[i]=x});send('ctf_bulk_students',{p:out});
+  V.dlg=null;toast(`${lines.length} students in ${V.cl}`);return render()}
+ if(a==='auto'){const l=sts(V.cl).filter(x=>x.active),free=l.filter(x=>!x.group_no);const cnt={};l.forEach(x=>{if(x.group_no)cnt[x.group_no]=(cnt[x.group_no]||0)+1});
+  const need=Math.max(Math.ceil(l.length/6),...Object.keys(cnt).map(Number));free.forEach(x=>{let g=1,best=null;for(g=1;g<=Math.max(need,1);g++)if((cnt[g]||0)<6&&(best===null||(cnt[g]||0)<(cnt[best]||0)))best=g;if(best===null)best=need+1;cnt[best]=(cnt[best]||0)+1;x.group_no=best});
+  if(free.length)send('ctf_bulk_students',{p:free});free.forEach(putLocal);toast(free.length?`${free.length} students placed`:'Everybody has a group');return render()}
+ if(a==='roles'){const l=sts(V.cl).filter(x=>x.active&&x.group_no),ch=[];const by={};l.forEach(x=>(by[x.group_no]=by[x.group_no]||[]).push(x));Object.values(by).forEach(m=>{const used=new Set(m.map(x=>x.role_no).filter(Boolean));let r=1;m.forEach(x=>{if(!x.role_no||m.filter(y=>y.role_no===x.role_no).length>1&&x!==m.find(y=>y.role_no===x.role_no)){while(used.has(r))r++;if(r<=6){x.role_no=r;used.add(r);ch.push(x)}}})});if(ch.length){send('ctf_bulk_students',{p:ch});ch.forEach(putLocal)}toast(ch.length?`${ch.length} numbers given`:'Every student has a number');return render()}
+ if(a==='draw'){const G=[...new Set(sts(V.cl).filter(x=>x.active&&x.group_no).map(x=>x.group_no))].sort((a,b)=>a-b);const pool=C.CASES.map(c=>c.id).filter(id=>id!=='BLOCKBUSTER').sort(()=>Math.random()-.5);
+  if(DB.groups.some(g=>g.class===V.cl&&g.company)&&!confirm('Draw again? The companies of the groups will change.'))return;G.forEach((g,i)=>putGrp({...grp(V.cl,g),company:pool[i]||null}));toast('Companies drawn. Blockbuster stays out: the class studies it together.');return render()}
+ if(a==='ungroup'){if(!confirm(`Remove all students of ${V.cl} from their groups?`))return;const ch=sts(V.cl).filter(x=>x.group_no||x.role_no).map(x=>({...x,group_no:null,role_no:null}));ch.forEach(putLocal);if(ch.length)send('ctf_bulk_students',{p:ch});return render()}
+ if(a==='csv'){const l=sts(V.cl),rows=[['class','number','name','group','role','lesson','present','material','removed',...RUBK,'note']];l.forEach(s=>LES.forEach(le=>{const r=rec(s.id,le.k);if(r)rows.push([s.class,s.number??'',s.name,s.group_no??'',s.role_no??'',le.k,r.absent?'no':'yes',r.material===null?'':r.material?'yes':'no',r.removed?'yes':'no',...RUBK.map(k=>r.rubric[k]??''),r.note])}));
+  if(rows.length===1)l.forEach(s=>rows.push([s.class,s.number??'',s.name,s.group_no??'',s.role_no??'','','','','','','','','','']));
+  const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n'),u=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'})),x=document.createElement('a');x.href=u;x.download=`create-the-future-${V.cl}.csv`;x.click();return}
+});
+const putLocal=x=>{const i=DB.students.findIndex(y=>y.id===x.id);x.updated_at=new Date().toISOString();if(i<0)DB.students.push(x);else DB.students[i]=x;keep()};
+root.addEventListener('change',e=>{const el=e.target;
+ if(el.dataset.s){const s=stOf(el);if(!s)return;let v=el.value;if(['number','group_no','role_no'].includes(el.dataset.s))v=v===''?null:parseInt(v,10);if(el.dataset.s==='name')v=v.trim()||s.name;putSt({...s,[el.dataset.s]:v});if(el.dataset.s!=='name'&&el.dataset.s!=='number')render();return}
+ if(el.dataset.gf){const g=+el.closest('[data-g]').dataset.g,x={...grp(V.cl,g),[el.dataset.gf]:el.value||null};putGrp(x);if(el.dataset.gf==='company')render()}});
+let nt;root.addEventListener('input',e=>{const el=e.target;if(el.dataset.note===undefined)return;const s=stOf(el);clearTimeout(nt);nt=setTimeout(()=>{const r=structuredClone(recOr(s.id,V.les));r.note=el.value;putRec(r)},500)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&V.dlg)dlg(null)});
+
+/* ---------- start ---------- */
+if(!PASS)gate();else{render();load().then(()=>{if(PASS)render();flush()})}
+})();
+</script>
+</body>
+</html>

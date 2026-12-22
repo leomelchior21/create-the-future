@@ -1,0 +1,24 @@
+/* Create the Future: helpers for the student pages */
+(function(){
+const C=window.CTF;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sv=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const ic={next:sv('<path d="M9 5l7 7-7 7"/>'),back:sv('<path d="M15 5l-7 7 7 7"/>'),out:sv('<path d="M8 16L17 7M9 7h8v8"/>'),full:sv('<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>'),play:sv('<path d="M7 5l12 7-12 7z"/>'),lock:sv('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),cal:sv('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>')};
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=s=>{const d=D(s);return `${MO[d.getMonth()]} ${d.getDate()}`};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+/* the lesson of this week, or the next one; 0 = before the start, 18 = after the end */
+const nowLesson=()=>{const t=today();let k=0;C.CAL.forEach((s,i)=>{if(D(s)<=t)k=i+1});if(!k)return 0;const last=D(C.CAL[k-1]);last.setDate(last.getDate()+7);return t<last?k:(k<C.CAL.length?k+1:18)};
+const phaseOf=n=>C.PH.findIndex(p=>n>=p[1]&&n<=p[2]);
+const L=n=>C.LESSONS.find(l=>l.n===n);
+const CO=id=>C.CASES.find(c=>c.id===id);
+const asset=p=>p;
+/* every link that leaves the page opens in a new tab, and the current tab stays open */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');if(h.startsWith('#'))return;a.target='_blank';a.rel='noopener'},true);
+/* reveal on scroll */
+const reveal=r=>{const els=[...(r||document).querySelectorAll('.reveal:not(.in)')];if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))};
+const words=(t,d0=0,step=.07)=>t.split(' ').map((w,i)=>`<span style="animation-delay:${(d0+i*step).toFixed(2)}s">${esc(w)}</span>`).join(' ');
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+window.U={C,esc,ic,D,fmt,today,nowLesson,phaseOf,L,CO,reveal,words,calm,asset};
+})();
