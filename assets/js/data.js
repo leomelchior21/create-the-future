@@ -11,7 +11,7 @@ const LESSONS=[
   "n": 1,
   "name": "Adapt or Fall",
   "q": "Why do strong things fall?",
-  "out": "A team, a tower and your first sketchbook page",
+  "out": "A paper tower",
   "words": [
    "tall",
    "base",
@@ -33,12 +33,11 @@ const LESSONS=[
     "min": 10,
     "cl": "Find the group, write the header and draw the tallest thing they know",
     "steps": [
-     "Find your group. Sit down.",
-     "Open your sketchbook on two clean pages.",
-     "Write the header: Name, Class, Date, Lesson topic.",
+     "Sit with your group.",
+     "Write the header.",
      "Draw the tallest thing you know."
     ],
-    "done": "Your header is complete.",
+    "done": "Header and drawing.",
     "you": "At the door: tells each student the group and the role.",
     "adult": "Gives the sketchbooks and helps with the header."
    },
@@ -47,12 +46,11 @@ const LESSONS=[
     "min": 15,
     "cl": "See the exhibition, learn the six roles and the silence signal, hear the challenge",
     "steps": [
-     "Look: this is where we are going.",
-     "Learn the six roles. Find your role.",
-     "Hand up means silence. We practice twice.",
-     "Listen to the challenge: the tallest paper tower."
+     "Look at the TV.",
+     "Find your role.",
+     "Hand up = silence."
     ],
-    "done": "You know your role and the silence signal.",
+    "done": "You know your role.",
     "you": "Shows the exhibition. Calls each role to stand up and says its job. Practices the signal twice. Shows the challenge.",
     "adult": "Shows each job at one table, as a student."
    },
@@ -61,12 +59,11 @@ const LESSONS=[
     "min": 7,
     "cl": "Plan their own tower in the sketchbook, without touching the paper",
     "steps": [
-     "Do not touch the paper yet.",
-     "Draw YOUR tower in your sketchbook.",
-     "Write 2 labels: top and base.",
-     "Read your job for the build."
+     "Do not touch the paper.",
+     "Draw your tower.",
+     "Write 2 labels: top, base."
     ],
-    "done": "You have one tower drawing.",
+    "done": "One tower drawing.",
     "you": "Keeps the time. Gives no tips.",
     "adult": "Puts 6 sheets and 1 m of tape on the side table for each group."
    },
@@ -75,12 +72,11 @@ const LESSONS=[
     "min": 43,
     "cl": "Show the plans, choose one, build in 25 min and measure",
     "steps": [
-     "Show your drawing. 30 seconds each.",
-     "Choose one idea, or mix two.",
-     "Build it. Each role does its job.",
-     "Hands off! We count to 10. Leo measures."
+     "Show your drawing.",
+     "Choose one idea.",
+     "Build it. Each role does its job."
     ],
-    "done": "It stands for 10 seconds without hands.",
+    "done": "It stands for 10 seconds.",
     "early": "Make it taller.",
     "you": "Walks around and gives no tips. Says when 5 min are left. Measures every tower and types the height on the TV.",
     "adult": "Checks the rules: 6 sheets and 1 m of tape. Takes photos."
@@ -90,28 +86,25 @@ const LESSONS=[
     "min": 15,
     "cl": "Draw the group's tower, write the height and one sentence with because, check the list",
     "steps": [
-     "Draw your group's tower in your sketchbook.",
+     "Draw your group’s tower.",
      "Write the height.",
-     "Write: Our tower stood / fell because ___.",
-     "Check the list. Leave the table clean."
+     "Our tower stood / fell because ___."
     ],
-    "done": "Your two pages are complete.",
     "you": "Models one sentence with “because” on the board. Closes with the hook.",
     "adult": "Stamps the sketchbooks."
    }
   ],
   "check": [
-   "I know my group and my role.",
-   "We built one tower with 6 sheets and 1 m of tape.",
-   "We measured it. It stood for 10 seconds, or we know why it fell.",
-   "My two pages are complete, with one sentence with “because”."
+   "I know my role.",
+   "We built and measured our tower.",
+   "My two pages are complete."
   ]
  },
  {
   "n": 2,
   "name": "Open the Case",
   "q": "How does a famous company disappear?",
-  "out": "Six facts with a year, in order",
+  "out": "A timeline",
   "words": [
    "founded",
    "launch",
@@ -134,11 +127,10 @@ const LESSONS=[
     "min": 8,
     "cl": "Write the header and one brand that the family remembers",
     "steps": [
-     "Open your sketchbook. Write the header.",
-     "Left page, at the top: write one brand that your family talks about.",
-     "It does not exist anymore."
+     "Write the header.",
+     "Write one brand your family remembers."
     ],
-    "done": "One brand is in your sketchbook.",
+    "done": "One brand.",
     "you": "Listens to 3 answers.",
     "adult": "Takes attendance."
    },
@@ -147,13 +139,11 @@ const LESSONS=[
     "min": 17,
     "cl": "See the 9,000 lights go out, watch 2 min of the video, vote, get the company and watch one role done by the teacher",
     "steps": [
-     "Watch: 9,000 stores, then one.",
-     "Watch 2 minutes of the video.",
-     "Vote: you are the boss.",
-     "Look at the TV: the company of your group.",
-     "Watch Leo do role 4, step by step."
+     "Look at the TV.",
+     "Find your company and your role.",
+     "Watch role 4, step by step."
     ],
-    "done": "You know your company and your role.",
+    "done": "You know your company and role.",
     "you": "Shows the lights, the video and the vote. Draws the companies. Models role 4 with Blockbuster: question, search, answer, second website, 3 more questions.",
     "adult": "Checks that each student opened lesson 2, the company and the role."
    },
@@ -162,14 +152,12 @@ const LESSONS=[
     "min": 30,
     "cl": "Research their own question alone, write the fact, check the year and answer 3 more questions",
     "steps": [
-     "Open lesson 2. Tap your company. Tap your role.",
-     "Read your question. Search on Google, alone.",
-     "Write in your sketchbook: In ____, the company ____.",
-     "Check the year in a second website.",
-     "Answer your 3 more questions."
+     "Read your question.",
+     "Search on Google.",
+     "Write the answer and 3 more."
     ],
-    "done": "One fact, one year, two websites and 3 more answers.",
-    "early": "Help a person in your group. Do not answer for them.",
+    "done": "One answer, two websites, 3 more answers.",
+    "early": "Help a friend. Do not answer for them.",
     "you": "Walks around: “Show me the website.”",
     "adult": "Stays with students who are stuck. Checks the years with the answer key."
    },
@@ -178,13 +166,12 @@ const LESSONS=[
     "min": 17,
     "cl": "Read the facts from role 1 to 6, put the years in order and mark the bad moment",
     "steps": [
-     "Read your fact aloud: role 1, then role 2…",
-     "Put the years in order, from old to new.",
-     "Everybody copies the timeline on the right page.",
-     "Choose the bad moment. Mark it in red."
+     "Read your fact. Role 1 first.",
+     "Put the years in order.",
+     "Mark the bad moment in red."
     ],
-    "done": "Your group can tell the story in 30 seconds.",
-    "early": "Tell it again without reading.",
+    "done": "Your timeline is in order.",
+    "early": "Tell the story without reading.",
     "you": "Listens to half of the groups.",
     "adult": "Listens to the other half and stamps."
    },
@@ -194,9 +181,7 @@ const LESSONS=[
     "cl": "Each Speaker tells the story of the company in 30 seconds",
     "steps": [
      "Speakers (role 4), stand up.",
-     "Tell the story of your company in 30 seconds.",
-     "Start: In ____, ____ started. End: In ____, it ____.",
-     "Everybody listens. Then one question for each group."
+     "Tell the story in 30 seconds."
     ],
     "done": "Every group told its story.",
     "you": "Calls each group and keeps the 30 seconds.",
@@ -208,26 +193,23 @@ const LESSONS=[
     "cl": "Check the list and leave the table ready",
     "steps": [
      "Check the list.",
-     "Something missing? Do it now.",
-     "Role 2 returns the material. The table is ready."
+     "Role 2 returns the material."
     ],
-    "done": "Every item has a check.",
     "you": "Closes with the hook.",
     "adult": "Checks the tables."
    }
   ],
   "check": [
-   "I answered my question: one fact, one year, two websites.",
-   "I answered my 3 more questions.",
-   "We put our facts in order. The bad moment is in red.",
-   "Our Speaker told the story to the class."
+   "I answered my question.",
+   "I answered 3 more questions.",
+   "Our timeline is in order."
   ]
  },
  {
   "n": 3,
   "name": "The Domino Effect",
   "q": "Who pushed the first domino?",
-  "out": "A chain of causes that really falls",
+  "out": "A domino chain",
   "words": [
    "because",
    "so",
@@ -251,11 +233,11 @@ const LESSONS=[
     "min": 8,
     "cl": "Copy the bad moment of the timeline and write one guess",
     "steps": [
-     "Open your sketchbook. Write the header.",
-     "Copy the bad moment of your timeline.",
-     "Why did it happen? Write one guess."
+     "Write the header.",
+     "Copy the bad moment.",
+     "Why? Write one guess."
     ],
-    "done": "One guess is in your sketchbook.",
+    "done": "One guess.",
     "you": "Listens to 3 guesses.",
     "adult": "Takes attendance."
    },
@@ -264,11 +246,10 @@ const LESSONS=[
     "min": 12,
     "cl": "Watch the Blockbuster dominoes fall and learn the six domino questions",
     "steps": [
-     "Watch: one push, and everything falls.",
-     "Look at the six dominoes. Each one is a role.",
-     "A fact has proof in the text. An opinion has no proof."
+     "Look at the TV.",
+     "Find your domino."
     ],
-    "done": "You know the question of your domino.",
+    "done": "You know your domino question.",
     "you": "Pushes the Blockbuster dominoes on the TV and reads each one with “so”. Shows one fact and one opinion.",
     "adult": "Gives half a sheet of thick paper to each student."
    },
@@ -277,14 +258,12 @@ const LESSONS=[
     "min": 28,
     "cl": "Answer their domino question with proof from the case file, write it with so and make the domino",
     "steps": [
-     "Open lesson 3. Read the case file of your company.",
-     "Read the question of your domino.",
-     "Find the answer. Copy the proof: 3 to 6 words.",
-     "Write your domino in your sketchbook, with “so”.",
-     "Make your domino: fold the foot, write the sentence, draw."
+     "Read your question.",
+     "Find the proof in the case file.",
+     "Make your domino."
     ],
-    "done": "Your domino has a sentence, a proof and a drawing.",
-    "early": "Help the next domino of your group.",
+    "done": "Sentence, proof and drawing.",
+    "early": "Help the next domino.",
     "you": "Asks: “Where is the proof?”",
     "adult": "Stays with the 2 weaker groups."
    },
@@ -294,13 +273,11 @@ const LESSONS=[
     "cl": "Put the dominoes 1 to 6 in order, read the chain, fix it and make it fall",
     "steps": [
      "Put the dominoes in order: 1 to 6.",
-     "Read the chain aloud. Does every “so” make sense?",
-     "Something is wrong? Fix one domino.",
-     "Copy the chain on your right page.",
-     "Stand them up. Push the first one."
+     "Read the chain with “so”.",
+     "Push the first one!"
     ],
     "done": "All six fall in order.",
-    "early": "Which domino could the company stop? Why?",
+    "early": "Which domino could the company stop?",
     "you": "Listens to each chain and stamps.",
     "adult": "Helps to stand the dominoes up."
    },
@@ -309,27 +286,24 @@ const LESSONS=[
     "min": 15,
     "cl": "Giant line with the dominoes of all the groups, check the list",
     "steps": [
-     "Giant line: all the groups make one long line.",
-     "Leo pushes the first domino.",
-     "Check the list. Leave the table ready."
+     "Giant line: all the groups.",
+     "Check the list."
     ],
-    "done": "The giant line fell.",
     "you": "Leads the giant line. Closes with the hook.",
     "adult": "Films the giant line. Keeps one domino per group."
    }
   ],
   "check": [
-   "I found the answer to my domino question and the proof.",
-   "My domino has a sentence with “so” and a drawing.",
-   "Our six dominoes fall in order.",
-   "The chain is on my right page."
+   "I found my proof.",
+   "My domino is ready.",
+   "Our six dominoes fell."
   ]
  },
  {
   "n": 4,
   "name": "Front Page",
   "q": "Can you tell this story in 10 seconds?",
-  "out": "Panel 01, The Failure We Studied",
+  "out": "Panel 01",
   "words": [
    "headline",
    "love",
@@ -352,12 +326,11 @@ const LESSONS=[
     "min": 8,
     "cl": "Choose the better headline and write one headline for the company",
     "steps": [
-     "Open your sketchbook. Write the header.",
-     "Which headline is better? A: “The company had some problems.” B: “9,000 stores. Then one.”",
-     "Write: I choose ___ because ___.",
-     "Write one headline for your company: 6 words or less."
+     "Write the header.",
+     "Headline A or B? Choose one.",
+     "Write one headline: 6 words."
     ],
-    "done": "Your headline is in your sketchbook.",
+    "done": "One headline.",
     "you": "Asks 3 students: “Why?”",
     "adult": "Takes attendance."
    },
@@ -366,12 +339,10 @@ const LESSONS=[
     "min": 12,
     "cl": "See a front page for 5 seconds and the model of Panel 01, one part for each role",
     "steps": [
-     "Look at the front page for 5 seconds.",
-     "What do you remember? The big words.",
-     "Look at Panel 01: one headline and six parts.",
-     "Your role is your part."
+     "Look at the TV.",
+     "Find your part of the panel."
     ],
-    "done": "You know your part of the panel.",
+    "done": "You know your part.",
     "you": "Shows the front page for 5 seconds. Shows Panel 01 and the six parts.",
     "adult": "Cuts 1 white A4 into 6 cards for each group and gives 1 black A4 card."
    },
@@ -380,14 +351,12 @@ const LESSONS=[
     "min": 30,
     "cl": "Make their own part of Panel 01: pencil in the sketchbook, check, then marker on the card",
     "steps": [
-     "Open lesson 4. Read your part.",
-     "Use your notes from lesson 2.",
      "Pencil first, in your sketchbook.",
-     "Show it to the Checker (role 5). The Checker shows Leo.",
-     "Copy it on your card with a marker. Big letters!"
+     "Show the Checker (role 5).",
+     "Marker on your card. Big!"
     ],
-    "done": "Your part is ready. A person can read it from 2 meters.",
-    "early": "Help the slowest part. No new decoration.",
+    "done": "Readable from 2 meters.",
+    "early": "Help the slowest part.",
     "you": "English table: checks the Checkers.",
     "adult": "Glue table."
    },
@@ -396,10 +365,8 @@ const LESSONS=[
     "min": 22,
     "cl": "Read the headlines, vote, write the winner and glue the panel",
     "steps": [
-     "Read all the headlines aloud.",
-     "Vote. Not for your own!",
-     "The Writer (role 3) writes the winner big, at the top.",
-     "Glue the 6 parts in order on the black card.",
+     "Vote for one headline.",
+     "Glue the 6 parts in order.",
      "Go 2 meters back. Can you read it?"
     ],
     "done": "Panel 01 is complete.",
@@ -411,12 +378,10 @@ const LESSONS=[
     "min": 8,
     "cl": "The 10-second test: each Speaker shows the panel and the class says what they remember",
     "steps": [
-     "Speakers (role 4), hold up your panel.",
-     "The class looks for 10 seconds.",
-     "The class says what they remember.",
-     "Nobody remembers the headline? Make it bigger."
+     "Speakers, hold up the panel.",
+     "The class looks for 10 seconds."
     ],
-    "done": "Every panel passed the 10-second test.",
+    "done": "Every panel passed the test.",
     "you": "Counts 10 seconds for each panel.",
     "adult": "Takes a photo of each panel."
    },
@@ -425,28 +390,24 @@ const LESSONS=[
     "min": 10,
     "cl": "Copy the 3 interview questions for home, check the list",
     "steps": [
-     "Your mission at home: interview a person older than 30.",
-     "Copy the 3 questions on your right page.",
-     "Phone or WhatsApp is OK. Portuguese is OK.",
-     "Check the list. Leave the table ready."
+     "Copy the 3 interview questions.",
+     "Check the list."
     ],
-    "done": "The 3 questions are in your sketchbook.",
     "you": "Explains the interview with one example.",
     "adult": "Keeps the panels in the class folder."
    }
   ],
   "check": [
-   "I wrote one headline with 6 words or less.",
-   "I made my part of Panel 01.",
+   "I made my part of the panel.",
    "Our panel passed the 10-second test.",
-   "The 3 interview questions are in my sketchbook."
+   "The 3 questions are in my sketchbook."
   ]
  },
  {
   "n": 5,
   "name": "Memory Lab",
   "q": "What is worth keeping?",
-  "out": "Two rules for your own business",
+  "out": "Two rules",
   "words": [
    "remember",
    "used to",
@@ -464,12 +425,11 @@ const LESSONS=[
     "min": 8,
     "cl": "Read the interview and underline the best memory",
     "steps": [
-     "Open your sketchbook. Write the header.",
+     "Write the header.",
      "Read your interview.",
-     "Underline the best memory.",
-     "No interview? Write a place you loved that closed."
+     "Underline the best memory."
     ],
-    "done": "One memory is underlined.",
+    "done": "One memory.",
     "you": "Counts how many interviews arrived.",
     "adult": "Takes attendance."
    },
@@ -478,12 +438,10 @@ const LESSONS=[
     "min": 18,
     "cl": "Listen to a live guest, write 3 words and play Keep or avoid",
     "steps": [
-     "Listen to our guest. Write 3 words, not sentences.",
-     "You can ask one question.",
-     "Play: keep or avoid?",
-     "People do not miss a store. They miss a feeling."
+     "Listen to our guest.",
+     "Write 3 words."
     ],
-    "done": "Three words in your sketchbook.",
+    "done": "Three words.",
     "you": "Interviews the guest with the 3 questions (10 min). Plays Keep or avoid with Blockbuster.",
     "adult": "Stays with the guest, or is the guest."
    },
@@ -492,14 +450,12 @@ const LESSONS=[
     "min": 25,
     "cl": "Find one KEEP idea (roles 1-3) or one AVOID idea (roles 4-6) and write one memory in English",
     "steps": [
-     "Open lesson 5. Read your role question.",
-     "Roles 1, 2 and 3 look for KEEP. Roles 4, 5 and 6 look for AVOID.",
-     "Use the case file, your interview and your dominoes.",
-     "Write one memory: People loved ___.",
-     "Write your idea: We will keep ___. / We will avoid ___."
+     "Read your question.",
+     "Write: People loved ___.",
+     "Write your rule: 6 words."
     ],
-    "done": "One memory and one rule idea are in your sketchbook.",
-    "early": "Write a second idea.",
+    "done": "One memory, one rule.",
+    "early": "Write a second rule.",
     "you": "Asks: “Is it a product or a feeling?”",
     "adult": "Stays with the 2 weaker groups."
    },
@@ -508,14 +464,11 @@ const LESSONS=[
     "min": 22,
     "cl": "KEEP team and AVOID team each choose one rule, everybody writes both",
     "steps": [
-     "KEEP team (1, 2, 3): read your ideas. Choose one.",
-     "AVOID team (4, 5, 6): read your ideas. Choose one.",
-     "Make each rule short: 6 words or less.",
-     "Everybody writes both rules big on the right page.",
-     "The Leader (role 1) asks for the stamp."
+     "KEEP team: choose one rule.",
+     "AVOID team: choose one rule.",
+     "Everybody writes both rules."
     ],
     "done": "KEEP and AVOID have the stamp.",
-    "early": "Which app today breaks your AVOID rule?",
     "you": "Stamps half of the groups.",
     "adult": "Stamps the other half."
    },
@@ -524,20 +477,18 @@ const LESSONS=[
     "min": 17,
     "cl": "Count the stamps of lessons 1 to 5, finish what is missing, check the list",
     "steps": [
-     "Count your stamps from lesson 1 to lesson 5.",
-     "Which page is missing something? Finish it now.",
-     "Check the list. Leave the table ready."
+     "Count your stamps: lessons 1 to 5.",
+     "Finish what is missing.",
+     "Check the list."
     ],
-    "done": "Five lessons, five complete pages.",
     "you": "Checks the sketchbooks of 3 groups. Closes the research.",
     "adult": "Checks the other 3 groups."
    }
   ],
   "check": [
-   "I listened to our guest and wrote three words.",
-   "I wrote one memory in simple English.",
-   "We have two rules, KEEP and AVOID, with the stamp.",
-   "My pages from lesson 1 to lesson 5 are complete."
+   "I wrote 3 words from the guest.",
+   "We have a KEEP rule and an AVOID rule.",
+   "My pages 1 to 5 are complete."
   ]
  },
  {
@@ -714,44 +665,44 @@ window.CTF={CASES,BRIEFS,LESSONS,
  /* lesson 2: 3 more questions per role, after the first answer */
  FOLLOW:[
  [
-  "In what year did it start?",
-  "What did it sell or do first?",
-  "Draw the first product, store or logo."
+  "What year did it start?",
+  "What did it sell first?",
+  "Draw the first product or logo."
  ],
  [
-  "How did people use it? Write: First… Then… Last…",
-  "What was new about it at that time?",
+  "How did people use it?",
+  "What was new about it?",
   "Draw it with 2 labels."
  ],
  [
-  "Who used it? Kids, teenagers, families or adults?",
-  "Find one thing people remember about it.",
-  "Why did people love it? Write: People loved ___."
+  "Who used it? Kids, teens or adults?",
+  "What do people remember about it?",
+  "Write: People loved ___."
  ],
  [
-  "In what year was it at the top?",
-  "Find one more big number: stores, users, people or money.",
-  "Who was its biggest rival at that time?"
+  "What year was it at the top?",
+  "Find one more big number.",
+  "Who was its big rival?"
  ],
  [
-  "What new thing arrived in the world?",
-  "Why was the new thing better for people?",
-  "Did the company change fast or slow? What did it do?"
+  "What new thing arrived?",
+  "Why was the new thing better?",
+  "Did the company change fast or slow?"
  ],
  [
-  "In what year did it end, close or get sold?",
-  "What happened to the stores, the workers or the users?",
-  "Does the name exist today? Where?"
+  "What year did it end?",
+  "What happened to the workers or users?",
+  "Does the name exist today?"
  ]
 ],
  /* lesson 1: the job of each role during the build */
  TOWER6:[
- "Read the rules aloud. Say when the 3 minutes to plan are over.",
- "Get 6 sheets and 1 m of tape. You are the only one who stands up.",
- "Write the plan of the group: who builds which part.",
- "Tell the class: why did our tower stand, or why did it fall?",
- "Check the rules: 6 sheets, 1 m of tape, nothing else. Count the 10 seconds.",
- "Take 3 photos: the plan, the build and the final tower."
+ "Read the rules aloud. Watch the 3 minutes.",
+ "Get 6 sheets and 1 m of tape.",
+ "Write who builds each part.",
+ "Tell the class why it stood or fell.",
+ "Check the rules. Count the 10 seconds.",
+ "Take 3 photos: plan, build, tower."
 ],
  /* lesson 3: one domino per role [name, guiding question, Blockbuster example] */
  DOM6:[
@@ -839,27 +790,33 @@ window.CTF={CASES,BRIEFS,LESSONS,
  ],
  [
   "KEEP",
-  "What feeling did people have? Look at the interviews."
+  "What feeling did people have?"
  ],
  [
   "AVOID",
-  "At the top, what did the company forget?"
+  "What did the company forget at the top?"
  ],
  [
   "AVOID",
-  "Look at domino 1. What new thing did the company not see?"
+  "What new thing did it not see?"
  ],
  [
   "AVOID",
-  "What mistake brought the end: debt, being late or no change?"
+  "What mistake brought the end?"
  ]
 ],
- MOMENTS:{start:'Start in your sketchbook',teach:'Watch and listen',own:'On your own',group:'With your group',show:'Show the class',close:'Before you leave'},
+ MOMENTS:{"start":"Start in your sketchbook","teach":"Watch and listen","own":"On your own","group":"With your group","show":"Show the class","close":"Before you leave"},
  CAL:["2027-02-15","2027-02-22","2027-03-01","2027-03-08","2027-03-15","2027-03-29","2027-04-05","2027-04-12","2027-04-19","2027-04-26","2027-05-03","2027-05-10","2027-05-17","2027-08-02","2027-08-09","2027-08-16","2027-08-23"],WILD:"2027-05-24",
  PH:[["Failed Success",1,5],["Idea to Business",6,13],["The Launch",14,17]],
  EXPO:["2027-08-28","2027-08-29"],
  JOBS:[["Leader","reads the steps aloud"],["Materials","gets and returns things"],["Writer","writes for the group"],["Speaker","talks for the group"],["Checker","checks the English and the list"],["Reporter","takes the photos"]],
- RUB:[["Sketchbook","One page only, or no sentence.","Two pages, but labels or part of the sentence are missing.","Two complete pages: title, drawing, labels and sentence."],["English","Points or answers in Portuguese.","Uses the words of the day with help from the model.","Says or writes a sentence of their own with the model of the day."],["Teamwork","Does not do their part, or disturbs the group.","Does their part when somebody reminds them.","Does their part alone and helps a classmate."],["Research","Answer with no year or no source.","Fact with a year or a source, but not both.","Fact, year and source, with the year checked in another website."]],
+ /* criteria: [name, 1 not yet, 2 almost, 3 done] */
+ RUB:[["Sketchbook","Pages missing or empty.","Pages there, but parts missing.","Every page complete: header, zones, sentence."],["English","No sentence in English.","Sentence with the model, with help.","Sentences of their own with the model of the day."],["Teamwork","Does not do their part, or disturbs the group.","Does their part when somebody reminds them.","Does their part alone and helps a classmate."],["Research","Answer with no year or no source.","Fact with a year or a source, but not both.","Fact, year and source, with the year checked in another website."]],
+ /* which criteria are graded in each lesson (index in RUB). Lessons not listed: 0,1,2.
+    Failed Success: lessons 1, 3 and 4 only mark exceptions; lesson 2 grades Research; lesson 5 closes the phase. */
+ RUBL:{1:[],2:[3],3:[],4:[],5:[0,1,2]},
+ /* how to give a criterion in one lesson */
+ RUBX:{5:{0:'Count the stamps: 0-2 = 1, 3-4 = 2, 5 = 3.',1:'Read the sentences of lessons 1 to 5 in the sketchbook.',2:'Give it to the whole group. Change one student if needed.'}},
  SB:{"url":"https://imodobxbarcsjylvitxt.supabase.co","key":"sb_publishable_jkHrLZkNR4Zh3XtHEgpTMA_JnMMpG6w"}
 };
 window.CASES=CASES;

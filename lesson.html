@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/fonts/patrick-hand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/brand/ctf-outline.webp" as="image">
 <link rel="preload" href="assets/brand/ctf-white.webp" as="image">
-<link rel="stylesheet" href="assets/css/site.css?v=5">
+<link rel="stylesheet" href="assets/css/site.css?v=6">
 </head>
 <body>
 <div class="boot" id="boot" aria-hidden="true"><div class="bl"><img class="o" src="assets/brand/ctf-outline.webp" alt="" width="1200" height="465"><img class="f" src="assets/brand/ctf-white.webp" alt="" width="1200" height="465"><i class="ln"></i></div></div>
@@ -25,9 +25,9 @@
  <a href="index.html">All lessons</a>
 </div></footer>
 
-<script src="assets/js/data.js?v=5"></script>
-<script src="assets/js/common.js?v=5"></script>
-<script src="assets/js/sketch.js?v=5"></script>
+<script src="assets/js/data.js?v=6"></script>
+<script src="assets/js/common.js?v=6"></script>
+<script src="assets/js/sketch.js?v=6"></script>
 <script>
 (function(){
 const {C,esc,ic,fmt,nowLesson,phaseOf,L,CO,reveal,words}=U;
@@ -54,39 +54,34 @@ if(!l.open||!l.mo){
 /* ---- pieces ---- */
 const MT=C.MOMENTS,R=()=>S.num?S.num-1:null;
 const logoBox=(c,cls='lw')=>`<span class="${cls}"><img src="${c.logo}" alt="${esc(c.name)} logo"></span>`;
-const companies=()=>`<h3 class="sh3">Which company is yours?</h3><p class="sub">Look at the TV. Tap the company of your group.</p><ul class="cos">${C.CASES.map(c=>`<li><button type="button" data-co="${esc(c.id)}">${logoBox(c)}<span>${esc(c.name)}</span></button></li>`).join('')}</ul>`;
+const companies=()=>`<h3 class="sh3">Which company is yours?</h3><p class="sub">Look at the TV. Tap it.</p><ul class="cos">${C.CASES.map(c=>`<li><button type="button" data-co="${esc(c.id)}">${logoBox(c)}<span>${esc(c.name)}</span></button></li>`).join('')}</ul>`;
 const coHead=c=>`<div class="co"><div class="who">${logoBox(c,'bl')}<h2>${esc(c.name)}<small>${esc(c.what)}</small></h2></div><button type="button" class="btn lt" data-co="">Change company</button></div>`;
-const roles=()=>`<div class="roleh"><h3 class="sh3">Your role</h3><p class="sub">Tap your number. The task of your role opens.</p></div><div class="roles" role="group" aria-label="Your role">${C.JOBS.map((j,i)=>`<button type="button" data-num="${i+1}" aria-pressed="${S.num===i+1}"><i>${i+1}</i><span>${esc(j[0])}<small>${esc(j[1])}</small></span></button>`).join('')}</div>`;
+const roles=()=>`<div class="roleh"><h3 class="sh3">Your role</h3><p class="sub">Tap your number.</p></div><div class="roles" role="group" aria-label="Your role">${C.JOBS.map((j,i)=>`<button type="button" data-num="${i+1}" aria-pressed="${S.num===i+1}"><i>${i+1}</i><span>${esc(j[0])}</span></button>`).join('')}</div>`;
 const steps=a=>`<ol class="steps">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
 const caseFile=c=>`<div class="file"><div class="story">${c.story.map(p=>`<p>${esc(p)}</p>`).join('')}</div><aside><div class="wrong"><h3>What went wrong</h3><p>${esc(c.wrong)}</p></div><div class="ws"><h3>New words</h3><p>${c.words.map(w=>`<b>${esc(w[0])}</b>: ${esc(w[1])}`).join('<br>')}</p></div></aside><div class="evs">${c.ev.map(e=>`<div><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`).join('')}</div><p class="src">Sources: ${c.src.map(s=>`<a href="${esc(s[1])}">${esc(s[0])}</a>`).join('')}</p></div>`;
 const ROLE=r=>`<p class="r">Role ${r+1} · ${esc(C.JOBS[r][0])}</p>`;
 
 /* the task of each role, lesson by lesson */
 const TASK={
-1:r=>`<article class="task">${ROLE(r)}<h3>Your job in the build</h3><p class="big">${esc(C.TOWER6[r])}</p><h4>The rules for everybody</h4><ul class="dots"><li>6 sheets of paper and 1 m of tape. Nothing else.</li><li>3 minutes to plan. Do not touch the paper.</li><li>It stands alone for 10 seconds.</li></ul></article>`,
-2:(r,c)=>{const b=C.BRIEFS[c.id],q=b[1][r][0];return `<article class="task">${ROLE(r)}<p class="tp">${esc(C.ROLE6[r])}</p><h3>${esc(q)}</h3>
- <a class="btn y" href="https://www.google.com/">Open Google${ic.out}</a><p class="hint">Write your own search. Use the name of the company and 1 or 2 words.</p>
- <h4>Write in your sketchbook</h4><ol class="nl"><li><b>Your answer.</b> In ____, the company ____.</li><li><b>Check the year</b> in a second website. Same year? Draw ✓.</li><li><b>Write the names</b> of the two websites.</li></ol>
- <h4>Done? 3 more questions</h4><ol class="nl fq">${C.FOLLOW[r].map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
- <p class="hint">Someone in your group is absent? Role 1 answers their question too.</p></article>`},
+1:r=>`<article class="task">${ROLE(r)}<h3>${esc(C.TOWER6[r])}</h3><h4>Rules</h4><ul class="dots"><li>6 sheets + 1 m of tape.</li><li>Plan first. Do not touch the paper.</li><li>It stands alone for 10 seconds.</li></ul></article>`,
+2:(r,c)=>{const q=C.BRIEFS[c.id][1][r][0];return `<article class="task">${ROLE(r)}<h3>${esc(q)}</h3>
+ <a class="btn y" href="https://www.google.com/">Open Google${ic.out}</a>
+ <h4>In your sketchbook</h4><ol class="nl"><li>In ____, the company ____.</li><li>Same year in a 2nd website? ✓</li></ol>
+ <h4>Then: 3 more questions</h4><ol class="nl fq">${C.FOLLOW[r].map(x=>`<li>${esc(x)}</li>`).join('')}</ol></article>`},
 3:(r,c)=>{const d=C.DOM6[r];return `<article class="task">${ROLE(r)}<p class="tp">Domino ${r+1} · ${esc(d[0])}</p><h3>${esc(d[1])}</h3>
- ${r===0?`<p class="hint">Ideas for the first push:</p><p class="chips">${C.CAUSES.map(x=>`<span>${esc(x)}</span>`).join('')}</p>`:''}
- <p class="ex">Example from Blockbuster: “${esc(d[2])}”</p>
- <h4>Write in your sketchbook</h4><ol class="nl"><li><b>Find the answer</b> in the case file of ${esc(c.name)}, below.</li><li><b>Copy the proof:</b> 3 to 6 words from the text. No proof? It is an opinion. Look again.</li><li><b>Write your domino</b> with “so”: so ____.</li></ol>
- <h4>Make your domino</h4><ol class="nl"><li>Fold 3 cm at the bottom of your card. That is the foot.</li><li>Write your sentence big, with the number ${r+1}.</li><li>Draw one picture on the back.</li></ol>
- <details class="chain"><summary>See the whole Blockbuster chain</summary><ol>${C.DOM6.map((x,i)=>`<li${i===r?' class="me"':''}><b>${i+1} · ${esc(x[0])}</b> ${esc(x[2])}</li>`).join('')}</ol></details></article>`},
-4:(r,c)=>{const p=C.PART6[r],q=C.BRIEFS[c.id][1][r][0];return `<article class="task">${ROLE(r)}<p class="tp">Your part of Panel 01</p><h3>${esc(p[0])}: ${esc(p[1])}</h3>
- <p class="ex">Sentence: ${esc(p[2])}</p><p class="ex">${esc(p[3])}</p>
- <h4>Steps</h4><ol class="nl"><li><b>Look at your notes from lesson 2.</b> Your question was: “${esc(q)}”</li><li><b>Pencil first,</b> in your sketchbook.</li><li><b>Show the Checker (role 5).</b> The Checker shows Leo.</li><li><b>Copy it on your card</b> with a marker. Write the title: ${esc(p[0])}. Big letters!</li></ol>
- ${r===2?'<p class="hint">Role 3, you are also the Writer: after the vote, you write the headline at the top.</p>':''}</article>`},
-5:(r,c)=>{const k=C.KA6[r];return `<article class="task">${ROLE(r)}<p class="tp">${r<3?'KEEP team: roles 1, 2 and 3':'AVOID team: roles 4, 5 and 6'}</p><h3>${esc(k[1])}</h3>
- <h4>Write in your sketchbook</h4><ol class="nl"><li><b>One memory</b> from the interviews: People loved ____.</li><li><b>Your idea:</b> ${k[0]==='KEEP'?'We will keep ____.':'We will avoid ____.'}</li><li><b>Short!</b> 6 words or less.</li></ol>
- <p class="hint">${k[0]==='KEEP'?'KEEP is what people loved. A feeling is better than a product.':'AVOID is why it fell. Look at your dominoes from lesson 3.'}</p></article>`}
+ <p class="ex">Blockbuster: “${esc(d[2])}”</p>
+ <h4>In your sketchbook</h4><ol class="nl"><li>Find the proof in the case file: 3 to 6 words.</li><li>Write: so ____.</li><li>Make your domino: fold, write, draw.</li></ol></article>`},
+4:(r,c)=>{const p=C.PART6[r];return `<article class="task">${ROLE(r)}<p class="tp">Your part: ${esc(p[0])}</p><h3>${esc(p[1])}</h3>
+ <p class="ex">${esc(p[2])}</p>
+ <h4>Steps</h4><ol class="nl"><li>Use your notes from lesson 2.</li><li>Pencil first. Show the Checker (role 5).</li><li>Marker on your card. Big!</li></ol>
+ ${r===2?'<p class="hint">Role 3: you also write the headline.</p>':''}</article>`},
+5:(r,c)=>{const k=C.KA6[r];return `<article class="task">${ROLE(r)}<p class="tp">${k[0]} team</p><h3>${esc(k[1])}</h3>
+ <h4>In your sketchbook</h4><ol class="nl"><li>People loved ____.</li><li>${k[0]==='KEEP'?'We will keep ____.':'We will avoid ____.'} 6 words.</li></ol></article>`}
 };
 const own=()=>{const c=S.co&&CO(S.co),r=R();let h='';
- if(l.co)h+=c?coHead(c)+(n===2?`<p class="desc">${esc(C.BRIEFS[c.id][0])}</p>`:''):companies();
+ if(l.co)h+=c?coHead(c)+'':companies();
  if(l.co&&!c)return h;
- h+=roles();h+=r===null?'<p class="wait">Tap your number to see your task.</p>':TASK[n](r,c);
+ h+=roles();h+=r===null?'<p class="wait">Tap your number.</p>':TASK[n](r,c);
  if(l.file&&c)h+=n===5?`<details class="cfd"><summary>Open the case file of ${esc(c.name)}</summary>${caseFile(c)}</details>`:`<h3 class="sh3" style="margin-top:2rem">The case file of ${esc(c.name)}</h3>${caseFile(c)}`;
  return h};
 const row=r=>`<li><a href="${esc(r[2])}"><span class="rt"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></span><i class="go">${ic.out}</i></a></li>`;
@@ -96,12 +91,12 @@ const checks=()=>{const done=l.check.filter((_,i)=>S.ck[n+'-'+i]).length;return 
 const mo=(m,i)=>{const id='m-'+m.k,head=`<div class="mh"><i>${i+1}</i><h2>${esc(MT[m.k])}</h2><span>${m.min} min</span></div>`;
  let body=steps(m.steps);
  if(m.k==='teach'&&l.refs&&l.refs.length)body+=`<ul class="refs">${l.refs.map(row).join('')}</ul>`;
- if(m.k==='own')body=`<div data-own>${own()}</div><h3 class="sh3" style="margin-top:2rem">Everybody</h3>`+body;
- if(m.k==='close'&&n===4)body+=`<h3 class="sh3" style="margin-top:1.6rem">The interview</h3><ol class="nl">${C.INTERVIEW.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`;
+ if(m.k==='own')body=(l.co?'':body)+`<div data-own>${own()}</div>`;
+ if(m.k==='close'&&n===4)body+=`<h3 class="sh3" style="margin-top:1.6rem">Interview at home</h3><ol class="nl">${C.INTERVIEW.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`;
  if(m.k==='close')body+=`<h3 class="sh3" style="margin-top:1.6rem">Check the list</h3>`+checks();
- const done=m.done&&m.k!=='close'?`<p class="donel"><b>Done when:</b> ${esc(m.done)}${m.early?`<br><b>Finished early?</b> ${esc(m.early)}`:''}</p>`:'';
+ const done=m.done&&m.k!=='close'?`<p class="donel"><b>Done:</b> ${esc(m.done)}${m.early?`<br><b>Done early?</b> ${esc(m.early)}`:''}</p>`:'';
  return `<section class="t white mo reveal${m.k==='own'?' own':''}" id="${id}">${head}${body}${done}</section>`};
-const book=()=>`<section class="t page reveal" id="pages"><div class="ph"><div><h2>Your two pages</h2><p>Start with the header: Name, Class, Date and Lesson topic. Then follow the zones: START, ON MY OWN, WITH MY GROUP.</p></div><button type="button" class="btn" data-full>${ic.full}Full screen</button></div><div data-page>${sketchPage(n,pageName())}</div></section>`;
+const book=()=>`<section class="t page reveal" id="pages"><div class="ph"><div><h2>Your two pages</h2><p>Copy these two pages.</p></div><button type="button" class="btn" data-full>${ic.full}Full screen</button></div><div data-page>${sketchPage(n,pageName())}</div></section>`;
 const nx=L(n+1);
 
 app.innerHTML=`
