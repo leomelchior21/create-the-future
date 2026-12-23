@@ -48,7 +48,7 @@ const PAGES={
  return[
  zl('DAY TASK',64,72),...qb('Why did your company disappear? Write one guess.',64,92,482,260,{z:26}),
  zl('ON MY OWN',64,398),...qb(x.q||'What happened in my domino?',64,416,482,200),
- ...qb('What is the proof? Copy 3 to 6 words.',64,630,482,170,{z:26,red:1}),
+ ...qb('How do you know? Write the website that says it.',64,630,482,170,{z:26,red:1}),
  zl('WITH MY GROUP',650,72),tx('Our chain',650,122,40),
  ...[0,1,2].flatMap(i=>D(660+i*173,150,i)),...[0,1,2].flatMap(i=>D(660+i*173,400,i+3)),
  ...[0,1].flatMap(i=>[...arr(794+i*173,235,830+i*173,235,W3),tx('so',794+i*173,222,26)]),

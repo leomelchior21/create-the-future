@@ -233,7 +233,6 @@ const LESSONS=[
   "date": "2027-03-01",
   "open": true,
   "co": true,
-  "file": true,
   "refs": [
    [
     "What is the “domino effect”?",
@@ -270,15 +269,15 @@ const LESSONS=[
    {
     "k": "own",
     "min": 28,
-    "cl": "Answer their domino question with proof from the case file, then fold the origami domino and write on it",
+    "cl": "Answer their domino question with their lesson 2 notes or Google, write the website that proves it, then fold the origami domino and write on it",
     "steps": [
      "Read your question.",
-     "Find the proof in the case file.",
+     "Find the answer and the website.",
      "Fold your domino. Write on it."
     ],
     "done": "Answer, proof and domino.",
     "early": "Help the next domino.",
-    "you": "Asks: “Where is the proof?”",
+    "you": "Asks: “How do you know? Which website?”",
     "adult": "Stays with the 2 weaker groups."
    },
    {
@@ -765,6 +764,33 @@ window.CTF={CASES,BRIEFS,LESSONS,
   "so it went bankrupt in 2010."
  ]
 ],
+ /* lesson 3: the Blockbuster example of each domino [one sentence, the 3 words on the domino] */
+ DOMEX:[
+ [
+  "In 1999, Netflix started to send DVDs to people’s homes.",
+  "DVDs by mail"
+ ],
+ [
+  "People stopped going to the store. They watched films at home.",
+  "people stayed home"
+ ],
+ [
+  "Every year, Blockbuster made less money.",
+  "less money"
+ ],
+ [
+  "In 2000, the boss said no to buying Netflix.",
+  "boss said no"
+ ],
+ [
+  "In 2010, Blockbuster owed almost 1 billion dollars.",
+  "too much debt"
+ ],
+ [
+  "In 2010, Blockbuster went bankrupt. Today, one store is open.",
+  "bankrupt in 2010"
+ ]
+],
  CAUSES:["A new technology","A new rival","Too much debt","A bad decision","People changed","The country changed"],
  /* lesson 4: the part of Panel 01 for each role [title, task, sentence, drawing] */
  PART6:[
@@ -848,7 +874,7 @@ window.CTF={CASES,BRIEFS,LESSONS,
   ["The People","Get the paper. Return the material.","box"],
   ["The Money","Read the chain aloud, with “so”.","lead"],
   ["The Decision","Ask: which domino could the company stop?","ask"],
-  ["The Bad Moment","Check: every domino has proof.","check"],
+  ["The Bad Moment","Check: every domino has a website.","check"],
   ["The End","Film the dominoes falling.","camera"]],
  "4":[
   ["History","Run the headline vote.","vote"],
@@ -864,7 +890,7 @@ window.CTF={CASES,BRIEFS,LESSONS,
   ["Top Detective","Write the AVOID rule big.","write"],
   ["Future Spotter","Check: 6 words or less.","check"],
   ["Mistake Hunter","Take a photo of the rules.","camera"]]},
- /* My role: the list of steps of lessons 1-5. t = text, i = icon (lesson.html), r = only these roles (0 to 5); {job} = the role's line of ROLES */
+ /* My role: 4 or 5 steps per lesson. t = text, i = icon (lesson.html), r = only these roles (0 to 5); {job} = the role's line of ROLES */
  DO:{
  "1": [
   {
@@ -872,16 +898,12 @@ window.CTF={CASES,BRIEFS,LESSONS,
    "i": "draw"
   },
   {
-   "t": "Show it to your group. Choose one.",
+   "t": "Show your group. Choose one plan.",
    "i": "group"
   },
   {
-   "t": "Build it together.",
+   "t": "Build it and measure it.",
    "i": "build"
-  },
-  {
-   "t": "Measure it.",
-   "i": "measure"
   },
   {
    "t": "Draw it in your sketchbook.",
@@ -890,12 +912,8 @@ window.CTF={CASES,BRIEFS,LESSONS,
  ],
  "2": [
   {
-   "t": "Google your question.",
+   "t": "Google your question. Write the answer and the year.",
    "i": "search"
-  },
-  {
-   "t": "Write the answer and the year.",
-   "i": "write"
   },
   {
    "t": "Write the websites you visited.",
@@ -906,61 +924,37 @@ window.CTF={CASES,BRIEFS,LESSONS,
    "i": "ask"
   },
   {
-   "t": "Group: listen. Write one word for each role.",
+   "t": "Group: write 1 word for each role, then your story.",
    "i": "listen"
   },
-  {
-   "t": "Write your company’s story: 3 sentences.",
-   "i": "book"
-  },
-  "{job}",
-  {
-   "t": "Say your sentence to the class.",
-   "i": "mic"
-  }
+  "{job}"
  ],
  "3": [
   {
-   "t": "Find the answer in the case file.",
-   "i": "file"
+   "t": "Answer your question. Use your notes or Google.",
+   "i": "search"
   },
   {
-   "t": "Copy the proof: 3 to 6 words.",
-   "i": "quote"
+   "t": "How do you know? Write the website.",
+   "i": "web"
   },
   {
-   "t": "Fold your origami domino. Watch the video.",
+   "t": "Fold your domino. Write on it.",
    "i": "fold"
   },
   {
-   "t": "On your domino: your number and 3 words.",
-   "i": "domino"
-  },
-  {
-   "t": "Group: put the dominoes in order.",
-   "i": "order"
-  },
-  "{job}",
-  {
-   "t": "Push the first domino!",
+   "t": "Group: dominoes in order. Push the first one!",
    "i": "push"
-  }
+  },
+  "{job}"
  ],
  "4": [
   {
-   "t": "Answer your question. Use your notes.",
-   "i": "book"
-  },
-  {
-   "t": "Pencil first, in your sketchbook.",
+   "t": "Answer your question in pencil, in your sketchbook.",
    "i": "draw"
   },
   {
-   "t": "Show it to a friend. Can they read it?",
-   "i": "check"
-  },
-  {
-   "t": "Marker on your card. Big!",
+   "t": "Show a friend. Then marker on your card. Big!",
    "i": "marker"
   },
   {
@@ -983,14 +977,10 @@ window.CTF={CASES,BRIEFS,LESSONS,
    "i": "write"
   },
   {
-   "t": "With your team, choose one rule.",
+   "t": "Team: choose one rule. Write both rules.",
    "i": "group"
   },
   "{job}",
-  {
-   "t": "Write both rules in your sketchbook.",
-   "i": "write"
-  },
   {
    "t": "Count your stamps: lessons 1 to 5.",
    "i": "stamp"

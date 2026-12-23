@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/fonts/patrick-hand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/brand/ctf-outline.webp" as="image">
 <link rel="preload" href="assets/brand/ctf-white.webp" as="image">
-<link rel="stylesheet" href="assets/css/site.css?v=13">
+<link rel="stylesheet" href="assets/css/site.css?v=14">
 </head>
 <body>
 <div class="boot" id="boot" aria-hidden="true"><div class="bl"><img class="o" src="assets/brand/ctf-outline.webp" alt="" width="1200" height="465"><img class="f" src="assets/brand/ctf-white.webp" alt="" width="1200" height="465"><i class="ln"></i></div></div>
@@ -25,9 +25,9 @@
  <a href="index.html">All lessons</a>
 </div></footer>
 
-<script src="assets/js/data.js?v=13"></script>
-<script src="assets/js/common.js?v=13"></script>
-<script src="assets/js/sketch.js?v=13"></script>
+<script src="assets/js/data.js?v=14"></script>
+<script src="assets/js/common.js?v=14"></script>
+<script src="assets/js/sketch.js?v=14"></script>
 <script>
 (function(){
 const {C,esc,ic,fmt,nowLesson,phaseOf,L,CO,reveal,words}=U;
@@ -88,7 +88,7 @@ const ICO={pad:svI('<rect x="10" y="4" width="28" height="40" rx="5"/><path d="M
 const TASK={
 2:(r,c,q)=>`<article class="task">${ROLE(r)}<div class="tg"><div><h3>${esc(q.q)}</h3><a class="btn y" href="https://www.google.com/">Open Google${ic.out}</a></div>
  <div><h4>3 more questions</h4><ol class="nl fq">${q.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></div></article>`,
-3:(r,c)=>{const d=C.DOM6[r];return `<article class="task">${ROLE(r)}<div class="tg"><h3>${esc(d[1])}</h3><div class="exb"><h4>Example: Blockbuster</h4><p>“${esc(d[2])}”</p></div></div></article>`},
+3:(r,c)=>{const d=C.DOM6[r],x=C.DOMEX[r];return `<article class="task">${ROLE(r)}<div class="tg"><div><h3>${esc(d[1])}</h3><p class="hint">Use your notes from lesson 2, or Google.</p><a class="btn y" href="https://www.google.com/">Open Google${ic.out}</a></div><div class="exb"><h4>Example: Blockbuster</h4><p>${esc(x[0])}</p><p class="dw"><span>On the domino:</span> <b>${esc(x[1])}</b></p></div></div></article>`},
 4:(r,c)=>{const p=C.PART6[r];return `<article class="task">${ROLE(r)}<div class="tg"><div><p class="tp">Your part: ${esc(p[0])}</p><h3>${esc(p[1])}</h3></div><div class="exb"><h4>Write it like this</h4><p>${esc(p[2])}</p><p class="hint">${esc(p[3])}</p></div></div></article>`},
 5:(r,c)=>{const k=C.KA6[r];return `<article class="task">${ROLE(r)}<p class="tp">${k[0]} team</p><h3>${esc(k[1])}</h3></article>`}
 };
@@ -124,12 +124,14 @@ const SI={
  home:'<path class="a" d="M6 22L24 7l18 15v21H6z"/><path d="M19 43V31h10v12"/>',
  stamp:'<path class="a" d="M7 33h34v9H7z"/><path d="M12 33c0-6 4-8 7-10v-6a5 5 0 1 1 10 0v6c3 2 7 4 7 10"/>',
  lead:'<path class="a" d="M5 19v11h8l20 10V9L13 19z"/><path d="M39 16c3 3 3 14 0 17M13 30l3 12h6l-3-12"/>',
+ paper:'<rect class="a" x="9" y="7" width="30" height="30" rx="1.5"/><path d="M9 43h30M9 40v6M39 40v6"/>',
+ pen:'<path class="a" d="M31 6l10 10-21 21-12 3 3-12z"/><path d="M27 10l10 10M11 28l8 8"/>',
  camera:'<rect class="a" x="4" y="14" width="40" height="28" rx="4"/><path d="M16 14l3-6h10l3 6"/><circle cx="24" cy="28" r="8" fill="#fff"/>',
  timer:'<circle class="a" cx="24" cy="27" r="17"/><path d="M24 27V17M24 27l7 5M19 4h10M24 4v6M38 11l3-3"/>',
  listen:'<path class="a" d="M13 19a11 11 0 1 1 22 0c0 6-4 8-6 11s-2 9-8 9c-3 0-5-2-5-4"/><path d="M19 19a5 5 0 0 1 10 0c0 3-3 4-3 6M40 12c2 3 2 10 0 13M44 8c4 6 4 15 0 21"/>',
  fold:'<path class="a" d="M6 8h18v34H6z"/><path d="M24 8l16 6v34l-16-6z" fill="#fff"/><path d="M24 8v34" stroke-dasharray="3 4"/><path d="M30 4c6 0 10 3 12 8M42 12l-1-5M42 12l-5-1"/>'};
-const ori=r=>`<div class="ori"><div class="oh"><div><h3>Fold your domino</h3><ul>${C.ORI.need.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><a class="btn y" href="${esc(C.ORI.video)}">Watch the video${ic.out}</a></div>
- <div class="oq"><span class="dm" aria-hidden="true">${r+1}</span><div><small>Then write on your domino</small><b>${esc(C.ORI.q[r])}</b><p>Your number and 3 words. Your words, not the case file.</p></div></div></div>`;
+const ori=r=>`<div class="ori"><div class="ol"><h3>Fold your domino</h3><ul>${C.ORI.need.map((x,i)=>`<li>${sico(['paper','pen'][i])}<span>${esc(x)}</span></li>`).join('')}</ul><a class="btn y" href="${esc(C.ORI.video)}">Watch the video${ic.out}</a></div>
+ <div class="oq"><span class="dm" aria-hidden="true">${r+1}</span><div><small>Then write on your domino</small><b>${esc(C.ORI.q[r])}</b></div></div></div>`;
 const sico=k=>`<span class="si"><svg viewBox="0 0 48 48" aria-hidden="true">${SI[k]||SI.write}</svg></span>`;
 const todo=()=>{const r=R();return (C.DO[n]||[]).filter(x=>typeof x==='string'||!x.r||x.r.includes(r)).map(x=>x==='{job}'?{t:`${RN()[r][0]}: ${RN()[r][1]}`,i:RN()[r][2]}:x)};
 const ckey=i=>`do-${n}-${R()===null?'x':R()}-${i}`;
