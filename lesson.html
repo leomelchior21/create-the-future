@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/fonts/patrick-hand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/brand/ctf-outline.webp" as="image">
 <link rel="preload" href="assets/brand/ctf-white.webp" as="image">
-<link rel="stylesheet" href="assets/css/site.css?v=15">
+<link rel="stylesheet" href="assets/css/site.css?v=16">
 </head>
 <body>
 <div class="boot" id="boot" aria-hidden="true"><div class="bl"><img class="o" src="assets/brand/ctf-outline.webp" alt="" width="1200" height="465"><img class="f" src="assets/brand/ctf-white.webp" alt="" width="1200" height="465"><i class="ln"></i></div></div>
@@ -25,9 +25,9 @@
  <a href="index.html">All lessons</a>
 </div></footer>
 
-<script src="assets/js/data.js?v=15"></script>
-<script src="assets/js/common.js?v=15"></script>
-<script src="assets/js/sketch.js?v=15"></script>
+<script src="assets/js/data.js?v=16"></script>
+<script src="assets/js/common.js?v=16"></script>
+<script src="assets/js/sketch.js?v=16"></script>
 <script>
 (function(){
 const {C,esc,ic,fmt,nowLesson,phaseOf,L,CO,reveal,words}=U;
@@ -39,7 +39,7 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S={...S,...s}}cat
 if(S.co&&!CO(S.co))S.co=null;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const DIM={1:[840,970],2:[1240,570],3:[1210,590],4:[1100,920],5:[1240,590]};
-const pic=k=>k===2?U.ring():`<img src="assets/img/lesson-${k}.webp" alt="" width="${DIM[k][0]}" height="${DIM[k][1]}">`;
+const pic=k=>k===2?U.ring():k===5?U.comic():`<img src="assets/img/lesson-${k}.webp" alt="" width="${DIM[k][0]}" height="${DIM[k][1]}">`;
 const k0=nowLesson();
 document.title=`Lesson ${n}: ${l.name} | Create the Future`;
 const phase=C.PH[phaseOf(n)][0];
@@ -75,7 +75,7 @@ const Q=()=>{const c=S.co&&CO(S.co),r=R();if(r===null||!c)return null;
  if(n===2)return{q:C.BRIEFS[c.id][1][r][0],f:C.FOLLOW[r]};
  if(n===3)return{q:`Domino ${r+1}: ${C.DOM6[r][1]}`};
  if(n===4)return{q:C.PART6[r][1],p:C.PART6[r][0],m:C.MAP5[r].map(x=>x.replace('{co}',c.name))};
- if(n===5)return{q:`${C.KA6[r][0]}: ${C.KA6[r][1]}`};return null};
+ if(n===5)return{q:C.LENS6[r][0].replace('{co}',c.name),p:C.PANEL3[r]};return null};
 /* the sketchbook model: one zone lit, My role in the header, the role's questions in the boxes */
 const lit=k=>((typeof SKZ!=='undefined'&&SKZ[n]&&SKZ[n][k])||[]).map(r=>`<rect class="hl" x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="16"/>`).join('');
 const pageName=()=>n===2&&S.co&&CO(S.co)?CO(S.co).name.toUpperCase():'';
@@ -91,7 +91,8 @@ const TASK={
 3:(r,c)=>{const d=C.DOM6[r],x=C.DOMEX[r];return `<article class="task">${ROLE(r)}<div class="tg"><div><h3>${esc(d[1])}</h3><p class="hint">Use your notes from lesson 2, or Google.</p><a class="btn y" href="https://www.google.com/">Open Google${ic.out}</a></div><div class="exb"><h4>Example: Blockbuster</h4><p>${esc(x[0])}</p><p class="dw"><span>On the domino:</span> <b>${esc(x[1])}</b></p></div></div></article>`},
 4:(r,c)=>{const p=C.PART6[r],k=C.CARD6[r],m=C.MAP5[r].map(x=>x.replace('{co}',c.name));return `<article class="task">${ROLE(r)}<div class="tg"><div><p class="tp">Your part: ${esc(p[0])}</p><h3>${esc(p[1])}</h3></div><div class="exb"><h4>Example: Blockbuster</h4><div class="mini"><b>${esc(k[0])}</b><p>${esc(k[1])}</p><span>${esc(k[2])}</span></div></div></div>
  <h4>Your mind map: 5 questions</h4><ol class="map5">${['Who?','What?','When?','Where?','Why?'].map((w,i)=>`<li><b>${w}</b><span>${esc(m[i])}</span></li>`).join('')}</ol></article>`},
-5:(r,c)=>{const k=C.KA6[r];return `<article class="task">${ROLE(r)}<p class="tp">${k[0]} team</p><h3>${esc(k[1])}</h3></article>`}
+5:(r,c)=>{const k=C.LENS6[r];return `<article class="task">${ROLE(r)}<div class="tg"><div><p class="tp">Your lens</p><h3>${esc(k[0].replace('{co}',c.name))}</h3><p class="hint">Crazy 6: six quick ideas. Draw, do not write sentences.</p></div><div class="exb"><h4>They changed in time</h4><p>${esc(k[1])}</p></div></div>
+ <h4>${esc(k[2])}</h4><ol class="map5 q3">${C.PANEL3[r].map((q,i)=>`<li><b>${i+1}</b><span>${esc(q)}</span></li>`).join('')}</ol></article>`}
 };
 
 /* 1 · Class start */
@@ -128,6 +129,7 @@ const SI={
  paper:'<rect class="a" x="9" y="7" width="30" height="30" rx="1.5"/><path d="M9 43h30M9 40v6M39 40v6"/>',
  pen:'<path class="a" d="M31 6l10 10-21 21-12 3 3-12z"/><path d="M27 10l10 10M11 28l8 8"/>',
  map:'<circle class="a" cx="24" cy="24" r="7"/><path d="M18 20l-7-6M30 20l7-6M18 28l-7 6M30 28l7 6M24 31v8"/><circle cx="8" cy="11" r="4"/><circle cx="40" cy="11" r="4"/><circle cx="8" cy="37" r="4"/><circle cx="40" cy="37" r="4"/><circle cx="24" cy="43" r="3.5"/>',
+ six:'<rect x="5" y="8" width="11" height="14" rx="1.5"/><rect x="18.5" y="8" width="11" height="14" rx="1.5"/><rect class="a" x="32" y="8" width="11" height="14" rx="1.5"/><rect x="5" y="26" width="11" height="14" rx="1.5"/><rect x="18.5" y="26" width="11" height="14" rx="1.5"/><rect x="32" y="26" width="11" height="14" rx="1.5"/><circle cx="37.5" cy="15" r="9"/>',
  camera:'<rect class="a" x="4" y="14" width="40" height="28" rx="4"/><path d="M16 14l3-6h10l3 6"/><circle cx="24" cy="28" r="8" fill="#fff"/>',
  timer:'<circle class="a" cx="24" cy="27" r="17"/><path d="M24 27V17M24 27l7 5M19 4h10M24 4v6M38 11l3-3"/>',
  listen:'<path class="a" d="M13 19a11 11 0 1 1 22 0c0 6-4 8-6 11s-2 9-8 9c-3 0-5-2-5-4"/><path d="M19 19a5 5 0 0 1 10 0c0 3-3 4-3 6M40 12c2 3 2 10 0 13M44 8c4 6 4 15 0 21"/>',

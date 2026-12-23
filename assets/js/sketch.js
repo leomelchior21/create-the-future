@@ -72,14 +72,18 @@ const PAGES={
  ...bx(652,426,30,30,W3),tx('Can I read it from 2 meters?',696,452,28),
  zl('WITH MY GROUP',650,496),tx('Our Panel 01',650,540,36),...bx(650,556,486,244,W5),...bx(668,570,450,46,W3),tx('HEADLINE',846,602,28,{c:MU}),
  ...[0,1,2,3,4,5].flatMap(i=>{const x0=668+(i%3)*154,y0=626+Math.floor(i/3)*84;return[...bx(x0,y0,142,76,W3),tx(String(i+1),x0+10,y0+30,26)]})]},
-5(name,x={}){seed=3;return[
- zl('DAY TASK',64,72),...qb('What is the best memory of your interview?',64,92,482,144,{z:26}),
- ...qb('What 3 words did our guest say?',64,248,482,150,{n:0}),...[82,234,386].flatMap(x=>bx(x,302,140,80,W3)),
- zl('ON MY OWN',64,436),...qb(x.q||'KEEP or AVOID: what is my idea?',64,452,482,188,{z:26}),
- ...qb('What is my rule? 6 words or less.',64,652,482,148,{red:1}),
- zl('WITH MY GROUP',650,72),...qb('What will we KEEP?',650,92,486,210,{z:34}),...qb('What will we AVOID?',650,316,486,210,{z:34,red:1}),
- tx('Our rules until August',650,562,26,{c:MU}),
- zl('BEFORE YOU LEAVE',650,612),...qb('How many stamps? Lessons 1 to 5.',650,628,486,174,{n:0}),...[0,1,2,3,4].map(i=>circ(712+i*96,740,30,G))]}
+5(name,x={}){seed=3;const P=x.p||['What year is it?','Who is in it?','What do they say?'];return[
+ zl('DAY TASK',64,72),...qb('You have a time machine. What would you tell the boss of your company?',64,92,482,150,{z:26}),
+ zl('ON MY OWN',64,280),...qb(x.q||'What could save the company?',64,296,482,100,{n:0,z:26}),
+ tx('Crazy 6: 6 ideas, 6 minutes. Circle the best.',64,432,24,{c:MU}),
+ ...[0,1,2,3,4,5].flatMap(i=>{const x0=64+(i%3)*164,y0=446+Math.floor(i/3)*178;return[...bx(x0,y0,154,168,W3),tx(String(i+1),x0+10,y0+30,24,{c:MU})]}),
+ zl('WITH MY GROUP',650,72),...qb('Which idea saves the company?',650,88,486,104,{z:26}),
+ tx('Our comic: 6 panels',650,226,24,{c:MU}),...[0,1,2,3,4,5].flatMap(i=>[...bx(650+i*82,238,74,56,W3),tx(String(i+1),658+i*82,262,20,{c:MU})]),
+ tx('My panel: first sketch',650,334,30),...bx(650,346,300,240,W5),
+ {s:'M690 404c0-26 40-40 90-40s90 14 90 40-40 38-90 38c-12 0-24-1-34-3l-26 18 6-24c-22-7-36-17-36-29z',w:3.2},
+ ...P.flatMap((q,i)=>qb(q,962,346+i*82,174,76,{n:0,z:21})),
+ ...qb('What is our lesson? 6 words or less.',650,600,486,104,{z:26,red:1}),
+ zl('BEFORE YOU LEAVE',650,736),tx('My stamps: lessons 1 to 5',650,780,26),...[0,1,2,3,4].map(i=>circ(946+i*46,772,18,G))]}
 };
 /* the zones of lessons 1-5, to light them up on the student site and the TV: [x, y, w, h] in the coordinates of the page */
 const SKZ={
@@ -87,7 +91,7 @@ const SKZ={
  2:{start:[[50,50,510,206]],own:[[50,240,510,570],[636,50,514,364]],group:[[636,420,514,394]],show:[[636,420,514,394]]},
  3:{start:[[50,50,510,316]],own:[[50,378,510,432]],group:[[636,50,514,764]]},
  4:{start:[[50,50,510,266]],own:[[50,314,510,500],[636,50,514,420]],group:[[636,474,514,340]],show:[[636,474,514,340]]},
- 5:{start:[[50,50,510,196]],teach:[[50,236,510,174]],own:[[50,416,510,394]],group:[[636,50,514,526]],close:[[636,590,514,224]]}
+ 5:{start:[[50,50,510,206]],own:[[50,258,510,550]],group:[[636,50,514,668]],show:[[636,50,514,668]],close:[[636,712,514,100]]}
 };
 /* Aulas 6 a 19 e coringa (W): mesma lógica, sempre duas folhas. fld = a square with one question */
 const fld=(t,x,y,w=482,n=2,o={})=>qb(t,x-14,y-44,w+28,n?68+48*n:72,{z:30,...o,n});

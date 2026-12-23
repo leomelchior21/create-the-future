@@ -636,3 +636,17 @@ html:not(.ready) .hero *,html:not(.ready) .lhero *{animation-play-state:paused!i
 .task .map5 b{color:var(--y);font-size:1.15rem}.task .map5 span{font-size:1rem;line-height:1.35;color:#E4E4EA}
 .task .tg+h4{margin-top:1.4rem}
 @media(max-width:900px){.task .map5{grid-template-columns:1fr 1fr}}
+/* lesson 5: the comic (U.comic) */
+.comic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:.45rem;padding:.55rem;background:#0d0d10;border-radius:.6rem;width:min(100%,34rem);aspect-ratio:3/2;margin:auto}
+.comic div{position:relative;min-width:0;min-height:0;overflow:hidden;background:#fff;border:3px solid #000;border-radius:.25rem;display:grid;grid-template-rows:1fr auto;place-items:center;padding:.3rem .3rem .2rem;opacity:0;animation:cpop 9s infinite;animation-delay:calc(var(--i)*.6s)}
+.comic b{position:absolute;left:.3rem;top:.15rem;font-size:.75rem;font-weight:800;color:var(--ink)}
+.comic svg{width:82%;height:100%;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.comic svg .a{fill:var(--y)}.comic svg .r{fill:#FF6B6B}.comic svg text{stroke:none}
+.comic i{font-family:'Patrick Hand',cursive;font-style:normal;font-size:clamp(.72rem,1.5vw,1.05rem);line-height:1;color:var(--ink);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+@keyframes cpop{0%{opacity:0;transform:scale(.82) rotate(-3deg)}5%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:scale(.96)}}
+.lhero .comic{opacity:0;animation:rise 1s .3s forwards}
+.nxt .comic{margin:1rem auto 0;width:min(90%,26rem)}
+.mod .pic .comic{width:92%;gap:.3rem;padding:.35rem}.mod .pic .comic i{display:none}.mod .pic .comic div{grid-template-rows:1fr}
+@media(prefers-reduced-motion:reduce){.comic div{animation:none;opacity:1}.lhero .comic{opacity:1}}
+.task .map5.q3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.task .map5.q3{grid-template-columns:1fr}}

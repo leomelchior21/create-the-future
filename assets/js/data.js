@@ -436,20 +436,19 @@ const LESSONS=[
  },
  {
   "n": 5,
-  "name": "Memory Lab",
-  "q": "What is worth keeping?",
-  "desc": "Listen to real memories. Choose what your business will keep and what it will avoid.",
-  "out": "Two rules",
+  "name": "Time Machine",
+  "q": "Could your company be saved?",
+  "desc": "Go back in time. Imagine one decision that could save your company. Tell the other ending as a comic.",
+  "out": "A comic: The Other Ending",
   "words": [
-   "remember",
-   "used to",
-   "keep",
-   "avoid"
+   "if",
+   "could",
+   "decide (decided)",
+   "save"
   ],
   "date": "2027-03-15",
   "open": true,
   "co": true,
-  "file": true,
   "refs": [],
   "mo": [
    {
@@ -459,73 +458,86 @@ const LESSONS=[
     "steps": [
      "iPad on the table.",
      "Sketchbook open. Write the header.",
-     "Day Task: Read your interview. Underline the best memory."
+     "Day Task: You have a time machine. What would you tell the boss of your company?"
     ],
     "done": "Day Task done.",
-    "you": "Counts how many interviews arrived.",
+    "you": "Listens to 3 answers.",
     "adult": "Takes attendance."
    },
    {
     "k": "teach",
-    "min": 18,
-    "cl": "Listen to a live guest, write 3 words and play Keep or avoid",
+    "min": 15,
+    "cl": "Go back to Blockbuster in 2000, see real companies that changed in time, learn Crazy 6 and the comic",
     "steps": [
-     "Listen to our guest.",
-     "Write 3 words."
+     "Look at the TV.",
+     "Find your lens question."
     ],
-    "done": "Three words.",
-    "you": "Interviews the guest with the 3 questions (10 min). Plays Keep or avoid with Blockbuster.",
-    "adult": "Stays with the guest, or is the guest."
+    "done": "You know your lens and your panel.",
+    "you": "The time machine: Blockbuster in 2000. Shows companies that changed in time. Models Crazy 6 and one panel of the comic.",
+    "adult": "Gives one card to each student and one cardboard to each group."
    },
    {
     "k": "own",
-    "min": 25,
-    "cl": "Find one KEEP idea (roles 1-3) or one AVOID idea (roles 4-6) and write one memory in English",
+    "min": 20,
+    "cl": "Crazy 6: six quick ideas in six minutes from their lens question, circle the best one and tell it to the group",
     "steps": [
-     "Read your question.",
-     "Answer it in your sketchbook.",
-     "Write your rule: 6 words."
+     "Read your lens question.",
+     "Crazy 6: 6 ideas, 6 minutes.",
+     "Circle the best one."
     ],
-    "done": "One memory, one rule.",
-    "early": "Write a second rule.",
-    "you": "Asks: “Is it a product or a feeling?”",
-    "adult": "Stays with the 2 weaker groups."
+    "done": "6 ideas, one circled.",
+    "early": "Draw a seventh idea.",
+    "you": "Keeps the 6 minutes on the TV: “Next idea!” every minute.",
+    "adult": "Helps students who are stuck: “What would the customers want?”"
    },
    {
     "k": "group",
-    "min": 22,
-    "cl": "KEEP team and AVOID team each choose one rule, everybody writes both",
+    "min": 30,
+    "cl": "Choose ONE idea, plan the 6 panels, sketch the panel in the sketchbook, draw it on the card and glue the comic on the cardboard",
     "steps": [
-     "KEEP team: choose one rule.",
-     "AVOID team: choose one rule.",
-     "Everybody writes both rules."
+     "Choose ONE idea together.",
+     "Sketch your panel. Then draw it on the card.",
+     "Glue the 6 cards in order."
     ],
-    "done": "KEEP and AVOID have the stamp.",
-    "you": "Stamps half of the groups.",
-    "adult": "Stamps the other half."
+    "done": "The comic is on the cardboard.",
+    "early": "Write the lesson under the comic.",
+    "you": "Asks each group: “Could they do it in that year?”",
+    "adult": "Gives markers and glue. Checks the order of the panels."
+   },
+   {
+    "k": "show",
+    "min": 8,
+    "cl": "Comic gallery: each group reads its comic aloud, panel 1 to 6, and its lesson",
+    "steps": [
+     "Hold up the cardboard.",
+     "Read your balloon, panel 1 to 6."
+    ],
+    "done": "Every group read its comic.",
+    "you": "Calls each group and keeps the time.",
+    "adult": "Takes a photo of each comic."
    },
    {
     "k": "close",
-    "min": 15,
+    "min": 7,
     "cl": "One question to answer on the iPad",
     "steps": [
      "Count your stamps: lessons 1 to 5.",
      "Answer the question.",
      "Show it to the teacher."
     ],
-    "you": "Checks the sketchbooks of 3 groups. Closes the research.",
-    "adult": "Checks the other 3 groups."
+    "you": "Keeps the comics for the exhibition. Closes the research.",
+    "adult": "Checks the sketchbooks of 3 groups."
    }
   ],
-  "day": "Read your interview. Underline the best memory.",
-  "ask": "What must your business keep? Put them in order.",
+  "day": "You have a time machine. What would you tell the boss of your company?",
+  "ask": "What helps a company survive? Put them in order.",
   "ex": {
    "t": "rank",
    "o": [
-    "A product people love",
-    "Fun with family and friends",
-    "A fair price",
-    "Good service"
+    "Listening to customers",
+    "New technology",
+    "A brave boss",
+    "A good price"
    ]
   }
  },
@@ -910,32 +922,70 @@ window.CTF={CASES,BRIEFS,LESSONS,
   "the last store"
  ]
 ],
- INTERVIEW:["Do you remember this brand? Where did you use it?","What did you love about it?","What do you miss today?"],
- /* lesson 5: roles 1-3 look for KEEP, roles 4-6 for AVOID */
- KA6:[
+ /* lesson 5: the lens of each role [question ({co} = the company), a real company that changed in time, the panel of the comic] */
+ LENS6:[
  [
-  "KEEP",
-  "What did the first customers love?"
+  "What brave decision could the boss of {co} take?",
+  "In 2004, LEGO almost went bankrupt. The new boss made a hard choice: fewer toys, back to the bricks.",
+  "Panel 1: the boss decides"
  ],
  [
-  "KEEP",
-  "What was special about the product?"
+  "What new product could {co} make?",
+  "Nintendo started in 1889 with playing cards. Later, it made video games.",
+  "Panel 2: the new product"
  ],
  [
-  "KEEP",
-  "What feeling did people have?"
+  "What did the customers of {co} really want?",
+  "LEGO asked its fans: “Which set do you want?” Today, fans send ideas and vote.",
+  "Panel 3: the customers"
  ],
  [
-  "AVOID",
-  "What did the company forget at the top?"
+  "How could {co} make money again?",
+  "In 2003, people got songs for free on the internet. Apple sold them for 99 cents, and people paid.",
+  "Panel 4: the money"
  ],
  [
-  "AVOID",
-  "What new thing did it not see?"
+  "What new technology could {co} use?",
+  "Netflix sent DVDs by mail. In 2007, it started streaming on the internet.",
+  "Panel 5: the technology"
  ],
  [
-  "AVOID",
-  "What mistake brought the end?"
+  "What good news could people read about {co}?",
+  "LEGO came back. In 2014, it was the biggest toy company in the world.",
+  "Panel 6: the good news"
+ ]
+],
+ /* lesson 5: the 3 questions to sketch each panel */
+ PANEL3:[
+ [
+  "What year is it?",
+  "What does the boss say?",
+  "Who is surprised?"
+ ],
+ [
+  "What does the product look like?",
+  "What is its name?",
+  "Who uses it first?"
+ ],
+ [
+  "Who are the customers?",
+  "What do they say?",
+  "How do they feel?"
+ ],
+ [
+  "What number goes up?",
+  "Who pays, and for what?",
+  "What does the boss say?"
+ ],
+ [
+  "What is the new technology?",
+  "Where do people use it?",
+  "What is easier now?"
+ ],
+ [
+  "What is the headline?",
+  "What year is it?",
+  "Who reads the news?"
  ]
 ],
  MOMENTS:{"start":"Class start","teach":"Watch and listen","own":"My role","group":"With my group","show":"Show the class","close":"Before you leave"},
@@ -963,12 +1013,12 @@ window.CTF={CASES,BRIEFS,LESSONS,
   ["Technology","Check the English of every part.","check"],
   ["Breaking News","Take a photo of the panel.","camera"]],
  "5":[
-  ["Memory Keeper","Ask for the stamp.","stamp"],
-  ["Product Keeper","Read both rules to the group.","mic"],
-  ["Feeling Keeper","Write the KEEP rule big.","write"],
-  ["Top Detective","Write the AVOID rule big.","write"],
-  ["Future Spotter","Check: 6 words or less.","check"],
-  ["Mistake Hunter","Take a photo of the rules.","camera"]]},
+  ["CEO","Write our lesson under the comic: 6 words or less.","write"],
+  ["Inventor","Get the cards and markers. Return them.","box"],
+  ["Customer Voice","Check: every panel has a balloon.","ask"],
+  ["Money Expert","Keep the time: 10 minutes to draw.","timer"],
+  ["Tech Scout","Check the English of every balloon.","check"],
+  ["Reporter","Glue the cards in order. Take the photo.","camera"]]},
  /* My role: 4 or 5 steps per lesson. t = text, i = icon (lesson.html), r = only these roles (0 to 5); {job} = the role's line of ROLES */
  DO:{
  "1": [
@@ -1048,22 +1098,22 @@ window.CTF={CASES,BRIEFS,LESSONS,
  ],
  "5": [
   {
-   "t": "Answer your question in your sketchbook.",
-   "i": "book"
+   "t": "Crazy 6: 6 ideas in 6 minutes. Circle the best.",
+   "i": "six"
   },
   {
-   "t": "Write your rule: 6 words or less.",
-   "i": "write"
+   "t": "Group: choose ONE idea. Plan the 6 panels.",
+   "i": "vote"
   },
   {
-   "t": "Team: choose one rule. Write both rules.",
-   "i": "group"
+   "t": "Sketch your panel. Answer the 3 questions.",
+   "i": "draw"
   },
-  "{job}",
   {
-   "t": "Count your stamps: lessons 1 to 5.",
-   "i": "stamp"
-  }
+   "t": "Draw your panel on the card. Big and clear!",
+   "i": "marker"
+  },
+  "{job}"
  ]
 },
  /* lesson 3: everybody folds the same origami domino */

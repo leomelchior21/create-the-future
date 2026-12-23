@@ -22,7 +22,15 @@ const words=(t,d0=0,step=.07)=>t.split(' ').map((w,i)=>`<span style="animation-d
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* lesson 2: the real logos of the 13 companies turning on a ring (hero and lesson card) */
 const ring=()=>`<div class="ring" aria-hidden="true"><div class="rp"><div class="rg"><div class="rgi" style="--n:${C.CASES.length}">${C.CASES.map((x,i)=>`<span style="--i:${i}"><b><img src="${x.logo}" alt=""></b><i></i></span>`).join('')}</div></div></div></div>`;
-window.U={C,esc,ic,D,fmt,today,nowLesson,phaseOf,L,CO,reveal,words,calm,asset,ring};
+/* lesson 5: a comic of 6 panels that appear one by one (the other ending) */
+const CP=[['The year is 2000…','<circle class="a" cx="50" cy="36" r="22"/><path d="M50 36V22M50 36l11 7"/><path d="M50 8v4M50 60v4M22 36h4M74 36h4"/>'],
+ ['What if…?','<path class="a" d="M40 46c-9-7-11-26 10-28 21 2 19 21 10 28v8H40z"/><path d="M42 59h16M44 64h12M50 4v6M26 14l5 4M74 14l-5 4"/>'],
+ ['A new idea!','<path class="a" d="M28 28h44v30H28z"/><path d="M28 28l8-11h28l8 11M50 17v11"/><path d="M82 8l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z"/>'],
+ ['People love it!','<circle cx="34" cy="40" r="11"/><circle cx="66" cy="40" r="11"/><path d="M29 43q5 5 10 0M61 43q5 5 10 0"/><path class="r" d="M50 25c-4-8-15-3-8 4l8 7 8-7c7-7-4-12-8-4z"/>'],
+ ['Money is back','<path d="M14 60h72"/><path class="a" d="M22 60V46h10v14zM40 60V38h10v22zM58 60V28h10v32z"/><path d="M20 30L44 18l12 8 26-16M82 10h-9M82 10v9"/>'],
+ ['SAVED!','<path d="M20 12h60v48H20z" fill="#fff"/><path d="M26 18h48v12H26z" fill="#17171C"/><text x="50" y="27.5" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">SAVED!</text><path d="M26 38h48M26 45h48M26 52h30"/>']];
+const comic=()=>`<div class="comic" aria-hidden="true">${CP.map((p,i)=>`<div style="--i:${i}"><b>${i+1}</b><svg viewBox="0 0 100 70">${p[1]}</svg><i>${p[0]}</i></div>`).join('')}</div>`;
+window.U={C,esc,ic,D,fmt,today,nowLesson,phaseOf,L,CO,reveal,words,calm,asset,ring,comic};
 })();
 /* boot: the logo goes from outline to full, then the curtain lifts */
 (function(){const h=document.documentElement,b=document.getElementById('boot');

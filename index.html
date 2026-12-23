@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/brand/ctf-outline.webp" as="image">
 <link rel="preload" href="assets/brand/ctf-white.webp" as="image">
-<link rel="stylesheet" href="assets/css/site.css?v=15">
+<link rel="stylesheet" href="assets/css/site.css?v=16">
 </head>
 <body>
 <div class="boot" id="boot" aria-hidden="true"><div class="bl"><img class="o" src="assets/brand/ctf-outline.webp" alt="" width="1200" height="465"><img class="f" src="assets/brand/ctf-white.webp" alt="" width="1200" height="465"><i class="ln"></i></div></div>
@@ -98,8 +98,8 @@
  <a href="teacher/">Teacher area</a>
 </div></footer>
 
-<script src="assets/js/data.js?v=15"></script>
-<script src="assets/js/common.js?v=15"></script>
+<script src="assets/js/data.js?v=16"></script>
+<script src="assets/js/common.js?v=16"></script>
 <script>
 (function(){
 const {C,esc,ic,fmt,D,today,nowLesson,L,reveal,words,calm}=U;
@@ -144,7 +144,7 @@ const DIM={1:[840,970],2:[1240,570],3:[1210,590],4:[1100,920],5:[1240,590]};
 const wkN=n=>`Week ${n<=13?n:n+1}`;
 document.getElementById('phases').innerHTML=C.PH.map(([name,a,b],i)=>{const ls=C.LESSONS.filter(l=>l.n>=a&&l.n<=b),soon=!ls[0].open;
  return `<section class="phase ph${i} reveal" aria-label="${esc(name)}"><div class="ph-h"><h3>${esc(name)}</h3><span class="n">Lessons ${a} to ${b}${i===2?' · August':''}</span>${soon?'<span class="tag">Coming soon</span>':'<span class="tag y">Open now</span>'}</div>
- <div class="mods${soon?' soon':' five'}">${ls.map(l=>l.open?`<a class="mod${cur&&cur.n===l.n?' now':''}" href="lesson.html?n=${l.n}"><div class="pic">${l.n===2?U.ring():`<img src="assets/img/lesson-${l.n}.webp" alt="" width="${DIM[l.n][0]}" height="${DIM[l.n][1]}" loading="lazy">`}</div><div class="tx"><div class="top"><span class="num">${l.n}</span><span class="dt">${wkN(l.n)}</span></div><h4>${esc(l.name)}</h4><p class="q">${esc(l.q)}</p><span class="go">Open the lesson ${ic.next}</span></div></a>`
+ <div class="mods${soon?' soon':' five'}">${ls.map(l=>l.open?`<a class="mod${cur&&cur.n===l.n?' now':''}" href="lesson.html?n=${l.n}"><div class="pic">${l.n===2?U.ring():l.n===5?U.comic():`<img src="assets/img/lesson-${l.n}.webp" alt="" width="${DIM[l.n][0]}" height="${DIM[l.n][1]}" loading="lazy">`}</div><div class="tx"><div class="top"><span class="num">${l.n}</span><span class="dt">${wkN(l.n)}</span></div><h4>${esc(l.name)}</h4><p class="q">${esc(l.q)}</p><span class="go">Open the lesson ${ic.next}</span></div></a>`
  :`<div class="mod lock"><div class="tx"><div class="top"><span class="num">${l.n}</span><span class="dt">${wkN(l.n)}</span></div><h4>${esc(l.name)}</h4><span class="tag soonb">${ic.lock} Coming soon</span></div></div>`).join('')}</div></section>`}).join('');
 
 /* journey trail */
