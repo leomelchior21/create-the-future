@@ -20,7 +20,9 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)
 const reveal=r=>{const els=[...(r||document).querySelectorAll('.reveal:not(.in)')];if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))};
 const words=(t,d0=0,step=.07)=>t.split(' ').map((w,i)=>`<span style="animation-delay:${(d0+i*step).toFixed(2)}s">${esc(w)}</span>`).join(' ');
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-window.U={C,esc,ic,D,fmt,today,nowLesson,phaseOf,L,CO,reveal,words,calm,asset};
+/* lesson 2: the real logos of the 13 companies turning on a ring (hero and lesson card) */
+const ring=()=>`<div class="ring" aria-hidden="true"><div class="rp"><div class="rg"><div class="rgi" style="--n:${C.CASES.length}">${C.CASES.map((x,i)=>`<span style="--i:${i}"><b><img src="${x.logo}" alt=""></b><i></i></span>`).join('')}</div></div></div></div>`;
+window.U={C,esc,ic,D,fmt,today,nowLesson,phaseOf,L,CO,reveal,words,calm,asset,ring};
 })();
 /* boot: the logo goes from outline to full, then the curtain lifts */
 (function(){const h=document.documentElement,b=document.getElementById('boot');
