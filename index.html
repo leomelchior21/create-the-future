@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/brand/ctf-outline.webp" as="image">
 <link rel="preload" href="assets/brand/ctf-white.webp" as="image">
-<link rel="stylesheet" href="assets/css/site.css?v=9">
+<link rel="stylesheet" href="assets/css/site.css?v=10">
 </head>
 <body>
 <div class="boot" id="boot" aria-hidden="true"><div class="bl"><img class="o" src="assets/brand/ctf-outline.webp" alt="" width="1200" height="465"><img class="f" src="assets/brand/ctf-white.webp" alt="" width="1200" height="465"><i class="ln"></i></div></div>
@@ -22,7 +22,6 @@
   <li><a href="#journey">Journey</a></li>
   <li><a href="#project">Exhibition</a></li>
  </ul>
- <a class="btn y" id="navNow" href="lesson.html?n=1">Lesson 1</a>
 </div></header>
 
 <main id="top">
@@ -32,7 +31,7 @@
   <div class="copy">
    <h1 id="h1"></h1>
    <p class="lead">Research why a famous company failed. Use what you learn to create, prototype and present your own creative business.</p>
-   <div class="cta"><a class="btn y" id="heroNow" href="lesson.html?n=1"></a><a class="btn ghost" href="#lessons">All lessons</a></div>
+   <a class="hdn" href="#lessons" aria-label="See the lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></a>
   </div>
   <div class="vis">
    <div class="stage" id="stage">
@@ -99,20 +98,16 @@
  <a href="teacher/">Teacher area</a>
 </div></footer>
 
-<script src="assets/js/data.js?v=9"></script>
-<script src="assets/js/common.js?v=9"></script>
+<script src="assets/js/data.js?v=10"></script>
+<script src="assets/js/common.js?v=10"></script>
 <script>
 (function(){
 const {C,esc,ic,fmt,D,today,nowLesson,L,reveal,words,calm}=U;
-const k=nowLesson(),cur=k>=1&&k<=17?L(k):null,open=C.LESSONS.filter(l=>l.open);
-const target=cur&&cur.open?cur:k>5?open[open.length-1]:open[0];
+const k=nowLesson(),cur=k>=1&&k<=17?L(k):null;
 const ready=f=>{const h=document.documentElement;if(h.classList.contains('ready'))return f();const o=new MutationObserver(()=>{if(h.classList.contains('ready')){o.disconnect();f()}});o.observe(h,{attributes:true})};
 
 /* hero */
 document.getElementById('h1').innerHTML=words('Learn from failure.',.2)+' <em>'+words('Create what comes next.',.55)+'</em>';
-const hn=document.getElementById('heroNow');hn.href='lesson.html?n='+target.n;
-hn.innerHTML=`${k===0?'First lesson':cur&&cur.n===target.n?'This week':'Open'}: Lesson ${target.n} <small>${esc(target.name)}</small>${ic.next}`;
-const nn=document.getElementById('navNow');nn.href='lesson.html?n='+target.n;nn.textContent='Lesson '+target.n;
 
 /* stage: the old TV rewinds, switches off, and a 4K touch screen slides in */
 const stage=document.getElementById('stage'),scr=stage.querySelector('.scr'),osd=[...stage.querySelectorAll('.osd b')];
@@ -125,15 +120,16 @@ const tapNext=()=>{pick=(pick+5)%tiles.length;const t=tiles[pick],box=t.parentNo
  tap.style.left=(r.left-box.left+r.width/2)+'px';tap.style.top=(r.top-box.top+r.height/2)+'px';tap.classList.add('on');
  seq.push(setTimeout(()=>{tap.classList.remove('hit');void tap.offsetWidth;tap.classList.add('hit');choose(pick)},750))};
 const btns=[...document.querySelectorAll('.era button')];
-const setEra=now=>{stage.classList.toggle('now',now);btns.forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.era==='now')===now)));
+const setEra=now=>{stage.classList.toggle('now',now);if(!now){scr.classList.remove('off');osd.forEach((o,i)=>o.classList.toggle('on',!i))}btns.forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.era==='now')===now)));
  clearInterval(timer);seq.forEach(clearTimeout);seq=[];
  if(now){scr.classList.remove('off');if(calm()){choose(0);return}seq.push(setTimeout(tapNext,1100));timer=setInterval(tapNext,2600)}};
-btns.forEach(b=>b.addEventListener('click',()=>{auto.forEach(clearTimeout);setEra(b.dataset.era==='now')}));
-let auto=[];
+let auto=[],cyc=0,manual=false;
+btns.forEach(b=>b.addEventListener('click',()=>{manual=true;clearTimeout(cyc);auto.forEach(clearTimeout);setEra(b.dataset.era==='now')}));
+const flip=()=>{if(manual)return;if(document.hidden){cyc=setTimeout(flip,1000);return}auto.forEach(clearTimeout);auto=[];
+ if(stage.classList.contains('now')){setEra(false);auto.push(setTimeout(()=>{osd[0].classList.remove('on');osd[1].classList.add('on')},1500));cyc=setTimeout(flip,3000)}
+ else{osd.forEach(o=>o.classList.remove('on'));scr.classList.add('off');auto.push(setTimeout(()=>{if(!manual)setEra(true)},450));cyc=setTimeout(flip,3450)}};
 ready(()=>{if(calm()){osd[0].classList.remove('on');return}
- auto=[setTimeout(()=>{osd[0].classList.remove('on');osd[1].classList.add('on')},2400),
-  setTimeout(()=>{osd[1].classList.remove('on');scr.classList.add('off')},4400),
-  setTimeout(()=>setEra(true),4900)]});
+ auto=[setTimeout(()=>{osd[0].classList.remove('on');osd[1].classList.add('on')},1500)];cyc=setTimeout(flip,3000)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInterval(timer)}else if(stage.classList.contains('now')&&!calm()){clearInterval(timer);timer=setInterval(tapNext,2600)}});
 
 /* logos */
@@ -146,7 +142,7 @@ document.getElementById('vwMeta').innerHTML=`<span>Lessons ${P1[1]}–${P1[2]}</
 const vw=document.getElementById('vw');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){vw.classList.add('on');o.disconnect()}},{threshold:.35}).observe(vw);
 const DIM={1:[840,970],2:[1240,570],3:[1210,590],4:[1100,920],5:[1240,590]};
 document.getElementById('phases').innerHTML=C.PH.map(([name,a,b],i)=>{const ls=C.LESSONS.filter(l=>l.n>=a&&l.n<=b),soon=!ls[0].open;
- return `<section class="phase reveal" aria-label="${esc(name)}"><div class="ph-h"><h3>${esc(name)}</h3><span class="n">Lessons ${a} to ${b}${i===2?' · August':''}</span>${soon?'<span class="tag">Coming soon</span>':'<span class="tag y">Open now</span>'}</div>
+ return `<section class="phase ph${i} reveal" aria-label="${esc(name)}"><div class="ph-h"><h3>${esc(name)}</h3><span class="n">Lessons ${a} to ${b}${i===2?' · August':''}</span>${soon?'<span class="tag">Coming soon</span>':'<span class="tag y">Open now</span>'}</div>
  <div class="mods${soon?' soon':' five'}">${ls.map(l=>l.open?`<a class="mod${cur&&cur.n===l.n?' now':''}" href="lesson.html?n=${l.n}"><div class="pic"><img src="assets/img/lesson-${l.n}.webp" alt="" width="${DIM[l.n][0]}" height="${DIM[l.n][1]}" loading="lazy"></div><div class="tx"><div class="top"><span class="num">${l.n}</span><span class="dt">${fmt(l.date)}</span></div><h4>${esc(l.name)}</h4><p class="q">${esc(l.q)}</p><span class="go">Open the lesson ${ic.next}</span></div></a>`
  :`<div class="mod lock"><div class="tx"><div class="top"><span class="num">${l.n}</span><span class="dt">${fmt(l.date)}</span></div><h4>${esc(l.name)}</h4><span class="tag soonb">${ic.lock} Coming soon</span></div></div>`).join('')}</div></section>`}).join('');
 
@@ -161,7 +157,7 @@ const segs=P.slice(0,-1).map((_,i)=>seg(i)),M=`M${P[0][0]} ${P[0][1]}`;
 const hereI=k===0?0:k>=18?st.length-1:st.findIndex(s=>s.n===k);
 const t=today(),past=s=>s.d&&D(s.d)<t,wk=s=>s.w?14:s.n<=13?s.n:s.n+1;
 const zone=([name,a,b],i)=>{const i0=st.findIndex(s=>s.n===a),i1=st.findIndex(s=>s.n===b)+(i===1?1:0);const l=P[i0][0]-75,r=P[i1][0]+75;
- return `<div class="zone" style="left:${l}px;width:${r-l}px"><b style="top:auto;bottom:1.1rem;color:${k>=a&&k<=b?'var(--y)':'#fff'}">${esc(name)}<small>Lessons ${a}–${b}</small></b></div>`};
+ return `<div class="zone ph${i}${k>=a&&k<=b?' cur':''}" style="left:${l}px;width:${r-l}px"><b style="top:auto;bottom:1.1rem">${esc(name)}<small>Lessons ${a}–${b}</small></b></div>`};
 const gi=st.findIndex(s=>s.gap);
 document.getElementById('trIn').style.cssText=`width:${WD}px;height:${H}px`;
 document.getElementById('trIn').innerHTML=C.PH.map(zone).join('')+
