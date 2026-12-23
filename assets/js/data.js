@@ -352,10 +352,10 @@ const LESSONS=[
     "steps": [
      "iPad on the table.",
      "Sketchbook open. Write the header.",
-     "Day Task: Headline A or B? Why?"
+     "Day Task: Make it a headline: 5 words or less."
     ],
     "done": "Day Task done.",
-    "you": "Asks 3 students: “Why?”",
+    "you": "Reads 3 headlines aloud. The class chooses the best one.",
     "adult": "Takes attendance."
    },
    {
@@ -367,16 +367,16 @@ const LESSONS=[
      "Find your part of the panel."
     ],
     "done": "You know your part.",
-    "you": "Shows the front page for 5 seconds. Shows Panel 01 and the six parts.",
+    "you": "Shows a front page for 5 seconds. Shows Panel 01, the six parts and one Blockbuster part.",
     "adult": "Cuts 1 white A4 into 6 cards for each group and gives 1 black A4 card."
    },
    {
     "k": "own",
     "min": 30,
-    "cl": "Make their own part of Panel 01: pencil in the sketchbook, check, then marker on the card",
+    "cl": "Make a mind map of their part with the 5 journalist questions, sketch their part of Panel 01, then marker on the card",
     "steps": [
-     "Pencil first, in your sketchbook.",
-     "Show a friend. Can they read it?",
+     "Mind map: 5 questions.",
+     "Sketch your part.",
      "Marker on your card. Big!"
     ],
     "done": "Readable from 2 meters.",
@@ -414,15 +414,15 @@ const LESSONS=[
     "min": 10,
     "cl": "One question to answer on the iPad",
     "steps": [
-     "Copy the 3 interview questions.",
+     "Look at all the panels.",
      "Answer the question.",
      "Show it to the teacher."
     ],
-    "you": "Explains the interview with one example.",
+    "you": "Closes with the hook for next class.",
     "adult": "Keeps the panels in the class folder."
    }
   ],
-  "day": "Headline A or B? Why?",
+  "day": "Make it a headline: 5 words or less.",
   "ask": "How clear is the headline of your panel?",
   "ex": {
    "t": "scale",
@@ -431,7 +431,8 @@ const LESSONS=[
    "lo": "Not clear",
    "hi": "Very clear",
    "why": "Write your headline."
-  }
+  },
+  "dayx": "In 2000, the boss of Blockbuster said no when Netflix offered to sell the company for 50 million dollars."
  },
  {
   "n": 5,
@@ -831,6 +832,84 @@ window.CTF={CASES,BRIEFS,LESSONS,
   "Draw the most important moment."
  ]
 ],
+ /* lesson 4: the mind map of each part, the 5 journalist questions (Who, What, When, Where, Why); {co} = the company */
+ MAP5:[
+ [
+  "Who started {co}?",
+  "What did it sell or make first?",
+  "When did it start?",
+  "Where did it start? Which city?",
+  "Why did people need it?"
+ ],
+ [
+  "Who bought it?",
+  "What was the most famous product?",
+  "When was it the most popular?",
+  "Where did people buy or use it?",
+  "Why was it different?"
+ ],
+ [
+  "Who loved {co}? Kids, teens, families?",
+  "What did people do with it?",
+  "When did people use it?",
+  "Where did people have fun with it?",
+  "Why do people still remember it?"
+ ],
+ [
+  "Who was the big rival?",
+  "What is the biggest number?",
+  "When was {co} at the top?",
+  "Where was it big? Brazil, the world?",
+  "Why was it the best?"
+ ],
+ [
+  "Who brought the new thing?",
+  "What new thing arrived?",
+  "When did it arrive?",
+  "Where did people go instead?",
+  "Why was the new thing better?"
+ ],
+ [
+  "Who lost? Workers, users, owners?",
+  "What happened in the end?",
+  "When did it end?",
+  "Where is {co} today?",
+  "Why did it fall? One reason."
+ ]
+],
+ /* lesson 4: the Blockbuster example of each part, as it looks on the panel [headline, one line, drawing] */
+ CARD6:[
+ [
+  "A VIDEO STORE IS BORN",
+  "Dallas, 1985: the first Blockbuster opens.",
+  "the first store"
+ ],
+ [
+  "RENT A FILM FOR THE WEEKEND",
+  "Families rented VHS tapes, and later DVDs.",
+  "a VHS tape"
+ ],
+ [
+  "FRIDAY NIGHT AT BLOCKBUSTER",
+  "Families chose a film and popcorn together.",
+  "a family with popcorn"
+ ],
+ [
+  "9,000 STORES!",
+  "In 2004, Blockbuster was the king of video.",
+  "the big number"
+ ],
+ [
+  "NETFLIX SENDS DVDS HOME",
+  "From 1999, people got films by mail. No store!",
+  "a DVD in an envelope"
+ ],
+ [
+  "BLOCKBUSTER GOES BANKRUPT",
+  "2010: the stores close. Only one is open today.",
+  "the last store"
+ ]
+],
  INTERVIEW:["Do you remember this brand? Where did you use it?","What did you love about it?","What do you miss today?"],
  /* lesson 5: roles 1-3 look for KEEP, roles 4-6 for AVOID */
  KA6:[
@@ -950,7 +1029,11 @@ window.CTF={CASES,BRIEFS,LESSONS,
  ],
  "4": [
   {
-   "t": "Answer your question in pencil, in your sketchbook.",
+   "t": "Mind map: answer the 5 questions.",
+   "i": "map"
+  },
+  {
+   "t": "Sketch your part: headline, drawing, number.",
    "i": "draw"
   },
   {
@@ -961,11 +1044,7 @@ window.CTF={CASES,BRIEFS,LESSONS,
    "t": "Group: vote for the headline. Glue the parts.",
    "i": "vote"
   },
-  "{job}",
-  {
-   "t": "At home: interview someone. 3 questions.",
-   "i": "home"
-  }
+  "{job}"
  ],
  "5": [
   {

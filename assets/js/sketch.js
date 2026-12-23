@@ -55,14 +55,23 @@ const PAGES={
  ...[0,1].flatMap(i=>[...arr(794+i*173,485,830+i*173,485,W3),tx('so',794+i*173,472,26)]),
  {s:'M1070 326C1070 372 726 352 725 392',w:3.6},ln(725,392,712,372,W3),ln(725,392,740,374,W3),
  ...qb('Which domino could the company stop? Why?',650,600,486,200,{red:1})]},
-4(name,x={}){seed=9;const I=['Do you remember this brand? Where?','What did you love about it?','What do you miss today?'];return[
- zl('DAY TASK',64,72),...qb('Headline A or B? Why?',64,92,482,124),...qb('What is my headline? 6 words or less.',64,228,482,124,{z:26}),
- zl('ON MY OWN',64,398),...qb(x.q||'What is my part of the panel?',64,416,482,340,{n:0}),tx('pencil first',230,620,36,{c:MU}),
- ...bx(66,770,30,30,W3),tx('Can I read it from 2 meters?',110,796,28),
- zl('WITH MY GROUP',650,72),tx('Our Panel 01',650,122,40),...bx(650,140,486,300,W5),...bx(668,156,450,56,W3),tx('HEADLINE',822,196,32,{c:MU}),
- ...[0,1,2,3,4,5].flatMap(i=>{const x=668+(i%3)*154,y=226+Math.floor(i/3)*104;return[...bx(x,y,142,96,W3),tx(String(i+1),x+10,y+34,30)]}),
- zl('AT HOME',650,484),...qb('Who did I interview?',650,500,486,62,{n:0}),ln(930,540,1116,540,G),
- ...I.flatMap((q,i)=>{const y=574+i*80;return[...qb(q,650,y,486,72,{n:0,z:26}),...rule(668,y+62,450)]})]},
+4(name,x={}){seed=9;const W=['Who?','What?','When?','Where?','Why?'],m=x.m||[],B=[[72,384],[338,384],[72,594],[338,594],[205,706]];
+ const node=(k,bx0,by)=>{const L=m[k]?wrap0(m[k],22).slice(0,2):[];return[...bx(bx0,by,200,90,W3),tx(W[k],bx0+12,by+30,26,{c:RD}),...L.map((t,i)=>tx(t,bx0+12,by+56+i*22,19,{c:MU}))]};
+ const C=[305,540];return[
+ zl('DAY TASK',64,72),...qb('Make it a headline: 5 words or less.',64,92,482,214,{n:0,z:26}),
+ ...wrap0('“In 2000, the boss of Blockbuster said no when Netflix offered to sell the company for 50 million dollars.”',44).map((t,i)=>tx(t,82,172+i*28,22,{c:MU})),...rule(82,286,446,1),
+ zl('ON MY OWN',64,336),...bx(64,352,482,450,W3),tx('My mind map',80,378,24,{c:MU}),
+ ...B.map(([bx0,by])=>{const ex=bx0+100,ey=by+(by<C[1]?90:0),dx=ex-C[0],dy=ey-C[1],k=1/Math.hypot(dx/92,dy/40);return ln(C[0]+dx*k,C[1]+dy*k,ex,ey,W3)}),
+ {s:'M'+(C[0]-92)+' '+C[1]+'a92 40 0 1 0 184 0a92 40 0 1 0-184 0',w:3.6},
+ ...wrap0(x.p||'My part',14).slice(0,2).map((t,i,a)=>tx(t,C[0]-(t.length*6),C[1]+8+(i-(a.length-1)/2)*24,24)),
+ ...B.flatMap(([bx0,by],k)=>node(k,bx0,by)),
+ zl('ON MY OWN',650,72),tx('My part of the panel',650,118,34),...bx(650,134,486,280,W5),
+ ...bx(668,150,450,50,W3),tx('HEADLINE: 5 words or less',684,184,24,{c:MU}),
+ ...bx(668,214,280,184,G),tx('drawing',760,312,28,{c:MU}),
+ ...bx(962,214,156,184,W3),tx('a number',988,300,24,{c:MU}),tx('or a year',988,328,24,{c:MU}),
+ ...bx(652,426,30,30,W3),tx('Can I read it from 2 meters?',696,452,28),
+ zl('WITH MY GROUP',650,496),tx('Our Panel 01',650,540,36),...bx(650,556,486,244,W5),...bx(668,570,450,46,W3),tx('HEADLINE',846,602,28,{c:MU}),
+ ...[0,1,2,3,4,5].flatMap(i=>{const x0=668+(i%3)*154,y0=626+Math.floor(i/3)*84;return[...bx(x0,y0,142,76,W3),tx(String(i+1),x0+10,y0+30,26)]})]},
 5(name,x={}){seed=3;return[
  zl('DAY TASK',64,72),...qb('What is the best memory of your interview?',64,92,482,144,{z:26}),
  ...qb('What 3 words did our guest say?',64,248,482,150,{n:0}),...[82,234,386].flatMap(x=>bx(x,302,140,80,W3)),
@@ -77,7 +86,7 @@ const SKZ={
  1:{start:[[50,50,510,316]],own:[[50,384,510,424]],group:[[636,50,514,764]],close:[[636,50,514,764]]},
  2:{start:[[50,50,510,206]],own:[[50,240,510,570],[636,50,514,364]],group:[[636,420,514,394]],show:[[636,420,514,394]]},
  3:{start:[[50,50,510,316]],own:[[50,378,510,432]],group:[[636,50,514,764]]},
- 4:{start:[[50,50,510,316]],own:[[50,378,510,432]],group:[[636,50,514,404]],show:[[636,50,514,404]],close:[[636,464,514,352]]},
+ 4:{start:[[50,50,510,266]],own:[[50,314,510,500],[636,50,514,420]],group:[[636,474,514,340]],show:[[636,474,514,340]]},
  5:{start:[[50,50,510,196]],teach:[[50,236,510,174]],own:[[50,416,510,394]],group:[[636,50,514,526]],close:[[636,590,514,224]]}
 };
 /* Aulas 6 a 19 e coringa (W): mesma lógica, sempre duas folhas. fld = a square with one question */
