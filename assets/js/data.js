@@ -260,7 +260,7 @@ const LESSONS=[
      "Find the proof in the case file.",
      "Make your domino."
     ],
-    "done": "Sentence, proof and drawing.",
+    "done": "Answer, proof and domino.",
     "early": "Help the next domino.",
     "you": "Asks: “Where is the proof?”",
     "adult": "Stays with the 2 weaker groups."
@@ -324,7 +324,7 @@ const LESSONS=[
     "steps": [
      "iPad on the table.",
      "Sketchbook open. Write the header.",
-     "Day Task: Headline A or B? Write: I choose ___ because ___."
+     "Day Task: Headline A or B? Why?"
     ],
     "done": "Day Task done.",
     "you": "Asks 3 students: “Why?”",
@@ -394,7 +394,7 @@ const LESSONS=[
     "adult": "Keeps the panels in the class folder."
    }
   ],
-  "day": "Headline A or B? Write: I choose ___ because ___.",
+  "day": "Headline A or B? Why?",
   "ask": "What is the headline of your panel? Why is it good?"
  },
  {
@@ -445,7 +445,7 @@ const LESSONS=[
     "cl": "Find one KEEP idea (roles 1-3) or one AVOID idea (roles 4-6) and write one memory in English",
     "steps": [
      "Read your question.",
-     "Write: People loved ___.",
+     "Answer it in your sketchbook.",
      "Write your rule: 6 words."
     ],
     "done": "One memory, one rule.",
@@ -658,21 +658,21 @@ window.CTF={CASES,BRIEFS,LESSONS,
  [
   "What year did it start?",
   "What did it sell first?",
-  "Draw the first product or logo."
+  "What was the first product? Draw it."
  ],
  [
   "How did people use it?",
   "What was new about it?",
-  "Draw it with 2 labels."
+  "What did it look like? Draw it."
  ],
  [
   "Who used it? Kids, teens or adults?",
   "What do people remember about it?",
-  "Write: People loved ___."
+  "What did people love?"
  ],
  [
   "What year was it at the top?",
-  "Find one more big number.",
+  "What is one more big number?",
   "Who was its big rival?"
  ],
  [
@@ -824,6 +824,150 @@ window.CTF={CASES,BRIEFS,LESSONS,
  ]
 },
  /* one colour per role, 1 to 6 */
+ /* My role: the list of steps of lessons 1-5. t = text, i = icon (lesson.html), r = only these roles (0 to 5); {job} = the role's line of GROUP6 */
+ DO:{
+ "1": [
+  {
+   "t": "Draw your tower plan.",
+   "i": "draw"
+  },
+  {
+   "t": "Show it to your group. Choose one.",
+   "i": "group"
+  },
+  {
+   "t": "Build it together.",
+   "i": "build"
+  },
+  {
+   "t": "Measure it.",
+   "i": "measure"
+  },
+  {
+   "t": "Draw it in your sketchbook.",
+   "i": "book"
+  }
+ ],
+ "2": [
+  {
+   "t": "Google your question.",
+   "i": "search"
+  },
+  {
+   "t": "Write the answer and the year.",
+   "i": "write"
+  },
+  {
+   "t": "Same year in a 2nd website?",
+   "i": "web"
+  },
+  {
+   "t": "Answer the 3 more questions.",
+   "i": "ask"
+  },
+  {
+   "t": "Group: put the years in order.",
+   "i": "order"
+  },
+  "{job}",
+  {
+   "t": "Tell the story to the class: 30 seconds.",
+   "i": "mic",
+   "r": [
+    3
+   ]
+  },
+  {
+   "t": "Return the material.",
+   "i": "box",
+   "r": [
+    1
+   ]
+  }
+ ],
+ "3": [
+  {
+   "t": "Find the answer in the case file.",
+   "i": "file"
+  },
+  {
+   "t": "Copy the proof: 3 to 6 words.",
+   "i": "quote"
+  },
+  {
+   "t": "Make your domino: fold, write, draw.",
+   "i": "domino"
+  },
+  {
+   "t": "Group: put the dominoes in order.",
+   "i": "order"
+  },
+  "{job}",
+  {
+   "t": "Push the first domino!",
+   "i": "push"
+  }
+ ],
+ "4": [
+  {
+   "t": "Answer your question. Use your notes.",
+   "i": "book"
+  },
+  {
+   "t": "Pencil first, in your sketchbook.",
+   "i": "draw"
+  },
+  {
+   "t": "Show it to the Checker (role 5).",
+   "i": "check",
+   "r": [
+    0,
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "t": "Marker on your card. Big!",
+   "i": "marker"
+  },
+  {
+   "t": "Group: vote for the headline. Glue the parts.",
+   "i": "vote"
+  },
+  "{job}",
+  {
+   "t": "At home: interview someone. 3 questions.",
+   "i": "home"
+  }
+ ],
+ "5": [
+  {
+   "t": "Answer your question in your sketchbook.",
+   "i": "book"
+  },
+  {
+   "t": "Write your rule: 6 words or less.",
+   "i": "write"
+  },
+  {
+   "t": "With your team, choose one rule.",
+   "i": "group"
+  },
+  "{job}",
+  {
+   "t": "Write both rules in your sketchbook.",
+   "i": "write"
+  },
+  {
+   "t": "Count your stamps: lessons 1 to 5.",
+   "i": "stamp"
+  }
+ ]
+},
+ /* the icon of each role, for its line of GROUP6 */
+ JOBI:["lead","box","write","mic","check","camera"],
  ROLEC:["#FF6B6B","#FFB020","#3DB2FF","#B06BFF","#2EC27E","#FF7AC6"],
  /* Before you leave: the answer goes to Canvas, through the school site */
  CANVAS:"https://www.lourencocastanho.com.br/",
@@ -832,12 +976,12 @@ window.CTF={CASES,BRIEFS,LESSONS,
  EXPO:["2027-08-28","2027-08-29"],
  JOBS:[["Leader","reads the steps aloud"],["Materials","gets and returns things"],["Writer","writes for the group"],["Speaker","talks for the group"],["Checker","checks the English and the list"],["Reporter","takes the photos"]],
  /* criteria: [name, 1 not yet, 2 almost, 3 done] */
- RUB:[["Sketchbook","Pages missing or empty.","Pages there, but parts missing.","Every page complete: header, zones, sentence."],["English","No sentence in English.","Sentence with the model, with help.","Sentences of their own with the model of the day."],["Teamwork","Does not do their part, or disturbs the group.","Does their part when somebody reminds them.","Does their part alone and helps a classmate."],["Research","Answer with no year or no source.","Fact with a year or a source, but not both.","Fact, year and source, with the year checked in another website."]],
+ RUB:[["Sketchbook","Pages missing or empty.","Pages there, but parts missing.","Every page complete: header, zones, every box answered."],["English","No answer in English.","Short answers in English, with help.","Answers of their own, in English, with the words of the day."],["Teamwork","Does not do their part, or disturbs the group.","Does their part when somebody reminds them.","Does their part alone and helps a classmate."],["Research","Answer with no year or no source.","Fact with a year or a source, but not both.","Fact, year and source, with the year checked in another website."]],
  /* which criteria are graded in each lesson (index in RUB). Lessons not listed: 0,1,2.
     Failed Success: lessons 1, 3 and 4 only mark exceptions; lesson 2 grades Research; lesson 5 closes the phase. */
  RUBL:{1:[],2:[3],3:[],4:[],5:[0,1,2]},
  /* how to give a criterion in one lesson */
- RUBX:{5:{0:'Count the stamps: 0-2 = 1, 3-4 = 2, 5 = 3.',1:'Read the sentences of lessons 1 to 5 in the sketchbook.',2:'Give it to the whole group. Change one student if needed.'}},
+ RUBX:{"5":{"0":"Count the stamps: 0-2 = 1, 3-4 = 2, 5 = 3.","1":"Read the answers of lessons 1 to 5 in the sketchbook.","2":"Give it to the whole group. Change one student if needed."}},
  SB:{"url":"https://imodobxbarcsjylvitxt.supabase.co","key":"sb_publishable_jkHrLZkNR4Zh3XtHEgpTMA_JnMMpG6w"}
 };
 window.CASES=CASES;

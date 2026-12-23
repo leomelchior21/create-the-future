@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/fonts/patrick-hand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/brand/ctf-outline.webp" as="image">
 <link rel="preload" href="assets/brand/ctf-white.webp" as="image">
-<link rel="stylesheet" href="assets/css/site.css?v=7">
+<link rel="stylesheet" href="assets/css/site.css?v=8">
 </head>
 <body>
 <div class="boot" id="boot" aria-hidden="true"><div class="bl"><img class="o" src="assets/brand/ctf-outline.webp" alt="" width="1200" height="465"><img class="f" src="assets/brand/ctf-white.webp" alt="" width="1200" height="465"><i class="ln"></i></div></div>
@@ -25,9 +25,9 @@
  <a href="index.html">All lessons</a>
 </div></footer>
 
-<script src="assets/js/data.js?v=7"></script>
-<script src="assets/js/common.js?v=7"></script>
-<script src="assets/js/sketch.js?v=7"></script>
+<script src="assets/js/data.js?v=8"></script>
+<script src="assets/js/common.js?v=8"></script>
+<script src="assets/js/sketch.js?v=8"></script>
 <script>
 (function(){
 const {C,esc,ic,fmt,nowLesson,phaseOf,L,CO,reveal,words}=U;
@@ -52,7 +52,7 @@ if(!l.open||!l.mo){
 }
 
 /* ---- pieces ---- */
-/* the page: Class start (device, sketchbook, Day Task) · My role (lesson 2 on) · With my group · Show the class · Before you leave */
+/* the page: timeline · Class start (device, sketchbook, Day Task) · My role (everything the student does, then Before you leave) */
 const MT=C.MOMENTS,R=()=>n>1&&S.num?S.num-1:null,hasRoles=n>1;
 S.ans=S.ans||{};
 const title=m=>m.t||MT[m.k];
@@ -60,69 +60,91 @@ const logoBox=(c,cls='lw')=>`<span class="${cls}"><img src="${c.logo}" alt="${es
 const companies=()=>`<ul class="cos">${C.CASES.map(c=>`<li><button type="button" data-co="${esc(c.id)}">${logoBox(c)}<span>${esc(c.name)}</span></button></li>`).join('')}</ul>`;
 const coHead=c=>`<div class="co"><div class="who">${logoBox(c,'bl')}<h2>${esc(c.name)}<small>${esc(c.what)}</small></h2></div><button type="button" class="btn lt" data-co="">Change</button></div>`;
 const roles=()=>`<div class="roles" role="group" aria-label="My role">${C.JOBS.map((j,i)=>`<button type="button" data-num="${i+1}" aria-pressed="${S.num===i+1}" style="--rc:${C.ROLEC[i]}"><i>${i+1}</i><span>${esc(j[0])}</span></button>`).join('')}</div>`;
-const steps=a=>`<ol class="steps">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
 const caseFile=c=>`<div class="file"><div class="story">${c.story.map(p=>`<p>${esc(p)}</p>`).join('')}</div><aside><div class="wrong"><h3>What went wrong</h3><p>${esc(c.wrong)}</p></div><div class="ws"><h3>New words</h3><p>${c.words.map(w=>`<b>${esc(w[0])}</b>: ${esc(w[1])}`).join('<br>')}</p></div></aside><div class="evs">${c.ev.map(e=>`<div><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`).join('')}</div><p class="src">Sources: ${c.src.map(s=>`<a href="${esc(s[1])}">${esc(s[0])}</a>`).join('')}</p></div>`;
 const ROLE=r=>`<p class="r">Role ${r+1} · ${esc(C.JOBS[r][0])}</p>`;
-/* the sketchbook model: one zone lit, and My role written in the header */
+
+/* the question of the student's role: on the task card and in the boxes of the sketchbook model */
+const Q=()=>{const c=S.co&&CO(S.co),r=R();if(r===null||!c)return null;
+ if(n===2)return{q:C.BRIEFS[c.id][1][r][0],f:C.FOLLOW[r]};
+ if(n===3)return{q:`Domino ${r+1}: ${C.DOM6[r][1]}`};
+ if(n===4)return{q:C.PART6[r][1]};
+ if(n===5)return{q:`${C.KA6[r][0]}: ${C.KA6[r][1]}`};return null};
+/* the sketchbook model: one zone lit, My role in the header, the role's questions in the boxes */
 const lit=k=>((typeof SKZ!=='undefined'&&SKZ[n]&&SKZ[n][k])||[]).map(r=>`<rect class="hl" x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="16"/>`).join('');
 const pageName=()=>n===2&&S.co&&CO(S.co)?CO(S.co).name.toUpperCase():'';
-const book=(k='start')=>sketchPage(n,pageName(),lit(k),R()===null?'':R()+1);
+const book=(k='start')=>sketchPage(n,pageName(),lit(k),R()===null?'':R()+1,Q()||{});
 const svI=d=>`<svg viewBox="0 0 48 48" aria-hidden="true">${d}</svg>`;
-const ICO={pad:svI('<rect x="10" y="4" width="28" height="40" rx="5"/><path d="M21 38h6"/>'),sk:svI('<path d="M24 10c-5-3-11-4-17-3v31c6-1 12 0 17 3 5-3 11-4 17-3V7c-6-1-12 0-17 3z"/><path d="M24 10v31"/>'),ok:svI('<path d="M12 25l8 8 16-17"/>')};
+const ICO={pad:svI('<rect x="10" y="4" width="28" height="40" rx="5"/><path d="M21 38h6"/>'),sk:svI('<path d="M24 10c-5-3-11-4-17-3v31c6-1 12 0 17 3 5-3 11-4 17-3V7c-6-1-12 0-17 3z"/><path d="M24 10v31"/>'),ok:svI('<path d="M12 25l8 8 16-17"/>'),
+ lock:svI('<rect x="10" y="21" width="28" height="21" rx="4"/><path d="M16 21v-6a8 8 0 0 1 16 0v6"/>'),q:svI('<path d="M8 9h32v23H22l-9 8v-8H8z"/><path d="M20 17a4 4 0 1 1 5 4v2"/><path d="M25 27.5v.1"/>')};
 
-/* the task of each role, lessons 2 to 5 */
+/* the task card of each role, lessons 2 to 5: only the question and what helps to answer it */
 const TASK={
-2:(r,c)=>{const q=C.BRIEFS[c.id][1][r][0];return `<article class="task">${ROLE(r)}<h3>${esc(q)}</h3>
- <a class="btn y" href="https://www.google.com/">Open Google${ic.out}</a>
- <h4>In your sketchbook</h4><ol class="nl"><li>In ____, the company ____.</li><li>Same year in a 2nd website? ✓</li></ol>
- <h4>Then: 3 more questions</h4><ol class="nl fq">${C.FOLLOW[r].map(x=>`<li>${esc(x)}</li>`).join('')}</ol></article>`},
-3:(r,c)=>{const d=C.DOM6[r];return `<article class="task">${ROLE(r)}<p class="tp">Domino ${r+1} · ${esc(d[0])}</p><h3>${esc(d[1])}</h3>
- <p class="ex">Blockbuster: “${esc(d[2])}”</p>
- <h4>In your sketchbook</h4><ol class="nl"><li>Find the proof in the case file: 3 to 6 words.</li><li>Write: so ____.</li><li>Make your domino: fold, write, draw.</li></ol></article>`},
-4:(r,c)=>{const p=C.PART6[r];return `<article class="task">${ROLE(r)}<p class="tp">Your part: ${esc(p[0])}</p><h3>${esc(p[1])}</h3>
- <p class="ex">${esc(p[2])}</p>
- <h4>Steps</h4><ol class="nl"><li>Use your notes from lesson 2.</li><li>Pencil first. Show the Checker (role 5).</li><li>Marker on your card. Big!</li></ol>
- ${r===2?'<p class="hint">Role 3: you also write the headline.</p>':''}</article>`},
-5:(r,c)=>{const k=C.KA6[r];return `<article class="task">${ROLE(r)}<p class="tp">${k[0]} team</p><h3>${esc(k[1])}</h3>
- <h4>In your sketchbook</h4><ol class="nl"><li>People loved ____.</li><li>${k[0]==='KEEP'?'We will keep ____.':'We will avoid ____.'} 6 words.</li></ol></article>`}
+2:(r,c,q)=>`<article class="task">${ROLE(r)}<h3>${esc(q.q)}</h3><a class="btn y" href="https://www.google.com/">Open Google${ic.out}</a>
+ <h4>3 more questions</h4><ol class="nl fq">${q.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></article>`,
+3:(r,c)=>{const d=C.DOM6[r];return `<article class="task">${ROLE(r)}<p class="tp">Domino ${r+1} · ${esc(d[0])}</p><h3>${esc(d[1])}</h3><p class="ex">Blockbuster: “${esc(d[2])}”</p></article>`},
+4:(r,c)=>{const p=C.PART6[r];return `<article class="task">${ROLE(r)}<p class="tp">Your part: ${esc(p[0])}</p><h3>${esc(p[1])}</h3><p class="ex">${esc(p[2])}</p></article>`},
+5:(r,c)=>{const k=C.KA6[r];return `<article class="task">${ROLE(r)}<p class="tp">${k[0]} team</p><h3>${esc(k[1])}</h3></article>`}
 };
 
 /* 1 · Class start */
 const pre=(k,ico,t)=>`<button type="button" class="bx pre" data-pre="${k}-${n}" aria-pressed="${!!S.ck[k+'-'+n]}"><span class="ico">${ico}</span><b>${t}</b><span class="ok">${ICO.ok}</span></button>`;
-const start=(m,i)=>`<section class="t cstart mo reveal" id="m-start"><div class="mh"><i>${i}</i><h2>${esc(title(m))}</h2><span>${m.min} min</span></div>
+const start=m=>`<section class="t cstart mo reveal" id="m-start"><div class="mh"><i>1</i><h2>${esc(title(m))}</h2><span>${m.min} min</span></div>
  <div class="bento">${pre('dev',ICO.pad,'Did you bring your device?')}${pre('sk',ICO.sk,'Got your sketchbook?')}
  <div class="bx day"><div class="dt"><p class="eyebrow">Day Task · ${m.min} min</p><h3>${esc(l.day)}</h3><p class="sub">Write the header first.</p><button type="button" class="btn lt" data-full>${ic.full}Full screen</button></div><div data-page>${book()}</div></div></div></section>`;
 
-/* 2 · My role (lesson 1: On your own) */
+/* 2 · My role: company, role, task, my steps to check, then Before you leave opens */
+/* one drawn icon for each step: class a = filled with the colour of the role */
+const SI={
+ draw:'<path class="a" d="M31 7l10 10-21 21-12 3 3-12z"/><path d="M27 11l10 10M11 29l8 8"/>',
+ book:'<path class="a" d="M24 11c-5-3-11-4-17-3v30c6-1 12 0 17 3 5-3 11-4 17-3V8c-6-1-12 0-17 3z"/><path d="M24 11v30M11 16h8M11 22h8M29 16h8M29 22h8"/>',
+ group:'<circle cx="10" cy="18" r="4.5"/><circle cx="38" cy="18" r="4.5"/><path d="M3 37c0-6 3-10 7-10M45 37c0-6-3-10-7-10"/><circle class="a" cx="24" cy="15" r="6.5"/><path class="a" d="M12 41c0-8 5-13 12-13s12 5 12 13z"/>',
+ build:'<rect class="a" x="5" y="31" width="18" height="11" rx="2"/><rect x="25" y="31" width="18" height="11" rx="2"/><rect x="15" y="19" width="18" height="12" rx="2"/><rect class="a" x="19" y="6" width="10" height="13" rx="2"/>',
+ measure:'<rect class="a" x="29" y="4" width="13" height="40" rx="2"/><path d="M29 12h5M29 20h7M29 28h5M29 36h7M13 6v36M8 11l5-5 5 5M8 37l5 5 5-5"/>',
+ search:'<circle class="a" cx="20" cy="20" r="12"/><path d="M29 29l12 12M14 18a6 6 0 0 1 6-5"/>',
+ write:'<rect class="a" x="6" y="5" width="26" height="37" rx="3"/><path d="M12 14h14M12 21h14M12 28h7"/><path d="M40 17l4 4-15 15-6 1 1-6z" fill="#fff"/>',
+ web:'<rect class="a" x="4" y="7" width="27" height="21" rx="3"/><path d="M4 13h27"/><rect x="17" y="20" width="27" height="21" rx="3" fill="#fff"/><path d="M17 26h27M25 33l4 3 7-7"/>',
+ ask:'<path class="a" d="M5 7h38v25H22l-9 8v-8H5z"/><path d="M19 15a5 5 0 1 1 6 5v3M25 27.5v.1"/>',
+ order:'<path d="M4 42h40"/><rect class="a" x="7" y="29" width="8" height="13" rx="1.5"/><rect class="a" x="20" y="20" width="8" height="22" rx="1.5"/><rect class="a" x="33" y="9" width="8" height="33" rx="1.5"/>',
+ mic:'<rect class="a" x="17" y="4" width="14" height="24" rx="7"/><path d="M10 22a14 14 0 0 0 28 0M24 36v7M17 43h14"/>',
+ box:'<path class="a" d="M6 16l18-9 18 9v20l-18 9-18-9z"/><path d="M6 16l18 9 18-9M24 25v20M15 11.5l18 9"/>',
+ file:'<path class="a" d="M8 4h20l9 9v30H8z"/><path d="M28 4v9h9M14 14h8M14 20h12"/><circle cx="27" cy="31" r="7" fill="#fff"/><path d="M32 36l8 8"/>',
+ quote:'<path class="a" d="M7 38V26c0-9 4-14 12-16v5c-4 1-6 4-6 7h6v16zM27 38V26c0-9 4-14 12-16v5c-4 1-6 4-6 7h6v16z"/>',
+ domino:'<rect class="a" x="14" y="4" width="20" height="34" rx="3"/><path d="M14 21h20M8 44h32M14 38l-5 6M34 38l5 6"/><circle cx="24" cy="12.5" r="1.6"/><circle cx="20" cy="27" r="1.6"/><circle cx="28" cy="31" r="1.6"/>',
+ push:'<path d="M2 44h44"/><rect class="a" x="5" y="14" width="9" height="28" rx="2" transform="rotate(-40 9 42)"/><rect class="a" x="19" y="14" width="9" height="28" rx="2" transform="rotate(-18 23 42)"/><rect x="34" y="14" width="9" height="28" rx="2"/>',
+ check:'<circle class="a" cx="24" cy="24" r="19"/><path d="M15 24l6 6 12-13"/>',
+ marker:'<path class="a" d="M30 4l10 10-16 16-10-10z"/><path d="M14 20l-4 14 4 4 14-4M7 41l4-4"/><path d="M22 44h22"/>',
+ vote:'<rect class="a" x="5" y="24" width="38" height="19" rx="3"/><path d="M15 30h18"/><path d="M14 5h20v22H14z" fill="#fff"/><path d="M19 15l4 4 7-8"/>',
+ home:'<path class="a" d="M6 22L24 7l18 15v21H6z"/><path d="M19 43V31h10v12"/>',
+ stamp:'<path class="a" d="M7 33h34v9H7z"/><path d="M12 33c0-6 4-8 7-10v-6a5 5 0 1 1 10 0v6c3 2 7 4 7 10"/>',
+ lead:'<path class="a" d="M5 19v11h8l20 10V9L13 19z"/><path d="M39 16c3 3 3 14 0 17M13 30l3 12h6l-3-12"/>',
+ camera:'<rect class="a" x="4" y="14" width="40" height="28" rx="4"/><path d="M16 14l3-6h10l3 6"/><circle cx="24" cy="28" r="8" fill="#fff"/>'};
+const sico=k=>`<span class="si"><svg viewBox="0 0 48 48" aria-hidden="true">${SI[k]||SI.write}</svg></span>`;
+const todo=()=>{const r=R();return (C.DO[n]||[]).filter(x=>typeof x==='string'||!x.r||x.r.includes(r)).map(x=>x==='{job}'?{t:`${C.JOBS[r][0]}: ${C.GROUP6[n][r]}`,i:C.JOBI[r]}:x)};
+const ckey=i=>`do-${n}-${R()===null?'x':R()}-${i}`;
+const allDone=()=>todo().every((_,i)=>S.ck[ckey(i)]);
+let exitOpen=null;
+const exit=()=>{const ok=allDone(),op=ok&&exitOpen!==false;
+ return `<details class="exit${ok?' on':''}" data-exit${op?' open':''}><summary${ok?'':' aria-disabled="true"'}><span class="ico">${ok?ICO.q:ICO.lock}</span><span class="tx"><small>Before you leave</small><b>${ok?'Today’s question':'Check all your steps to open'}</b></span><i class="exv" aria-hidden="true"></i></summary>
+ <div class="ask"><h3>${esc(l.ask)}</h3>
+ <textarea data-ans rows="4" placeholder="Write in English. One or two sentences." aria-label="My answer">${esc(S.ans[n]||'')}</textarea>
+ <div class="acts"><button type="button" class="btn lt" data-copy>Copy my answer</button><a class="btn y" href="${esc(C.CANVAS)}">Send it on Canvas${ic.out}</a></div>
+ <p class="sv" role="status">Saved on this iPad.</p></div></details>`};
+const stepsBox=()=>{const a=todo(),d=a.filter((_,i)=>S.ck[ckey(i)]).length;
+ return `<div class="todo"><div class="th"><h3>My steps</h3><span>${d} of ${a.length}</span></div><ol>${a.map((x,i)=>`<li><button type="button" data-do="${i}" aria-pressed="${!!S.ck[ckey(i)]}"><span class="ok">${ICO.ok}</span>${sico(x.i)}<span class="st">${esc(x.t)}</span></button></li>`).join('')}</ol></div>${exit()}`};
 const own=()=>{const c=S.co&&CO(S.co),r=R();let h='';
+ if(!hasRoles)return `<div data-steps>${stepsBox()}</div>`;
  if(l.co)h+=c?coHead(c):`<div class="stp"><b>1</b><span>Your company? Look at the TV.</span></div>${companies()}`;
  if(l.co&&!c)return h;
  h+=`<div class="stp">${l.co?'<b>2</b>':''}<span>${r===null?'Tap your role.':'Your role'}</span></div>`+roles();
  if(r===null)return h;
- h+=TASK[n](r,c);
- if(l.file&&c)h+=n===5?`<details class="cfd"><summary>Open the case file of ${esc(c.name)}</summary>${caseFile(c)}</details>`:`<h3 class="sh3" style="margin-top:2rem">The case file of ${esc(c.name)}</h3>${caseFile(c)}`;
- return h};
-const done=m=>m.done?`<p class="donel"><b>Done:</b> ${esc(m.done)}${m.early?`<br><b>Done early?</b> ${esc(m.early)}`:''}</p>`:'';
-const head=(m,i)=>`<div class="mh"><i>${i}</i><h2>${esc(title(m))}</h2><span>${m.min} min</span></div>`;
-const roleSec=(m,i)=>hasRoles
- ?`<section class="t myrole mo reveal" id="m-own">${head(m,i)}<div data-own>${own()}</div>${done(m)}</section>`
- :`<section class="t white mo reveal" id="m-own">${head(m,i)}${steps(m.steps)}${done(m)}</section>`;
+ h+=TASK[n](r,c,Q());
+ if(l.file&&c)h+=`<details class="cfd"><summary>Open the case file of ${esc(c.name)}</summary>${caseFile(c)}</details>`;
+ return h+`<div data-steps>${stepsBox()}</div>`};
+const mine=()=>`<section class="t myrole mo reveal" id="m-own"><div class="mh"><i>2</i><h2>${hasRoles?'My role':'My tasks'}</h2></div><div data-own>${own()}</div></section>`;
 
-/* 3 · With my group: your line is lit */
-const g6=()=>{const r=R();return C.GROUP6&&C.GROUP6[n]?`<h3 class="sh3" style="margin-top:1.4rem">${r===null?'Each role':'Your job in the group'}</h3><ol class="g6">${C.GROUP6[n].map((x,i)=>`<li class="${i===r?'me':''}" style="--rc:${C.ROLEC[i]}"><i>${i+1}</i><span><b>${esc(C.JOBS[i][0])}</b> ${esc(x)}</span></li>`).join('')}</ol>`:''};
-const group=(m,i)=>`<section class="t white mo reveal" id="m-group">${head(m,i)}${steps(m.steps)}${hasRoles?`<div data-g6>${g6()}</div>`:''}${done(m)}</section>`;
-const show=(m,i)=>`<section class="t white mo reveal" id="m-show">${head(m,i)}${steps(m.steps)}${done(m)}</section>`;
-
-/* 4 · Before you leave: one question, saved on this iPad, sent on Canvas */
-const close=(m,i)=>`<section class="t white mo reveal" id="m-close">${head(m,i)}${steps(m.steps)}
- ${n===4?`<h3 class="sh3" style="margin-top:1.4rem">Interview at home</h3><ol class="nl">${C.INTERVIEW.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`:''}
- <div class="ask"><p class="eyebrow">Today’s question</p><h3>${esc(l.ask)}</h3>
- <textarea data-ans rows="4" placeholder="Write in English. One or two sentences." aria-label="My answer">${esc(S.ans[n]||'')}</textarea>
- <div class="acts"><button type="button" class="btn lt" data-copy>Copy my answer</button><a class="btn y" href="${esc(C.CANVAS)}">Send it on Canvas${ic.out}</a></div>
- <p class="sv" role="status">Saved on this iPad.</p></div></section>`;
-
-const SEC={start,own:roleSec,group,show,close};
-const shown=l.mo.filter(m=>SEC[m.k]);
+/* the lesson as a timeline, under the hero (the teacher's part is only on the TV) */
+const shown=l.mo.filter(m=>m.k!=='teach');
+const tline=`<ol class="ltl reveal" aria-label="The lesson, step by step">${shown.map((m,i)=>`<li class="k-${m.k}" style="--f:${m.min}"><i>${i+1}</i><b>${esc(title(m))}</b><span>${m.min} min</span></li>`).join('')}</ol>`;
 const nx=L(n+1);
 const tint=()=>{const r=R();app.style.setProperty('--rc',r===null?'var(--g)':C.ROLEC[r])};
 
@@ -130,9 +152,10 @@ app.innerHTML=`
 <section class="lhero"><div class="tx"><span class="eyebrow">${esc(phase)} · Lesson ${n}${k0===n?' · This week':''}</span><p style="font-size:1.25rem;font-weight:600;margin-bottom:.7rem">${esc(l.name)}</p><h1>${words(l.q,.15,.06)}</h1>
 <div class="meta"><span class="tag">${ic.cal} ${fmt(l.date)}</span><span class="tag">Today you make: ${esc(l.out)}</span></div>
 <div class="words"><span>Words of the day:</span>${l.words.map(w=>`<span>${esc(w)}</span>`).join('')}</div></div>${pic(n)}</section>
-<nav class="agenda" aria-label="The lesson, step by step">${shown.map((m,i)=>`<a href="#m-${m.k}"><i>${i+1}</i><b>${esc(title(m))}</b><span>${m.min} min</span></a>`).join('')}</nav>
+${tline}
 <div class="lgrid">
-${shown.map((m,i)=>SEC[m.k](m,i+1)).join('')}
+${start(l.mo.find(m=>m.k==='start'))}
+${mine()}
 ${nx&&nx.open?`<a class="nxt reveal" href="lesson.html?n=${nx.n}">${pic(nx.n)}<span><small>Next: lesson ${nx.n}</small><b>${esc(nx.name)} ${ic.next}</b></span></a>`:`<a class="nxt y reveal" href="index.html"><span><small>${n===5?'You finished the research':'All lessons'}</small><b>${n===5?'Next, your own business':'Back to the project'} ${ic.next}</b></span></a>`}
 </div>`;
 tint();reveal();watchHero();
@@ -140,16 +163,21 @@ tint();reveal();watchHero();
 /* ---- interaction ---- */
 const shut=()=>{const f=$('.full');if(f){f.remove();document.body.style.overflow='';$('[data-full]')?.focus({preventScroll:true})}};
 addEventListener('keydown',e=>e.key==='Escape'&&shut());
-const refresh=()=>{const o=$('[data-own]');if(o)o.innerHTML=own();const g=$('[data-g6]');if(g)g.innerHTML=g6();$('[data-page]').innerHTML=book();tint()};
+const refresh=()=>{const o=$('[data-own]');if(o)o.innerHTML=own();$('[data-page]').innerHTML=book();tint()};
 app.addEventListener('click',e=>{
  if(e.target.closest('[data-full]')){const d=document.createElement('div');d.className='full';d.setAttribute('role','dialog');d.setAttribute('aria-label','Your two pages, full screen');d.innerHTML=book()+`<button type="button" class="btn">Close</button>`;d.onclick=shut;document.body.append(d);document.body.style.overflow='hidden';$('button',d).focus();return}
  const p=e.target.closest('[data-pre]');if(p){const k=p.dataset.pre;S.ck[k]=!S.ck[k];save();p.setAttribute('aria-pressed',S.ck[k]);return}
+ const t=e.target.closest('[data-do]');if(t){const k=ckey(+t.dataset.do),was=allDone();S.ck[k]=!S.ck[k];save();if(!was&&allDone())exitOpen=true;
+  $('[data-steps]').innerHTML=stepsBox();$(`[data-do="${t.dataset.do}"]`)?.focus({preventScroll:true});
+  if(!was&&allDone())setTimeout(()=>$('[data-exit]')?.scrollIntoView({behavior:'smooth',block:'center'}),150);return}
+ if(e.target.closest('.exit summary[aria-disabled]')){e.preventDefault();const s=$('.todo');s.classList.remove('nudge');void s.offsetWidth;s.classList.add('nudge');return}
  if(e.target.closest('[data-copy]')){const t=$('[data-ans]').value.trim(),s=$('.ask .sv');if(!t){s.textContent='Write your answer first.';return}
   const ok=()=>s.textContent='Copied. Now paste it on Canvas.';
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>{$('[data-ans]').select();document.execCommand('copy');ok()});else{$('[data-ans]').select();document.execCommand('copy');ok()}return}
  const c=e.target.closest('[data-co]'),k=e.target.closest('[data-num]');
  if(c){S.co=c.dataset.co||null;save();refresh();$('#m-own')?.scrollIntoView({block:'start'})}
- if(k){S.num=+k.dataset.num;save();refresh();$(`[data-num="${S.num}"]`)?.focus({preventScroll:true})}});
+ if(k){S.num=+k.dataset.num;exitOpen=null;save();refresh();$(`[data-num="${S.num}"]`)?.focus({preventScroll:true})}});
+app.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('[data-exit]')&&allDone())exitOpen=e.target.open},true);
 let at;app.addEventListener('input',e=>{if(e.target.dataset.ans===undefined)return;S.ans[n]=e.target.value;clearTimeout(at);at=setTimeout(()=>{save();const s=$('.ask .sv');if(s)s.textContent='Saved on this iPad.'},400)});
 })();
 </script>
