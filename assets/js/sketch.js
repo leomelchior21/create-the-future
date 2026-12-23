@@ -39,14 +39,14 @@ const PAGES={
  zl('DAY TASK',64,72),...qb('What brand do you use every day? Will it exist in 20 years?',64,92,482,150,{z:26}),
  zl('ON MY OWN',64,262),tx('Company: '+nm,64,304,36),
  ...qb(x.q||'What happened? What year?',64,322,482,250),
- ...qb('Which 2 websites? Same year?',64,588,482,210,{n:0}),tx('1.',82,680,30),...rule(116,682,412),tx('2.',82,726,30),...rule(116,728,412),tx('Same year:',82,776,28,{c:MU}),...yn(220,776),
- zl('ON MY OWN',650,72),...f.flatMap((q,i)=>qb(q,650,90+i*124,486,112,{n:1})),
- zl('WITH MY GROUP',650,494),...qb('When did it happen? Put it in order.',650,512,486,290,{n:0}),
- tx('year',694,592,24,{c:MU}),tx('what happened',800,592,24,{c:MU}),tx('bad moment in red',960,592,24,{c:RD}),ln(668,604,668,788,W3),
- ...[0,1,2,3,4,5].flatMap(i=>{const y=626+i*31;return[circ(668,y-8,7,{w:5}),ln(690,y,772,y,G),ln(796,y,1116,y,G)]}),...bx(656,693,470,32,R5)]},
+ ...qb('Which websites did you visit?',64,588,482,210),
+ zl('ON MY OWN',650,72),...f.flatMap((q,i)=>qb(q,650,90+i*108,486,100,{n:1})),
+ zl('WITH MY GROUP',650,440),...qb('What did we find out? 1 word each.',650,456,486,104,{n:0,z:26}),
+ ...[0,1,2,3,4,5].flatMap(i=>{const x=668+i*76;return[...bx(x,512,68,40,W3),tx(String(i+1),x+7,530,18,{c:MU})]}),
+ ...qb('What is our company’s story? 3 sentences.',650,570,486,232,{z:26})]},
 3(name,x={}){seed=5;const D=(x,y,i)=>[...bx(x,y,130,170,i?W3:R5),tx(String(i+1),x+12,y+40,34,{c:i?INK:RD}),...rule(x+14,y+96,102,2,40)];
  return[
- zl('DAY TASK',64,72),...qb('What was the bad moment?',64,92,482,124),...qb('Why did it happen? Write one guess.',64,228,482,124,{z:26}),
+ zl('DAY TASK',64,72),...qb('Why did your company disappear? Write one guess.',64,92,482,260,{z:26}),
  zl('ON MY OWN',64,398),...qb(x.q||'What happened in my domino?',64,416,482,200),
  ...qb('What is the proof? Copy 3 to 6 words.',64,630,482,170,{z:26,red:1}),
  zl('WITH MY GROUP',650,72),tx('Our chain',650,122,40),
@@ -75,7 +75,7 @@ const PAGES={
 /* the zones of lessons 1-5, to light them up on the student site and the TV: [x, y, w, h] in the coordinates of the page */
 const SKZ={
  1:{start:[[50,50,510,316]],own:[[50,384,510,424]],group:[[636,50,514,764]],close:[[636,50,514,764]]},
- 2:{start:[[50,50,510,206]],own:[[50,240,510,570],[636,50,514,414]],group:[[636,474,514,340]],show:[[636,474,514,340]]},
+ 2:{start:[[50,50,510,206]],own:[[50,240,510,570],[636,50,514,364]],group:[[636,420,514,394]],show:[[636,420,514,394]]},
  3:{start:[[50,50,510,316]],own:[[50,378,510,432]],group:[[636,50,514,764]]},
  4:{start:[[50,50,510,316]],own:[[50,378,510,432]],group:[[636,50,514,404]],show:[[636,50,514,404]],close:[[636,464,514,352]]},
  5:{start:[[50,50,510,196]],teach:[[50,236,510,174]],own:[[50,416,510,394]],group:[[636,50,514,526]],close:[[636,590,514,224]]}

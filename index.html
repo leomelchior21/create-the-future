@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/brand/ctf-outline.webp" as="image">
 <link rel="preload" href="assets/brand/ctf-white.webp" as="image">
-<link rel="stylesheet" href="assets/css/site.css?v=11">
+<link rel="stylesheet" href="assets/css/site.css?v=12">
 </head>
 <body>
 <div class="boot" id="boot" aria-hidden="true"><div class="bl"><img class="o" src="assets/brand/ctf-outline.webp" alt="" width="1200" height="465"><img class="f" src="assets/brand/ctf-white.webp" alt="" width="1200" height="465"><i class="ln"></i></div></div>
@@ -98,8 +98,8 @@
  <a href="teacher/">Teacher area</a>
 </div></footer>
 
-<script src="assets/js/data.js?v=11"></script>
-<script src="assets/js/common.js?v=11"></script>
+<script src="assets/js/data.js?v=12"></script>
+<script src="assets/js/common.js?v=12"></script>
 <script>
 (function(){
 const {C,esc,ic,fmt,D,today,nowLesson,L,reveal,words,calm}=U;
@@ -189,8 +189,8 @@ const SL=[
  {e:'Prototypes',h:`<h3>V1 → V2</h3>`,b:`${chips(['V1: cardboard','Test with a stranger','V2: 3D print','V2 is better than V1'])}`,img:['prototypes.webp'],white:1},
  {e:'Every lesson',h:`<h3>Sketchbook</h3>`,b:`<p class="say">Your sketchbook is the memory of your project. Every idea, test and mistake goes in it. At the exhibition, it shows your families how your business grew, page by page.</p><p class="fine">Two pages every lesson, with Name, Class, Date and Lesson topic.</p>`,img:['sketchbook.webp']},
  {e:'You make',h:`<h3>Eight things</h3>`,b:chips(['A complete sketchbook','Five panels in English','V1 in cardboard','V2','Name, logo and slogan','A website in Canva','A 30-second video','A presentation']),img:['lamp.webp']},
- {e:'Your group',h:`<h3>Your role</h3>`,b:`<ol class="jobs6">${C.JOBS.map((j,i)=>`<li><i>${i+1}</i><span><b>${esc(j[0])}</b><span>${esc(j[1])}</span></span></li>`).join('')}</ol>`,img:['box.webp']},
- {e:'Every lesson',h:`<h3>What we expect</h3>`,b:`<dl class="exp6">${[['Sketchbook','Two full pages: the header, and an answer in every box.'],['English','Use the words of the day. Answer the questions in English.'],['Your role','Do your part first. Then help the group finish.'],['Research','Every fact needs a year and a source.'],['Material','Bring what the lesson asks for.'],['Respect','Listen, take turns and leave the table ready.']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>`,img:['kit.webp']}];
+ {e:'Your group',h:`<h3>Your number, a new role</h3>`,b:`<ol class="jobs6">${[0,1,2,3,4,5].map(i=>`<li><i>${i+1}</i><span><b>${esc(C.ROLES[2][i][0])}</b><span>Then: ${[3,4,5].map(k=>esc(C.ROLES[k][i][0])).join(' · ')}</span></span></li>`).join('')}</ol>`,img:['box.webp']},
+ {e:'Every lesson',h:`<h3>What we expect</h3>`,b:`<dl class="exp6">${[['Sketchbook','Two full pages: the header, and an answer in every box.'],['English','Use the words of the day. Answer the questions in English.'],['Your role','Do your part first. Then help the group finish.'],['Research','Every fact needs a year and a website.'],['Material','Bring what the lesson asks for.'],['Respect','Listen, take turns and leave the table ready.']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>`,img:['kit.webp']}];
 document.getElementById('carSl').innerHTML=SL.map((s,i)=>`<div class="sl${i?'':' on'}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${SL.length}: ${esc(s.e)}"><div class="tx"><p class="eyebrow">${esc(s.e)}</p>${s.h}${s.b}</div><div class="pics${s.duo?' duo':''}${s.white?' contain':''}${s.html?' stand':''}">${s.html||s.img.map(f=>`<img src="assets/img/${f}" alt="" loading="lazy">`).join('')}</div></div>`).join('');
 const bars=document.getElementById('carBars');bars.innerHTML=SL.map((s,i)=>`<button type="button" aria-label="${esc(s.e)}"><i><b></b></i></button>`).join('');
 const sls=[...document.querySelectorAll('#carSl .sl')],bb=[...bars.children],car=document.getElementById('car');

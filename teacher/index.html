@@ -73,7 +73,7 @@ textarea{width:100%;min-height:10rem;border:2px solid var(--line);border-radius:
 </head>
 <body>
 <div id="root"></div>
-<script src="../assets/js/data.js?v=11"></script>
+<script src="../assets/js/data.js?v=12"></script>
 <script>
 (function(){
 const C=window.CTF,SB=C.SB,root=document.getElementById('root');
@@ -148,7 +148,7 @@ function vLesson(){const k=V.les,list=sts(V.cl).filter(s=>s.active),cr=crit(k);
  <div class="stats"><div><b>${n-abs}/${n}</b><span>present</span></div><div><b>${mat}</b><span>brought material</span></div><div><b>${nomat}</b><span>no material</span></div><div><b>${rem}</b><span>removed from class</span></div>${cr.length?`<div><b>${avg}</b><span>rubric average</span></div>`:''}</div>${cr.some(i=>rx(k,i))?`<ul class="rx">${cr.filter(i=>rx(k,i)).map(i=>`<li><b>${C.RUB[i][0]}:</b> ${esc(rx(k,i))}</li>`).join('')}</ul>`:''}</section>
  <section class="card tw"><table><thead><tr><th>#</th><th>Student</th><th>Present</th><th>Material</th><th>Removed</th>${cr.map(i=>`<th title="${esc(C.RUB[i].slice(1).map((d,j)=>`${j+1}: ${d}`).join('\n'))}">${C.RUB[i][0]}</th>`).join('')}<th style="width:28%">Note</th></tr></thead><tbody>
  ${list.length?list.map(s=>{const r=recOr(s.id,k);const gh=s.group_no!==g0?(g0=s.group_no,`<tr class="grp"><td colspan="${6+cr.length}">${s.group_no?`Group ${s.group_no}${grp(V.cl,s.group_no).company?' · '+esc(C.CASES.find(c=>c.id===grp(V.cl,s.group_no).company)?.name||''):''}`:'No group'}${s.group_no&&cr.includes(2)?`<span class="gt">Teamwork for the whole group <span class="seg" role="group" aria-label="Teamwork for group ${s.group_no}">${[1,2,3].map(v=>`<button data-gt="${s.group_no}" data-v="${v}" title="${esc(C.RUB[2][v])}">${v}</button>`).join('')}</span></span>`:''}</td></tr>`):'';
-  return gh+`<tr class="${r.absent?'abs':''}" data-id="${s.id}"><td>${s.number??''}</td><td class="nm">${esc(s.name)}${s.role_no?`<small>${s.role_no} · ${C.JOBS[s.role_no-1][0]}</small>`:''}</td>
+  return gh+`<tr class="${r.absent?'abs':''}" data-id="${s.id}"><td>${s.number??''}</td><td class="nm">${esc(s.name)}${s.role_no?`<small>Number ${s.role_no}</small>`:''}</td>
   <td class="keep"><button class="tg ${r.absent?'ab':'ok'}" data-f="absent">${r.absent?'Absent':'Present'}</button></td>
   <td><button class="tg ${r.material===true?'ok':r.material===false?'no':''}" data-f="material">${r.material===true?'✓ Brought':r.material===false?'✗ Forgot':'–'}</button></td>
   <td><button class="tg ${r.removed?'on':''}" data-f="removed">${r.removed?'Removed':'No'}</button></td>
@@ -162,7 +162,7 @@ function vStudents(){const list=sts(V.cl);
  ${list.map(s=>`<tr data-id="${s.id}"><td><input class="n" type="number" min="1" max="60" data-s="number" value="${s.number??''}" aria-label="Number"></td><td><input class="name" data-s="name" value="${esc(s.name)}" aria-label="Name"></td>
  <td><select data-s="class" aria-label="Class">${CL.map(c=>`<option ${c===s.class?'selected':''}>${c}</option>`).join('')}</select></td>
  <td><select data-s="group_no" aria-label="Group"><option value="">–</option>${[1,2,3,4,5,6,7,8].map(g=>`<option value="${g}" ${s.group_no===g?'selected':''}>Group ${g}</option>`).join('')}</select></td>
- <td><select data-s="role_no" aria-label="Number in the group"><option value="">–</option>${C.JOBS.map((j,i)=>`<option value="${i+1}" ${s.role_no===i+1?'selected':''}>${i+1} · ${j[0]}</option>`).join('')}</select></td>
+ <td><select data-s="role_no" aria-label="Number in the group"><option value="">–</option>${[1,2,3,4,5,6].map(i=>`<option value="${i}" ${s.role_no===i?'selected':''}>${i}</option>`).join('')}</select></td>
  <td><button class="tg ${s.active?'ok':''}" data-act="active">${s.active?'Active':'Left'}</button></td><td><button class="btn sm red" data-act="del">Delete</button></td></tr>`).join('')}</tbody></table></div></section>`}
 function vGroups(){const list=sts(V.cl).filter(s=>s.active),used=new Set(DB.groups.filter(g=>g.class===V.cl&&g.company).map(g=>g.company));
  const G=[1,2,3,4,5,6,7,8].filter(g=>g<=Math.max(5,...list.map(s=>s.group_no||0))||grp(V.cl,g).company);
@@ -172,7 +172,7 @@ function vGroups(){const list=sts(V.cl).filter(s=>s.active),used=new Set(DB.grou
   <input data-gf="business" value="${esc(x.business||'')}" placeholder="Name of their business" aria-label="Business of group ${g}">
   <ul>${m.map(s=>`<li data-id="${s.id}"><i>${s.role_no||'?'}</i><span>${esc(s.name)}</span><select data-s="group_no" aria-label="Move ${esc(s.name)}"><option value="">Out</option>${[1,2,3,4,5,6,7,8].map(k=>`<option value="${k}" ${k===g?'selected':''}>G${k}</option>`).join('')}</select></li>`).join('')||'<li><span style="color:var(--mut)">Nobody yet</span></li>'}</ul></div>`};
  const un=list.filter(s=>!s.group_no);
- return `<section class="card"><div class="hd"><div><h2>${V.cl} · Groups</h2><p>Up to 6 per group. Each group gets one company. Number in the group = job (1 Leader … 6 Reporter).</p></div>
+ return `<section class="card"><div class="hd"><div><h2>${V.cl} · Groups</h2><p>Up to 6 per group. Each group gets one company. Number in the group: each lesson gives each number its own role. Number 2 always gets the material, number 6 always takes the photo.</p></div>
  <div class="tools"><button class="btn sm" data-act="auto">Make groups of 6</button><button class="btn sm lt" data-act="roles">Give numbers 1–6</button><button class="btn sm lt" data-act="draw">Draw companies</button><button class="btn sm red" data-act="ungroup">Clear groups</button></div></div>
  <div class="groups">${G.map(card).join('')}<div class="gc un"><h3>Without a group <small style="font-size:.85rem;color:var(--mut);font-weight:500">${un.length}</small></h3><ul>${un.map(s=>`<li data-id="${s.id}"><span>${esc(s.name)}</span><select data-s="group_no" aria-label="Group for ${esc(s.name)}"><option value="">–</option>${[1,2,3,4,5,6,7,8].map(k=>`<option value="${k}">G${k}</option>`).join('')}</select></li>`).join('')||'<li><span style="color:var(--mut)">Everybody has a group.</span></li>'}</ul></div></div></section>`}
 function vOverview(){const list=sts(V.cl).filter(s=>s.active);
