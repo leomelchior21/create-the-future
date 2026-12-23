@@ -128,7 +128,7 @@ const LESSONS=[
     "steps": [
      "iPad on the table.",
      "Sketchbook open. Write the header.",
-     "Day Task: Write one brand your family remembers."
+     "Day Task: Write one brand you use every day. Will it exist in 20 years?"
     ],
     "done": "Day Task done.",
     "you": "Listens to 3 answers.",
@@ -200,7 +200,7 @@ const LESSONS=[
     "adult": "Checks the tables."
    }
   ],
-  "day": "Write one brand your family remembers.",
+  "day": "Write one brand you use every day. Will it exist in 20 years?",
   "ask": "What was the bad moment of your company?"
  },
  {

@@ -12,7 +12,9 @@ const head=(t,w)=>[tx(t,64,96,64),ln(62,118,62+w,115,W5)];
 const pips=(x,y,w,h,n)=>({1:[[.5,.5]],2:[[.25,.25],[.75,.75]],3:[[.25,.25],[.5,.5],[.75,.75]],4:[[.25,.25],[.75,.25],[.25,.75],[.75,.75]],5:[[.25,.25],[.75,.25],[.5,.5],[.25,.75],[.75,.75]]}[n]).map(p=>({s:`M${x+w*p[0]} ${y+h*p[1]}h.1`,w:8.5,c:INK}));
 /* A square with one objective question inside: the student copies the question and answers in the box.
    o.n = lines to write on (default: as many as fit), o.z = text size, o.red = the key question of the day */
-const wrap=(t,m)=>{const o=[];let l='';for(const w of String(t).split(' ')){if(l&&(l+' '+w).length>m){o.push(l);l=w}else l=l?l+' '+w:w}if(l)o.push(l);return o};
+const wrap0=(t,m)=>{const o=[];let l='';for(const w of String(t).split(' ')){if(l&&(l+' '+w).length>m){o.push(l);l=w}else l=l?l+' '+w:w}if(l)o.push(l);return o};
+/* too long for one line: break after a question mark when the first question fits */
+const wrap=(t,m)=>{const o=wrap0(t,m),s=String(t),i=s.indexOf('? ');return o.length>1&&i>0&&i<m&&i<s.length-2?[s.slice(0,i+1),...wrap0(s.slice(i+2),m)]:o};
 const qb=(q,x,y,w,h,o={})=>{const z=o.z||28,L=wrap(q,Math.floor((w-36)/(z*.4))),c=o.red?RD:INK,top=y+16+z+(L.length-1)*(z+4);
  const n=o.n!==undefined?o.n:Math.max(0,Math.floor((y+h-18-(top+50))/48)+1);
  return[...bx(x,y,w,h,o.red?{w:3.6,c:RD}:W3),...L.map((t,i)=>tx(t,x+16,y+16+z+i*(z+4),z,{c})),...rule(x+18,top+50,w-36,n,48)]};
@@ -34,7 +36,7 @@ const PAGES={
  tx('6 sheets',924,512,28,{c:MU}),tx('1 m of tape',924,548,28,{c:MU}),
  ...qb('Why did your tower stand or fall?',650,630,486,170,{red:1})]},
 2(name,x={}){seed=11;const nm=name||'_________',f=x.f||['Question 1','Question 2','Question 3'];return[
- zl('DAY TASK',64,72),...qb('What brand does your family remember?',64,92,482,124,{z:26}),
+ zl('DAY TASK',64,72),...qb('What brand do you use every day? Will it exist in 20 years?',64,92,482,150,{z:26}),
  zl('ON MY OWN',64,262),tx('Company: '+nm,64,304,36),
  ...qb(x.q||'What happened? What year?',64,322,482,250),
  ...qb('Which 2 websites? Same year?',64,588,482,210,{n:0}),tx('1.',82,680,30),...rule(116,682,412),tx('2.',82,726,30),...rule(116,728,412),tx('Same year:',82,776,28,{c:MU}),...yn(220,776),
@@ -73,7 +75,7 @@ const PAGES={
 /* the zones of lessons 1-5, to light them up on the student site and the TV: [x, y, w, h] in the coordinates of the page */
 const SKZ={
  1:{start:[[50,50,510,316]],own:[[50,384,510,424]],group:[[636,50,514,764]],close:[[636,50,514,764]]},
- 2:{start:[[50,50,510,180]],own:[[50,240,510,570],[636,50,514,414]],group:[[636,474,514,340]],show:[[636,474,514,340]]},
+ 2:{start:[[50,50,510,206]],own:[[50,240,510,570],[636,50,514,414]],group:[[636,474,514,340]],show:[[636,474,514,340]]},
  3:{start:[[50,50,510,316]],own:[[50,378,510,432]],group:[[636,50,514,764]]},
  4:{start:[[50,50,510,316]],own:[[50,378,510,432]],group:[[636,50,514,404]],show:[[636,50,514,404]],close:[[636,464,514,352]]},
  5:{start:[[50,50,510,196]],teach:[[50,236,510,174]],own:[[50,416,510,394]],group:[[636,50,514,526]],close:[[636,590,514,224]]}
