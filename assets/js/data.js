@@ -87,22 +87,32 @@ const LESSONS=[
    {
     "k": "close",
     "min": 15,
-    "cl": "One question to answer on the iPad and send on Canvas",
+    "cl": "One question to answer on the iPad",
     "steps": [
      "Draw your group’s tower and the height.",
      "Answer the question.",
-     "Send it on Canvas."
+     "Show it to the teacher."
     ],
     "you": "Models one sentence with “because” on the board. Closes with the hook.",
     "adult": "Stamps the sketchbooks."
    }
   ],
   "day": "Draw the tallest thing you know.",
-  "ask": "Why did your tower stand or fall?"
+  "ask": "Why did your tower stand or fall?",
+  "ex": {
+   "t": "pick",
+   "o": [
+    "The base",
+    "The shape",
+    "The tape",
+    "The teamwork"
+   ],
+   "why": "Why? One sentence."
+  }
  },
  {
   "n": 2,
-  "name": "Open the Case",
+  "name": "Case Detectives",
   "q": "How does a famous company disappear?",
   "desc": "Your group gets a famous company that disappeared. Find its story, year by year.",
   "out": "Our company story",
@@ -192,10 +202,10 @@ const LESSONS=[
    {
     "k": "close",
     "min": 8,
-    "cl": "One question to answer on the iPad and send on Canvas",
+    "cl": "One question to answer on the iPad",
     "steps": [
      "Answer the question.",
-     "Send it on Canvas.",
+     "Show it to the teacher.",
      "Role 2 returns the material."
     ],
     "you": "Closes with the hook.",
@@ -203,7 +213,10 @@ const LESSONS=[
    }
   ],
   "day": "Write one brand you use every day. Will it exist in 20 years?",
-  "ask": "What was the bad moment of your company?"
+  "ask": "What was the bad moment of your company?",
+  "ex": {
+   "t": "open"
+  }
  },
  {
   "n": 3,
@@ -285,18 +298,30 @@ const LESSONS=[
    {
     "k": "close",
     "min": 15,
-    "cl": "One question to answer on the iPad and send on Canvas",
+    "cl": "One question to answer on the iPad",
     "steps": [
      "Giant line: all the groups.",
      "Answer the question.",
-     "Send it on Canvas."
+     "Show it to the teacher."
     ],
     "you": "Leads the giant line. Closes with the hook.",
     "adult": "Films the giant line. Keeps one domino per group."
    }
   ],
   "day": "Why did your company disappear? Write one guess.",
-  "ask": "Which domino could the company stop? Why?"
+  "ask": "Which domino could the company stop?",
+  "ex": {
+   "t": "pick",
+   "o": [
+    "The Push",
+    "The People",
+    "The Money",
+    "The Decision",
+    "The Bad Moment",
+    "The End"
+   ],
+   "why": "Why? One sentence."
+  }
  },
  {
   "n": 4,
@@ -388,18 +413,26 @@ const LESSONS=[
    {
     "k": "close",
     "min": 10,
-    "cl": "One question to answer on the iPad and send on Canvas",
+    "cl": "One question to answer on the iPad",
     "steps": [
      "Copy the 3 interview questions.",
      "Answer the question.",
-     "Send it on Canvas."
+     "Show it to the teacher."
     ],
     "you": "Explains the interview with one example.",
     "adult": "Keeps the panels in the class folder."
    }
   ],
   "day": "Headline A or B? Why?",
-  "ask": "What is the headline of your panel? Why is it good?"
+  "ask": "How clear is the headline of your panel?",
+  "ex": {
+   "t": "scale",
+   "min": 1,
+   "max": 5,
+   "lo": "Not clear",
+   "hi": "Very clear",
+   "why": "Write your headline."
+  }
  },
  {
   "n": 5,
@@ -474,18 +507,27 @@ const LESSONS=[
    {
     "k": "close",
     "min": 15,
-    "cl": "One question to answer on the iPad and send on Canvas",
+    "cl": "One question to answer on the iPad",
     "steps": [
      "Count your stamps: lessons 1 to 5.",
      "Answer the question.",
-     "Send it on Canvas."
+     "Show it to the teacher."
     ],
     "you": "Checks the sketchbooks of 3 groups. Closes the research.",
     "adult": "Checks the other 3 groups."
    }
   ],
   "day": "Read your interview. Underline the best memory.",
-  "ask": "What will your business keep from the old company?"
+  "ask": "What must your business keep? Put them in order.",
+  "ex": {
+   "t": "rank",
+   "o": [
+    "A product people love",
+    "Fun with family and friends",
+    "A fair price",
+    "Good service"
+   ]
+  }
  },
  {
   "n": 6,
@@ -891,7 +933,7 @@ window.CTF={CASES,BRIEFS,LESSONS,
    "i": "fold"
   },
   {
-   "t": "Write your number and 3 words on it.",
+   "t": "On your domino: your number and 3 words.",
    "i": "domino"
   },
   {
@@ -956,11 +998,11 @@ window.CTF={CASES,BRIEFS,LESSONS,
  ]
 },
  /* lesson 3: everybody folds the same origami domino */
- ORI:{video:"https://www.youtube.com/watch?v=rmsP43IWHUw",steps:["Take a square of paper: 15 × 15 cm.","Fold it in half. Open it.","Fold the two sides to the middle line. Open them.","Turn the paper. Do steps 2 and 3 again.","Fold the corners in, like a roof.","Lift the sides. Close it into a small box.","Stand it up. Push it. Does it fall?"]},
+ ORI:{video:"https://www.youtube.com/watch?v=rmsP43IWHUw",need:["A square of paper: 15 × 15 cm","Your pen"],
+  /* after folding: the question each role answers on its domino, in its own words (number + 3 words) */
+  q:["What new thing changed everything?","So what did the customers do?","So what happened to the money?","So what did the boss decide?","So what was the worst moment?","So how did it end?"]},
  /* one colour per role, 1 to 6 */
  ROLEC:["#FF6B6B","#FFB020","#3DB2FF","#B06BFF","#2EC27E","#FF7AC6"],
- /* Before you leave: the answer goes to Canvas, through the school site */
- CANVAS:"https://www.lourencocastanho.com.br/",
  CAL:["2027-02-15","2027-02-22","2027-03-01","2027-03-08","2027-03-15","2027-03-29","2027-04-05","2027-04-12","2027-04-19","2027-04-26","2027-05-03","2027-05-10","2027-05-17","2027-08-02","2027-08-09","2027-08-16","2027-08-23"],WILD:"2027-05-24",
  PH:[["Failed Success",1,5],["Idea to Business",6,13],["The Launch",14,17]],
  EXPO:["2027-08-28","2027-08-29"],

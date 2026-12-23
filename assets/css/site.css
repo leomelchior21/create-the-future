@@ -431,11 +431,11 @@ html:not(.ready) .hero *,html:not(.ready) .lhero *{animation-play-state:paused!i
 
 /* ---- lesson page v2: Class start · My role · With my group · Before you leave ---- */
 .cstart{background:#fff;color:var(--ink)}
-.bento{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);grid-template-rows:1fr 1fr;gap:.6rem}
+.bento{display:grid;grid-template-columns:minmax(10rem,13rem) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:.6rem}
 .bx{border-radius:1rem;background:var(--bg);padding:1.2rem}
-.pre{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:1rem;text-align:left;min-height:10rem;font-size:1.35rem;line-height:1.2;transition:background .25s}
-.pre .ico svg{width:3.6rem;height:3.6rem;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.pre .ok{position:absolute;top:1rem;right:1rem;width:2.4rem;height:2.4rem;border-radius:50%;border:2.5px solid #B9B9C2;display:grid;place-items:center;transition:background .25s,border-color .25s}
+.pre{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:.8rem;text-align:left;min-height:8rem;font-size:1.12rem;line-height:1.2;transition:background .25s}
+.pre .ico svg{width:2.8rem;height:2.8rem;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pre .ok{position:absolute;top:.9rem;right:.9rem;width:2.1rem;height:2.1rem;border-radius:50%;border:2.5px solid #B9B9C2;display:grid;place-items:center;transition:background .25s,border-color .25s}
 .pre .ok svg{width:1.5rem;height:1.5rem;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .25s}
 .pre[aria-pressed=true]{background:#DDF1E5}.pre[aria-pressed=true] .ok{background:var(--g);border-color:var(--g)}.pre[aria-pressed=true] .ok svg{opacity:1}
 .day{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:1.2rem;align-items:center;background:#FFF4CC}
@@ -491,9 +491,9 @@ html:not(.ready) .hero *,html:not(.ready) .lhero *{animation-play-state:paused!i
 .todo{margin-top:1.6rem;background:#fff;color:var(--ink);border-radius:1rem;padding:clamp(1rem,2.4vw,1.6rem)}
 .todo .th{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:.6rem}
 .todo h3{font-size:clamp(1.3rem,2.2vw,1.7rem)}.todo .th span{color:var(--mut);font-weight:600}
-.todo ol{display:grid;gap:.35rem}
-.todo button{display:flex;align-items:center;gap:.9rem;width:100%;padding:.7rem .8rem;border-radius:.8rem;background:var(--bg);font-size:1.15rem;line-height:1.35;text-align:left;transition:background .25s}
-.todo .ok{width:2.1rem;height:2.1rem;border-radius:50%;border:2.5px solid #B9B9C2;display:grid;place-items:center;flex:none;background:#fff;transition:background .25s,border-color .25s}
+.todo ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));gap:.5rem}
+.todo li{display:flex}.todo button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.8rem;width:100%;min-height:10rem;padding:1rem;border-radius:.9rem;background:var(--bg);font-size:1.1rem;line-height:1.3;text-align:left;transition:background .25s}
+.todo .ok{position:absolute;top:.8rem;right:.8rem;width:2.1rem;height:2.1rem;border-radius:50%;border:2.5px solid #B9B9C2;display:grid;place-items:center;flex:none;background:#fff;transition:background .25s,border-color .25s}
 .todo .ok svg{width:1.3rem;height:1.3rem;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .25s}
 .todo [aria-pressed=true]{background:#DDF1E5}.todo [aria-pressed=true] .ok{background:var(--g);border-color:var(--g)}.todo [aria-pressed=true] .ok svg{opacity:1}
 .todo [aria-pressed=true] .st{color:#3D5E50}
@@ -515,7 +515,7 @@ html:not(.ready) .hero *,html:not(.ready) .lhero *{animation-play-state:paused!i
 .todo .si .a{fill:color-mix(in srgb,var(--rc,var(--g)) 50%,#fff)}
 .todo [aria-pressed=true] .si{transform:rotate(-6deg) scale(.94)}
 @media(hover:hover){.todo button:hover .si{transform:rotate(-6deg)}}
-@media(max-width:640px){.todo .si{width:2.9rem;height:2.9rem}.todo .si svg{width:2.1rem;height:2.1rem}.todo button{gap:.7rem;font-size:1.05rem}}
+@media(max-width:640px){.todo ol{grid-template-columns:1fr 1fr}.todo .si{width:2.9rem;height:2.9rem}.todo .si svg{width:2.1rem;height:2.1rem}.todo button{min-height:8.5rem;padding:.8rem;font-size:1rem}}
 
 /* home hero: a blinking arrow down to the lessons */
 .hero .hdn{display:inline-grid;place-items:center;width:3.6rem;height:3.6rem;border-radius:50%;box-shadow:inset 0 0 0 2px #ffffff30;color:var(--y);opacity:0;animation:rise .8s 1.3s forwards,hdn 1.3s 2.2s ease-in-out infinite}
@@ -552,7 +552,7 @@ html:not(.ready) .hero *,html:not(.ready) .lhero *{animation-play-state:paused!i
 .ring span{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(calc(var(--i)*360deg/var(--n))) translateZ(min(36cqw,53cqh))}
 .ring b,.ring i{position:absolute;inset:0;border-radius:12%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .ring b{background:#fff;display:grid;place-items:center;padding:14%;box-shadow:0 .6rem 1.6rem -.6rem #000c}
-.ring .rgi b img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;opacity:1;animation:none;transform:none;border-radius:0}
+.ring .rgi b img{position:absolute;left:12%;top:14%;width:76%;height:72%;max-width:none;max-height:none;object-fit:contain;opacity:1;animation:none;transform:none;border-radius:0}
 .ring i{background:linear-gradient(135deg,#2a2a31,#151519);box-shadow:inset 0 0 0 1px #ffffff14;transform:rotateY(180deg)}
 @keyframes rgspin{to{transform:rotateY(-360deg)}}
 .lhero .ring{height:min(30rem,58vh);opacity:0;animation:rise 1s .3s forwards}
@@ -573,21 +573,49 @@ html:not(.ready) .hero *,html:not(.ready) .lhero *{animation-play-state:paused!i
 .cdr .slot{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;min-height:1.3em;color:var(--y)}
 .cdr .dres{display:grid;justify-items:center;gap:.6rem}
 .cdr .dres .lw{width:11rem;height:6rem;display:grid;place-items:center;background:#fff;border-radius:.8rem;padding:.8rem;position:relative}
-.cdr .dres .lw img{max-width:100%;max-height:100%;object-fit:contain}
-.cdr .dres b{font-size:clamp(1.5rem,3vw,2.1rem)}
+.cdr .dres .lw img{position:absolute;inset:.8rem;width:calc(100% - 1.6rem);height:calc(100% - 1.6rem);object-fit:contain}
+.cdr .dres .dn{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:700;line-height:1.1;letter-spacing:-.02em}
 .cdr .dres.pop{animation:dpop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes dpop{from{transform:scale(.6);opacity:0}}
 .cos .me{box-shadow:0 0 0 4px var(--y)}
 .cos button small{font-size:.8rem;font-weight:700;background:var(--y);color:var(--ink);border-radius:99px;padding:.1rem .6rem;margin-top:-.2rem}
 @media(max-width:640px){.cdraw{grid-template-columns:1fr}.cdraw .ring{height:11rem}}
 @media(prefers-reduced-motion:reduce){.cdr .btn.big{animation:none}}
-/* lesson 3: fold the origami domino */
-.ori{margin-top:1.2rem;background:#fff;color:var(--ink);border-radius:1rem;padding:clamp(1rem,2.4vw,1.6rem)}
-.ori .oh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.2rem;margin-bottom:1rem}
-.ori h3{font-size:clamp(1.3rem,2.2vw,1.7rem)}.ori .oh p{color:var(--mut);margin-top:.2rem}
-.ori ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.4rem}
-.ori li{display:flex;align-items:center;gap:.8rem;background:var(--bg);border-radius:.8rem;padding:.6rem .8rem;font-size:1.08rem;line-height:1.3}
-.ori li b{color:var(--g)}
-.ori .si{width:3.4rem;height:3.4rem;flex:none;border-radius:.7rem;background:#fff;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px #E4E4EA}
-.ori .si svg{width:2.5rem;height:2.5rem;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.ori .si .a{fill:color-mix(in srgb,var(--rc,var(--g)) 50%,#fff)}
+.todo .ok em{font-style:normal;font-weight:700;font-size:.95rem;color:var(--mut)}.todo [aria-pressed=true] .ok em{display:none}
+.todo .ok svg{position:absolute}
+/* My role: the main question on the left, the help on the right */
+.task .tg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.4rem 2.4rem;align-items:start}
+.task .tg h3{margin-bottom:1.2rem}
+.task .tg h4{margin-top:0;padding-top:0;border-top:0}
+.task .exb{background:#ffffff10;border-radius:.9rem;padding:1.1rem 1.2rem}
+.task .exb p{font-size:1.15rem;line-height:1.45;color:#E4E4EA}.task .exb .hint{font-size:1rem;color:var(--soft);margin-top:.5rem}
+@media(max-width:760px){.task .tg{grid-template-columns:1fr}}
+/* lesson 3: what you need to fold the domino, and the video */
+.ori{margin-top:1.2rem;background:#fff;color:var(--ink);border-radius:1rem;padding:clamp(1rem,2.4vw,1.5rem)}
+.ori .oh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.4rem}
+.ori .oq{display:flex;align-items:center;gap:1.1rem;margin-top:1.1rem;background:#FFF4CC;border-radius:.9rem;padding:1rem 1.2rem}
+.ori .dm{width:3.2rem;height:4.6rem;flex:none;border-radius:.4rem;background:#fff;box-shadow:inset 0 0 0 2.5px var(--ink),.35rem .35rem 0 color-mix(in srgb,var(--rc,var(--g)) 60%,#fff);display:grid;place-items:start center;padding-top:.4rem;font-weight:800;font-size:1.3rem}
+.ori .oq small{display:block;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A6100}
+.ori .oq b{display:block;font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.2;margin:.2rem 0 .3rem;letter-spacing:-.01em}
+.ori .oq p{color:var(--mut)}
+.ori h3{font-size:clamp(1.3rem,2.2vw,1.7rem)}
+.ori ul{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.ori li{background:var(--bg);border-radius:99px;padding:.35rem .9rem;font-weight:600}
+/* Before you leave: pick, scale, rank or open */
+.xpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.5rem}
+.xpick button{min-height:3.6rem;padding:.7rem 1rem;border-radius:.8rem;background:#ffffff14;color:#fff;font-size:1.1rem;font-weight:600;text-align:left;transition:background .2s}
+.xpick [aria-pressed=true]{background:var(--y);color:var(--ink)}
+.xsc{background:#ffffff10;border-radius:.9rem;padding:1rem 1.2rem}
+.xsc .xn{display:flex;justify-content:space-between;padding:0 .2rem}
+.xsc .xn span{width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1.15rem;color:var(--soft);transition:background .2s,color .2s}
+.xsc .xn .on{background:var(--y);color:var(--ink)}
+.xsc input{width:100%;margin:.8rem 0 .4rem;accent-color:var(--y);height:2rem}
+.xsc .lh{display:flex;justify-content:space-between;color:var(--soft);font-size:.95rem}
+.xh{color:var(--soft);margin-bottom:.6rem}
+.xrank{display:grid;gap:.4rem}
+.xrank button{display:flex;align-items:center;gap:.9rem;width:100%;padding:.6rem .8rem;border-radius:.8rem;background:#ffffff14;color:#fff;font-size:1.1rem;font-weight:600;text-align:left}
+.xrank i{width:2.2rem;height:2.2rem;border-radius:50%;border:2px dashed #ffffff55;display:grid;place-items:center;font-style:normal;font-weight:750;flex:none}
+.xrank [aria-pressed=true] i{background:var(--y);border:0;color:var(--ink)}
+.xrank+.btn{margin-top:.6rem}
+.xwhy{display:grid;gap:.4rem;margin-top:1rem;font-weight:600}
+.xwhy input{width:100%;border:0;border-radius:.8rem;padding:.8rem 1rem;font:inherit;font-size:1.1rem;font-weight:400;color:var(--ink);background:#fff}

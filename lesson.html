@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/fonts/patrick-hand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/brand/ctf-outline.webp" as="image">
 <link rel="preload" href="assets/brand/ctf-white.webp" as="image">
-<link rel="stylesheet" href="assets/css/site.css?v=12">
+<link rel="stylesheet" href="assets/css/site.css?v=13">
 </head>
 <body>
 <div class="boot" id="boot" aria-hidden="true"><div class="bl"><img class="o" src="assets/brand/ctf-outline.webp" alt="" width="1200" height="465"><img class="f" src="assets/brand/ctf-white.webp" alt="" width="1200" height="465"><i class="ln"></i></div></div>
@@ -25,9 +25,9 @@
  <a href="index.html">All lessons</a>
 </div></footer>
 
-<script src="assets/js/data.js?v=12"></script>
-<script src="assets/js/common.js?v=12"></script>
-<script src="assets/js/sketch.js?v=12"></script>
+<script src="assets/js/data.js?v=13"></script>
+<script src="assets/js/common.js?v=13"></script>
+<script src="assets/js/sketch.js?v=13"></script>
 <script>
 (function(){
 const {C,esc,ic,fmt,nowLesson,phaseOf,L,CO,reveal,words}=U;
@@ -62,7 +62,7 @@ const companies=(me='')=>`<ul class="cos">${POOL.map(c=>`<li><button type="butto
 /* lesson 2: each student draws one company, then the group chooses one of their draws */
 const drawBox=()=>{const d=S.draw&&CO(S.draw);
  return `<div class="stp"><b>1</b><span>${d?'Your draw':'Draw a company.'}</span></div>
- <div class="cdraw${d?' got':''}">${U.ring()}<div class="cdr" aria-live="polite">${d?`<div class="dres">${logoBox(d)}<b>${esc(d.name)}</b></div>`:'<p class="slot"></p>'}<button type="button" class="btn ${d?'lt':'y big'}" data-draw>${d?'Same as a friend? Draw again':'Draw my company'}</button></div></div>
+ <div class="cdraw${d?' got':''}">${U.ring()}<div class="cdr" aria-live="polite">${d?`<div class="dres">${logoBox(d)}<p class="dn">${esc(d.name)}</p></div>`:'<p class="slot"></p>'}<button type="button" class="btn ${d?'lt':'y big'}" data-draw>${d?'Same as a friend? Draw again':'Draw my company'}</button></div></div>
  ${d?`<div class="stp"><b>2</b><span>Show your group. Choose ONE company together.</span></div>${companies(d.id)}`:''}`};
 const coHead=c=>`<div class="co"><div class="who">${logoBox(c,'bl')}<h2>${esc(c.name)}<small>${esc(c.what)}</small></h2></div><button type="button" class="btn lt" data-co="">Change</button></div>`;
 const RN=()=>C.ROLES[n]||[];
@@ -86,10 +86,10 @@ const ICO={pad:svI('<rect x="10" y="4" width="28" height="40" rx="5"/><path d="M
 
 /* the task card of each role, lessons 2 to 5: only the question and what helps to answer it */
 const TASK={
-2:(r,c,q)=>`<article class="task">${ROLE(r)}<h3>${esc(q.q)}</h3><a class="btn y" href="https://www.google.com/">Open Google${ic.out}</a>
- <h4>3 more questions</h4><ol class="nl fq">${q.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></article>`,
-3:(r,c)=>{const d=C.DOM6[r];return `<article class="task">${ROLE(r)}<h3>${esc(d[1])}</h3><p class="ex">Blockbuster: “${esc(d[2])}”</p></article>`},
-4:(r,c)=>{const p=C.PART6[r];return `<article class="task">${ROLE(r)}<p class="tp">Your part: ${esc(p[0])}</p><h3>${esc(p[1])}</h3><p class="ex">${esc(p[2])}</p></article>`},
+2:(r,c,q)=>`<article class="task">${ROLE(r)}<div class="tg"><div><h3>${esc(q.q)}</h3><a class="btn y" href="https://www.google.com/">Open Google${ic.out}</a></div>
+ <div><h4>3 more questions</h4><ol class="nl fq">${q.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></div></article>`,
+3:(r,c)=>{const d=C.DOM6[r];return `<article class="task">${ROLE(r)}<div class="tg"><h3>${esc(d[1])}</h3><div class="exb"><h4>Example: Blockbuster</h4><p>“${esc(d[2])}”</p></div></div></article>`},
+4:(r,c)=>{const p=C.PART6[r];return `<article class="task">${ROLE(r)}<div class="tg"><div><p class="tp">Your part: ${esc(p[0])}</p><h3>${esc(p[1])}</h3></div><div class="exb"><h4>Write it like this</h4><p>${esc(p[2])}</p><p class="hint">${esc(p[3])}</p></div></div></article>`},
 5:(r,c)=>{const k=C.KA6[r];return `<article class="task">${ROLE(r)}<p class="tp">${k[0]} team</p><h3>${esc(k[1])}</h3></article>`}
 };
 
@@ -128,28 +128,31 @@ const SI={
  timer:'<circle class="a" cx="24" cy="27" r="17"/><path d="M24 27V17M24 27l7 5M19 4h10M24 4v6M38 11l3-3"/>',
  listen:'<path class="a" d="M13 19a11 11 0 1 1 22 0c0 6-4 8-6 11s-2 9-8 9c-3 0-5-2-5-4"/><path d="M19 19a5 5 0 0 1 10 0c0 3-3 4-3 6M40 12c2 3 2 10 0 13M44 8c4 6 4 15 0 21"/>',
  fold:'<path class="a" d="M6 8h18v34H6z"/><path d="M24 8l16 6v34l-16-6z" fill="#fff"/><path d="M24 8v34" stroke-dasharray="3 4"/><path d="M30 4c6 0 10 3 12 8M42 12l-1-5M42 12l-5-1"/>'};
-const OD=[
- '<rect class="a" x="8" y="6" width="32" height="32" rx="1"/><path d="M8 44h32M8 41v6M40 41v6"/>',
- '<rect class="a" x="8" y="8" width="32" height="32" rx="1"/><path d="M24 8v32" stroke-dasharray="3 4"/><path d="M14 20c4-7 16-7 20 0M34 20l-6 0M34 20l1-6"/>',
- '<rect class="a" x="8" y="8" width="32" height="32" rx="1"/><path d="M16 8v32M32 8v32" stroke-dasharray="3 4"/><path d="M24 8v32"/><path d="M10 24h5M13 21l3 3-3 3M38 24h-5M35 21l-3 3 3 3"/>',
- '<rect class="a" x="8" y="8" width="32" height="32" rx="1"/><path d="M16 8v32M24 8v32M32 8v32M8 16h32M8 24h32M8 32h32" stroke-dasharray="3 4"/>',
- '<path class="a" d="M8 42V18l8-8h16l8 8v24z"/><path d="M8 18h32M16 10v8M32 10v8" stroke-dasharray="3 4"/>',
- '<path class="a" d="M8 17l16-8 16 8v17l-16 8-16-8z"/><path d="M8 17l16 8 16-8M24 25v17"/>',
- '<path d="M2 44h44"/><rect class="a" x="14" y="16" width="9" height="26" rx="2" transform="rotate(-34 18 42)"/><rect x="26" y="16" width="9" height="26" rx="2"/><rect x="37" y="16" width="9" height="26" rx="2"/>'];
-const ori=()=>`<div class="ori"><div class="oh"><div><h3>Fold your domino</h3><p>Try it alone. Stuck? Watch the video.</p></div><a class="btn y" href="${esc(C.ORI.video)}">Watch the video${ic.out}</a></div><ol>${C.ORI.steps.map((t,i)=>`<li><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true">${OD[i]}</svg></span><span><b>${i+1}</b> ${esc(t)}</span></li>`).join('')}</ol></div>`;
+const ori=r=>`<div class="ori"><div class="oh"><div><h3>Fold your domino</h3><ul>${C.ORI.need.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><a class="btn y" href="${esc(C.ORI.video)}">Watch the video${ic.out}</a></div>
+ <div class="oq"><span class="dm" aria-hidden="true">${r+1}</span><div><small>Then write on your domino</small><b>${esc(C.ORI.q[r])}</b><p>Your number and 3 words. Your words, not the case file.</p></div></div></div>`;
 const sico=k=>`<span class="si"><svg viewBox="0 0 48 48" aria-hidden="true">${SI[k]||SI.write}</svg></span>`;
 const todo=()=>{const r=R();return (C.DO[n]||[]).filter(x=>typeof x==='string'||!x.r||x.r.includes(r)).map(x=>x==='{job}'?{t:`${RN()[r][0]}: ${RN()[r][1]}`,i:RN()[r][2]}:x)};
 const ckey=i=>`do-${n}-${R()===null?'x':R()}-${i}`;
 const allDone=()=>todo().every((_,i)=>S.ck[ckey(i)]);
 let exitOpen=null;
+S.ex=S.ex||{};
+const EX=()=>l.ex||{t:'open'},XA=()=>S.ex[n]||(S.ex[n]={});
+const exDone=()=>{const e=EX(),a=S.ex[n]||{};if(e.t==='open')return !!(S.ans[n]||'').trim();if(e.t==='rank')return (a.v||[]).length===e.o.length;return a.v!=null&&(!e.why||!!(a.why||'').trim())};
+const exBody=()=>{const e=EX(),a=S.ex[n]||{};let h='';
+ if(e.t==='open')h=`<textarea data-ans rows="4" placeholder="Write in English. One or two sentences." aria-label="My answer">${esc(S.ans[n]||'')}</textarea>`;
+ if(e.t==='pick')h=`<div class="xpick" role="group" aria-label="My answer">${e.o.map((o,i)=>`<button type="button" data-xv="${i}" aria-pressed="${a.v===i}">${esc(o)}</button>`).join('')}</div>`;
+ if(e.t==='scale')h=`<div class="xsc"><div class="xn">${Array.from({length:e.max-e.min+1},(_,i)=>`<span class="${a.v===e.min+i?'on':''}">${e.min+i}</span>`).join('')}</div><input type="range" min="${e.min}" max="${e.max}" step="1" value="${a.v??Math.round((e.min+e.max)/2)}" data-xr aria-label="My answer, from ${e.min} to ${e.max}"><div class="lh"><span>${esc(e.lo)}</span><span>${esc(e.hi)}</span></div></div>`;
+ if(e.t==='rank'){const k=a.v||[];h=`<p class="xh">Tap them in order. 1 = the most important.</p><ol class="xrank">${e.o.map((o,i)=>{const p=k.indexOf(i);return `<li><button type="button" data-xk="${i}" aria-pressed="${p>=0}"><i>${p>=0?p+1:''}</i><span>${esc(o)}</span></button></li>`}).join('')}</ol>${k.length?'<button type="button" class="btn lt" data-xk0>Start again</button>':''}`}
+ if(e.why)h+=`<label class="xwhy"><span>${esc(e.why)}</span><input type="text" data-xw value="${esc(a.why||'')}" placeholder="In English" maxlength="140" autocomplete="off"></label>`;
+ return h};
+const exStat=()=>{const s=$('.ask .sv');if(s)s.textContent=exDone()?'Done! Show it to the teacher.':'Saved on this iPad.'};
+const exPaint=()=>{const b=$('.ask .xb');if(b)b.innerHTML=exBody();exStat()};
 const exit=()=>{const ok=allDone(),op=ok&&exitOpen!==false;
  return `<details class="exit${ok?' on':''}" data-exit${op?' open':''}><summary${ok?'':' aria-disabled="true"'}><span class="ico">${ok?ICO.q:ICO.lock}</span><span class="tx"><small>Before you leave</small><b>${ok?'Today’s question':'Check all your steps to open'}</b></span><i class="exv" aria-hidden="true"></i></summary>
- <div class="ask"><h3>${esc(l.ask)}</h3>
- <textarea data-ans rows="4" placeholder="Write in English. One or two sentences." aria-label="My answer">${esc(S.ans[n]||'')}</textarea>
- <div class="acts"><button type="button" class="btn lt" data-copy>Copy my answer</button><a class="btn y" href="${esc(C.CANVAS)}">Send it on Canvas${ic.out}</a></div>
- <p class="sv" role="status">Saved on this iPad.</p></div></details>`};
+ <div class="ask"><h3>${esc(l.ask)}</h3><div class="xb">${exBody()}</div>
+ <p class="sv" role="status">${exDone()?'Done! Show it to the teacher.':'Saved on this iPad.'}</p></div></details>`};
 const stepsBox=()=>{const a=todo(),d=a.filter((_,i)=>S.ck[ckey(i)]).length;
- return `<div class="todo"><div class="th"><h3>My steps</h3><span>${d} of ${a.length}</span></div><ol>${a.map((x,i)=>`<li><button type="button" data-do="${i}" aria-pressed="${!!S.ck[ckey(i)]}"><span class="ok">${ICO.ok}</span>${sico(x.i)}<span class="st">${esc(x.t)}</span></button></li>`).join('')}</ol></div>${exit()}`};
+ return `<div class="todo"><div class="th"><h3>My steps</h3><span>${d} of ${a.length}</span></div><ol>${a.map((x,i)=>`<li><button type="button" data-do="${i}" aria-pressed="${!!S.ck[ckey(i)]}"><span class="ok"><em>${i+1}</em>${ICO.ok}</span>${sico(x.i)}<span class="st">${esc(x.t)}</span></button></li>`).join('')}</ol></div>${exit()}`};
 const own=()=>{const c=S.co&&CO(S.co),r=R();let h='';
  if(!hasRoles)return `<div data-steps>${stepsBox()}</div>`;
  if(l.co)h+=c?coHead(c):n===2?drawBox():`<div class="stp"><b>1</b><span>Tap your group’s company.</span></div>${companies()}`;
@@ -158,7 +161,7 @@ const own=()=>{const c=S.co&&CO(S.co),r=R();let h='';
  if(r===null)return h;
  h+=TASK[n](r,c,Q());
  if(l.file&&c)h+=`<details class="cfd"><summary>Open the case file of ${esc(c.name)}</summary>${caseFile(c)}</details>`;
- if(n===3)h+=ori();
+ if(n===3)h+=ori(r);
  return h+`<div data-steps>${stepsBox()}</div>`};
 const mine=()=>`<section class="t myrole mo reveal" id="m-own"><div class="mh"><i>2</i><h2>${hasRoles?'My role':'My tasks'}</h2></div><div data-own>${own()}</div></section>`;
 
@@ -191,9 +194,9 @@ app.addEventListener('click',e=>{
   $('[data-steps]').innerHTML=stepsBox();$(`[data-do="${t.dataset.do}"]`)?.focus({preventScroll:true});
   if(!was&&allDone())setTimeout(()=>$('[data-exit]')?.scrollIntoView({behavior:'smooth',block:'center'}),150);return}
  if(e.target.closest('.exit summary[aria-disabled]')){e.preventDefault();const s=$('.todo');s.classList.remove('nudge');void s.offsetWidth;s.classList.add('nudge');return}
- if(e.target.closest('[data-copy]')){const t=$('[data-ans]').value.trim(),s=$('.ask .sv');if(!t){s.textContent='Write your answer first.';return}
-  const ok=()=>s.textContent='Copied. Now paste it on Canvas.';
-  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>{$('[data-ans]').select();document.execCommand('copy');ok()});else{$('[data-ans]').select();document.execCommand('copy');ok()}return}
+ const xv=e.target.closest('[data-xv]');if(xv){XA().v=+xv.dataset.xv;save();exPaint();return}
+ const xk=e.target.closest('[data-xk]');if(xk){const a=XA(),k=a.v||(a.v=[]),i=+xk.dataset.xk,p=k.indexOf(i);if(p>=0)k.length=p;else k.push(i);save();exPaint();return}
+ if(e.target.closest('[data-xk0]')){XA().v=[];save();exPaint();return}
  const dr=e.target.closest('[data-draw]');if(dr){draw(dr);return}
  const c=e.target.closest('[data-co]'),k=e.target.closest('[data-num]');
  if(c){S.co=c.dataset.co||null;save();refresh();$('#m-own')?.scrollIntoView({block:'start'})}
@@ -205,7 +208,10 @@ const draw=async b=>{if(drawing)return;drawing=true;b.disabled=true;const P=POOL
   for(let k=0;k<22;k++){sl.textContent=POOL[(k*5+3)%POOL.length].name;await new Promise(x=>setTimeout(x,60+k*5))}}
  S.draw=pick.id;save();drawing=false;const o=$('[data-own]');if(o){o.innerHTML=own();$('.cdraw .dres',o)?.classList.add('pop')}};
 app.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('[data-exit]')&&allDone())exitOpen=e.target.open},true);
-let at;app.addEventListener('input',e=>{if(e.target.dataset.ans===undefined)return;S.ans[n]=e.target.value;clearTimeout(at);at=setTimeout(()=>{save();const s=$('.ask .sv');if(s)s.textContent='Saved on this iPad.'},400)});
+let at;app.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.xr!==undefined){XA().v=+t.value;save();app.querySelectorAll('.xsc .xn span').forEach(x=>x.classList.toggle('on',+x.textContent===+t.value));exStat();return}
+ if(t.dataset.xw!==undefined)XA().why=t.value;else if(t.dataset.ans!==undefined)S.ans[n]=t.value;else return;
+ clearTimeout(at);at=setTimeout(()=>{save();exStat()},400)});
 })();
 </script>
 </body>
